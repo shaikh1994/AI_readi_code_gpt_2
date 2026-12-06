@@ -1,0 +1,90 @@
+=== ALL ORIGINAL WEARABLE FEATURES ===
+person_id
+wear_heart_rate_day_mean
+wear_heart_rate_day_sd
+wear_heart_rate_night_mean
+wear_heart_rate_night_sd
+wear_heart_rate_mean_of_daily_means
+wear_heart_rate_sd_of_daily_means
+wear_heart_rate_mean_of_daily_sds
+wear_respiratory_rate_day_mean
+wear_respiratory_rate_day_sd
+wear_respiratory_rate_night_mean
+wear_respiratory_rate_night_sd
+wear_respiratory_rate_mean_of_daily_means
+wear_respiratory_rate_sd_of_daily_means
+wear_respiratory_rate_mean_of_daily_sds
+wear_stress_day_mean
+wear_stress_day_sd
+wear_stress_night_mean
+wear_stress_night_sd
+wear_stress_mean_of_daily_means
+wear_stress_sd_of_daily_means
+wear_stress_mean_of_daily_sds
+wear_oxygen_sat_night_mean
+wear_oxygen_sat_night_sd
+wear_oxygen_sat_mean_of_nightly_means
+wear_oxygen_sat_sd_of_nightly_means
+wear_oxygen_sat_mean_of_nightly_sds
+wear_calories_day_mean_daily
+wear_calories_night_mean_daily
+wear_calories_mean_daily
+wear_total_steps
+wear_n_wear_days
+wear_steps_mean_daily
+wear_sleep_total_min
+wear_sleep_mean_nightly_min
+wear_sleep_sd_nightly_min
+
+=== NIGHTTIME COVERAGE SENSITIVITY ===
+ lower_bound  min_hours  min_minutes  retained_dates  participants_3plus  participants_5plus  mean_spo2  between_day_sd  within_day_sd
+          70          2           60           15159                1561                1499     91.358           1.524          3.156
+          70          3           90           14484                1542                1462     91.340           1.503          3.169
+          70          3          120           13525                1508                1398     91.343           1.481          3.172
+          70          4           60           14757                1550                1481     91.345           1.516          3.169
+          70          4           90           14275                1538                1444     91.341           1.499          3.171
+          70          4          120           13406                1503                1389     91.343           1.480          3.172
+          70          4          150           11898                1431                1270     91.360           1.438          3.148
+          70          4          180            9655                1280                1018     91.418           1.357          3.075
+          70          4          200            7752                1080                 810     91.558           1.321          2.980
+          80          2           60           15145                1561                1499     91.451           1.451          3.052
+          80          3           90           14453                1542                1460     91.437           1.431          3.063
+          80          3          120           13439                1507                1388     91.443           1.405          3.060
+          80          4           60           14741                1550                1481     91.440           1.442          3.064
+          80          4           90           14244                1538                1442     91.437           1.426          3.065
+          80          4          120           13327                1503                1380     91.443           1.406          3.063
+          80          4          150           11784                1427                1257     91.469           1.369          3.034
+          80          4          180            9499                1267                 996     91.543           1.301          2.963
+          80          4          200            7547                1062                 780     91.704           1.262          2.863
+
+=== MANIFEST COUNT VALIDATION ===
+Participants compared: 1638
+count_match
+True    1638
+
+Remaining count differences:
+count    1638.0
+mean        0.0
+std         0.0
+min         0.0
+25%         0.0
+50%         0.0
+75%         0.0
+max         0.0
+
+=== ELIGIBLE NIGHTTIME SPO2 BURDEN ===
+               count    mean     std     min      1%      5%     25%     50%     75%     95%     99%      max
+n_dates       1503.0   8.844   2.420   3.000   3.000   4.000   8.000   9.000  11.000  11.000  13.000   28.000
+mean_spo2     1503.0  91.343   1.822  82.433  86.665  88.268  90.132  91.479  92.585  94.157  95.255   96.630
+pct_below_90  1503.0  29.547  18.025   0.115   1.480   5.091  15.206  27.031  41.560  63.307  78.338   98.842
+pct_below_95  1503.0  78.574  15.053   8.110  29.867  49.094  71.283  82.038  89.809  96.222  99.234  100.000
+
+=== FEATURE CORRELATIONS ===
+              mean_spo2  pct_below_90  pct_below_95
+mean_spo2         1.000        -0.955        -0.840
+pct_below_90     -0.955         1.000         0.692
+pct_below_95     -0.840         0.692         1.000
+
+Original wearable summary unchanged.
+Merged dataset unchanged.
+No raw JSON reprocessing performed.

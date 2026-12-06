@@ -1,0 +1,13 @@
+Observation.csv preprocess 
+observation_wide.csv - Split the observation_source_value to get the survey questions.
+observation_cleaned.csv- Remove redundant columns.
+obesvation_maristat_2- Split the marital status column.
+observation_null_3- Fix all the nulls ( 999,777, 555,888)
+	Columns dropped 'eos_ds, Did the subject complete the study?',
+    			'studyid, Participant Study ID',
+    			'test_upload_date',
+    			'viaomthd, Method used to complete form',
+    			'dvamwstdat, Date device given to participant',
+    			'dvenvstdat, Date device given to participant',
+    			'paate, How many hours since you last ate? (number',
+    			'mh_dm_age, If yes, at what age were you first dia'

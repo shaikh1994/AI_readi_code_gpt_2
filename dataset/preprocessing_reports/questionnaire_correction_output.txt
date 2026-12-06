@@ -1,0 +1,308 @@
+=== QUESTIONNAIRE CELL 4 ===
+CORRECTION AND INITIAL CONSOLIDATION
+
+=== QUESTIONNAIRE DATASET SUMMARY ===
+                        dataset  participants  features  missing_cells  missing_pct
+         Original questionnaire          2280       212          75849    15.692031
+   Corrected full questionnaire          2280       212          83524    17.279874
+Corrected reduced questionnaire          2280       204          83128    17.872377
+
+=== RESPONSE CORRECTION SUMMARY ===
+                              reason                                   evidence  affected_cells
+Previously verified special response          Cell 3B field-specific OMOP audit            7499
+          Probable declined response Inferred from related questionnaire coding               5
+          Probable declined response              Inferred substance-use coding              87
+          Probable declined response     Outside substantive 1-6 response scale               6
+          Probable declined response  Outside substantive binary response codes               6
+         Probable uncertain response Inferred from related questionnaire coding              27
+         Probable uncertain response              Inferred substance-use coding               9
+         Probable uncertain response             Outside plausible starting age               1
+         Probable uncertain response         Outside substantive duration codes              14
+        Structural non-applicability                      Exact OMOP definition              21
+
+=== TOTAL CORRECTED CELLS ===
+7675
+
+=== PRESERVED RESPONSE CODES ===
+   field_id  code  original_count  corrected_count  preserved
+cl_maristat   888               8                8       True
+    studyid  7777               1                1       True
+  dietscore    -9              64               64       True
+  dietscore    -8              31               31       True
+  dietscore    -7               8                8       True
+
+=== STRUCTURAL MISSINGNESS SUMMARY ===
+   field_id  candidate_structural_missing
+      pxep3                          1725
+  subrdosfr                          1258
+  sulqdosfr                          1118
+  suwndosfr                          1058
+  sumrjcdur                           829
+sumrjceddur                           829
+    sumrjfr                           829
+ sumrjstage                           829
+   sumrjtrt                           829
+      pxne8                             9
+     pxne12                            12
+
+=== PAID-5 SCORE QUALITY ===
+Complete paired scores: 2207
+Existing scores with incomplete items: 22
+
+=== REMOVED REDUCED FEATURES ===
+                                          feature  field_id  retained_full  retained_reduced                                  decision
+                            dietscore, Diet score dietscore           True             False        Unverified dietary scoring formula
+      eos_ds, Did the subject complete the study?    eos_ds           True             False Administrative study completion indicator
+  paid_cml, Coping with complications of diabetes  paid_cml           True             False      Redundant with verified PAID-5 score
+paid_dpr, Feeling depressed when you think about   paid_dpr           True             False      Redundant with verified PAID-5 score
+paid_eng, Feeling that diabetes is taking up too   paid_eng           True             False      Redundant with verified PAID-5 score
+paid_scrd, Feeling scared when you think about li paid_scrd           True             False      Redundant with verified PAID-5 score
+paid_wr, Worrying about the future and the possib   paid_wr           True             False      Redundant with verified PAID-5 score
+                    studyid, Participant Study ID   studyid           True             False     Administrative participant identifier
+
+=== MULTIMODAL DATASET SHAPES ===
+Original reduced: (2280, 325)
+Updated reduced: (2280, 317)
+Original full: (2280, 636)
+Updated full: (2280, 636)
+
+=== FINAL QUESTIONNAIRE FEATURE SUMMARY ===
+                                          feature  missing_before  missing_after  missing_pct_after  unique_values  retained_reduced
+                             cestl, CESD-10 Score               3              3           0.131579             29              True
+                      cl_maristat, Marital Status               0              8           0.350877              7              True
+cm_act, Have you taken acetaminophen medicines, s              49             63           2.763158              5              True
+cm_ant, Have you taken antihistamines, such as co              49             61           2.675439              5              True
+cm_asp, Have you taken aspirin in the past 2 week              49             52           2.280702              5              True
+cm_dcg, Have you taken decongestants, such as col              48             65           2.850877              5              True
+cm_ibp, Have you taken ibuprofen or ibuprofen-con              50             65           2.850877              5              True
+cm_slp, Have you taken sleeping pills in the past              47             50           2.192982              5              True
+diet1, How many times a week did you eat fast foo              79             79           3.464912              3              True
+diet2, How many servings of fruit did you eat eac             112            112           4.912281              3              True
+diet3, How many servings of vegetables did you ea              83             83           3.640351              3              True
+diet4, How many regular sodas or glasses of sweet              87             87           3.815789              3              True
+diet5, How many times a week did you eat beans (l              80             80           3.508772              3              True
+diet6, How many times a week did you eat regular               79             79           3.464912              3              True
+diet7, How many times a week did you eat desserts              80             80           3.508772              3              True
+diet8, How much margarine, butter, or meat fat do              80             80           3.508772              3              True
+diet9, How many servings of fruit juice did you d              84             84           3.684211              3              True
+                            dietscore, Diet score             104            104           4.561404             34             False
+dmlact, What would you consider your typical acti               6              6           0.263158              3              True
+dmledu, How often would you say that you engage i              12             12           0.526316              3              True
+     dmlfeet, How often do you inspect your feet?               6              6           0.263158              3              True
+dmlfrveg, In a typical day, how many servings of                7              7           0.307018              3              True
+dmlgrain, In a typical day, how often do you cons              12             12           0.526316              3              True
+dmlhex, How often would you say that you engage i               5              5           0.219298              3              True
+dmlmd, Which of the following options best descri             117            117           5.131579              3              True
+dmlpor, When reflecting on your typical eating ha              14             14           0.614035              3              True
+dmlsugar, When reflecting on your typical eating                5              5           0.219298              3              True
+dmlvex, In a typical week, how often do you engag               6              6           0.263158              3              True
+dri1, In an average week, how many days per week               59             59           2.587719              8              True
+dri2, About how many miles did you personally dri              59             65           2.850877              5              True
+      eos_ds, Did the subject complete the study?               8              8           0.350877              2             False
+fh_dm2pt, Were either of your parents diagnosed w               0            216           9.473684              2              True
+fh_dm2sb, Has a sibling been diagnosed with Type                0            237          10.394737              2              True
+food_insecurity_change_diet_frequency, How often             2101           2108          92.456140              3              True
+mhoccur_ad, Dementia (Examples: Alzheimer's Disea               0              4           0.175439              2              True
+mhoccur_amd, Age-related macular degeneration (AM               0             29           1.271930              2              True
+                    mhoccur_ca, Cancer (any type)               0              8           0.350877              2              True
+mhoccur_circ, Circulation problems (Examples: art               0              5           0.219298              2              True
+             mhoccur_clsh, High blood cholesterol               0             19           0.833333              2              True
+       mhoccur_cns, Other neurological conditions               0             23           1.008772              2              True
+mhoccur_cogn, Mild cognitive impairment (known as               0             15           0.657895              2              True
+     mhoccur_crt, Cataracts (in one or both eyes)               0             18           0.789474              2              True
+mhoccur_cvdot, Other heart issues (Examples: pace               0              6           0.263158              2              True
+       mhoccur_ded, Dry eye (in one or both eyes)               0              9           0.394737              2              True
+                  mhoccur_ear, Hearing impairment               0              9           0.394737              2              True
+mhoccur_fall, Have you fallen in the last 12 mont               0              5           0.219298              2              True
+mhoccur_fallot, If so, how many times in the last            1913           1913          83.903509             12              True
+mhoccur_gi, Digestive problems (Examples: stomach               0             11           0.482456              2              True
+      mhoccur_glc, Glaucoma (in one or both eyes)               0             18           0.789474              2              True
+                 mhoccur_hbp, High blood pressure               0              6           0.263158              2              True
+                  mhoccur_lbp, Low blood pressure               0              7           0.307018              2              True
+                         mhoccur_mi, Heart attack               0              4           0.175439              2              True
+                   mhoccur_ms, Multiple sclerosis               0              5           0.219298              2              True
+                         mhoccur_oa, Osteoporosis               0             14           0.614035              2              True
+                             mhoccur_obs, Obesity               0             34           1.491228              2              True
+                  mhoccur_pd, Parkinson's disease               0              6           0.263158              2              True
+mhoccur_pdr, Diabetic retinopathy (in one or both               0             14           0.614035              2              True
+mhoccur_plm, Chronic pulmonary (lung) problems (E               0              8           0.350877              2              True
+               mhoccur_ra, Arthritis (joint pain)               0             11           0.482456              2              True
+                     mhoccur_rnl, Kidney problems               0             11           0.482456              2              True
+mhoccur_rvo, Retinal vascular occlusion ("stroke                0             17           0.745614              2              True
+                             mhoccur_strk, Stroke               0              5           0.219298              2              True
+mhoccur_ua, Urinary problems (Examples: urinary t               0              9           0.394737              2              True
+mhoccur_yn, Have you been diagnosed with any cond               1             30           1.315789              2              True
+paate, How many hours since you last ate? (number              12             12           0.526316             26              True
+  paid_cml, Coping with complications of diabetes              60             60           2.631579              5             False
+paid_dpr, Feeling depressed when you think about               57             57           2.500000              5             False
+paid_eng, Feeling that diabetes is taking up too               59             59           2.587719              5             False
+paid_scrd, Feeling scared when you think about li              53             53           2.324561              5             False
+paid_wr, Worrying about the future and the possib              55             55           2.412281              5             False
+                            paidscore, PAID score              51             51           2.236842             21              True
+pdrx9, On a scale of 1-6, how stressful was this             1089           1095          48.026316              6              True
+pxahc1, About how long has it been since you last             217            219           9.605263              5              True
+pxahc10, During the past 12 months, was there any             217            234          10.263158              2              True
+pxahc2, Was this a wellness visit, physical, or g             229            241          10.570175              2              True
+pxahc3, About how long has it been since you last            2021           2024          88.771930              7              True
+pxahc4, Is there a place that you USUALLY go to i             476            492          21.578947              3              True
+pxahc5, What kind of place is it/do you go to mos             247            254          11.140351              6              True
+pxahc7, During the past 12 months, how many times             217            225           9.868421              4              True
+pxahc8, During the past 12 months, have you been              217            221           9.692982              2              True
+pxahc9, During the past 12 months, have you DELAY             217            229          10.043860              2              True
+pxdhc1, You are treated with less courtesy than o             217            230          10.087719              5              True
+pxdhc2, You are treated with less respect than ot             217            231          10.131579              5              True
+  pxdhc3, You receive poorer service than others.             217            235          10.307018              5              True
+pxdhc4, A doctor or nurse acts as if he or she th             217            233          10.219298              5              True
+pxdhc5, A doctor or nurse acts as if he or she is             217            224           9.824561              4              True
+pxdhc6, A doctor or nurse acts as if he or she is             217            230          10.087719              5              True
+pxdhc7, You feel like a doctor or nurse is not li             217            224           9.824561              5              True
+pxed1, What is the highest grade or level of scho             217            222           9.736842             18              True
+           pxep1, Is English your first language?             217            223           9.780702              2              True
+    pxep2, Do you speak another language at home?            1851           1851          81.184211              2              True
+pxep3, Since you speak a language other than Engl            1948           1949          85.482456              4              True
+pxfi1, The first statement is, "The food that (I/               0             38           1.666667              3              True
+pxfi2, "(I/we) couldn't afford to eat balanced me               0             35           1.535088              3              True
+pxfi3, In the last year, did you and/or other adu               0             37           1.622807              2              True
+pxfi4, In the last 12 months, did you ever eat le               0             37           1.622807              2              True
+pxfi5, In the last 12 months, were you ever hungr               0             26           1.140351              2              True
+      pxhi1, What is your living situation today?             217            227           9.956140              3              True
+pxhi2, Think about the place you live. Do you hav             217            227           9.956140              8              True
+pxhic1, Insurance through a current or former emp             217            330          14.473684              2              True
+pxhic2, Insurance purchased directly from an insu             217            412          18.070175              2              True
+pxhic3, Medicare, for people 65 and older, or peo             217            333          14.605263              2              True
+pxhic4, Medicaid, Medical Assistance (MA), the Ch             217            351          15.394737              2              True
+pxhic5, TRICARE or other military health care, in             217            331          14.517544              2              True
+pxhic7, Any other type of health insurance covera             217            378          16.578947              2              True
+pxji1, Thinking about the next 12 months, how lik             217           1347          59.078947              5              True
+pxji2, About how easy would it be for you to find             217           1396          61.228070              3              True
+pxne1, What is the main type of housing in your n             126            153           6.710526              5              True
+pxne10, There are many interesting things to look             126            169           7.412281              4              True
+pxne11, How many motor vehicles in working order              126            143           6.271930              7              True
+pxne12, There are many four-way intersections in              126            177           7.763158              4              True
+pxne13, The sidewalks in my neighborhood are well             126            209           9.166667              4              True
+pxne14, Places for bicycling (such as bike paths)             126            359          15.745614              4              True
+pxne15, There is so much traffic on the streets t             126            282          12.368421              4              True
+pxne16, The crime rate in my neighborhood makes i             126            191           8.377193              4              True
+pxne17, There are many places to go within easy w             126            146           6.403509              4              True
+pxne2, Many shops, stores, markets or other place             126            145           6.359649              4              True
+pxne3, It is within a 10-15 minute walk to a tran             126            247          10.833333              4              True
+pxne4, There are sidewalks on most of the streets             126            188           8.245614              4              True
+pxne5, There are facilities to bicycle in or near             126            222           9.736842              4              True
+pxne6, My neighborhood has several free or low co             126            182           7.982456              4              True
+pxne7, The crime rate in my neighborhood makes it             126            219           9.605263              4              True
+pxne8, There is so much traffic on the streets th             126            155           6.798246              4              True
+pxne9, I see many people being physically active              126            158           6.929825              4              True
+pxpa1, In the last 12 months, have you delayed ge             217            232          10.175439              2              True
+pxpa2, Did any other person in your household del             217            261          11.447368              2              True
+pxpa3, In the last 12 months, was there any time              217            238          10.438596              2              True
+pxpa4, In the last 12 months, was there any time              217            270          11.842105              2              True
+               pxrd1, How often in the past year?               0             64           2.807018              6              True
+              pxrd10, How often in the past year?               0             42           1.842105              6              True
+           pxrd11, How often in your entire life?               0             40           1.754386              6              True
+pxrd12, On a scale of 1-6, how stressful was this            1023           1026          45.000000              6              True
+              pxrd13, How often in the past year?               0             34           1.491228              6              True
+           pxrd14, How often in your entire life?               0             37           1.622807              6              True
+pxrd15, On a scale of 1-6, how stressful was this             891            898          39.385965              6              True
+              pxrd16, How often in the past year?               0             35           1.535088              6              True
+           pxrd17, How often in your entire life?               0             39           1.710526              6              True
+pxrd18, On a scale of 1-6, how stressful was this            1488           1492          65.438596              6              True
+              pxrd19, How often in the past year?               1             36           1.578947              6              True
+            pxrd2, How often in your entire life?               0             34           1.491228              6              True
+           pxrd20, How often in your entire life?               1             40           1.754386              6              True
+pxrd21, On a scale of 1-6, how stressful was this            1427           1431          62.763158              6              True
+              pxrd22, How often in the past year?               0             40           1.754386              6              True
+           pxrd23, How often in your entire life?               0             41           1.798246              6              True
+pxrd24, On a scale of 1-6, how stressful was this            1453           1459          63.991228              6              True
+              pxrd25, How often in the past year?               0             39           1.710526              6              True
+           pxrd26, How often in your entire life?               0             36           1.578947              6              True
+pxrd27, On a scale of 1-6, how stressful was this            1490           1494          65.526316              6              True
+              pxrd28, How often in the past year?               0             30           1.315789              6              True
+           pxrd29, How often in your entire life?               0             29           1.271930              6              True
+pxrd3, On a scale of 1-6, how stressful was this             1186           1195          52.412281              6              True
+pxrd30, On a scale of 1-6, how stressful was this            1709           1711          75.043860              6              True
+              pxrd31, How often in the past year?               0             36           1.578947              6              True
+           pxrd32, How often in your entire life?               0             39           1.710526              6              True
+pxrd33, On a scale of 1-6, how stressful was this            1310           1319          57.850877              6              True
+              pxrd34, How often in the past year?               0             38           1.666667              6              True
+           pxrd35, How often in your entire life?               0             44           1.929825              6              True
+pxrd36, On a scale of 1-6, how stressful was this            1169           1173          51.447368              6              True
+              pxrd37, How often in the past year?               0             37           1.622807              6              True
+           pxrd38, How often in your entire life?               0             43           1.885965              6              True
+pxrd39, On a scale of 1-6, how stressful was this            1206           1211          53.114035              6              True
+               pxrd4, How often in the past year?               0             54           2.368421              6              True
+              pxrd40, How often in the past year?               0             33           1.447368              6              True
+           pxrd41, How often in your entire life?               0             32           1.403509              6              True
+pxrd42, On a scale of 1-6, how stressful was this            1766           1770          77.631579              6              True
+              pxrd43, How often in the past year?               0             42           1.842105              6              True
+           pxrd44, How often in your entire life?               0             45           1.973684              6              True
+pxrd45, On a scale of 1-6, how stressful was this            1236           1241          54.429825              6              True
+              pxrd46, How often in the past year?               0             36           1.578947              6              True
+           pxrd47, How often in your entire life?               0             39           1.710526              6              True
+pxrd48, On a scale of 1-6, how stressful was this            1609           1613          70.745614              6              True
+              pxrd49, How often in the past year?               0             34           1.491228              6              True
+            pxrd5, How often in your entire life?               0             42           1.842105              6              True
+           pxrd50, How often in your entire life?               0             42           1.842105              6              True
+pxrd51, On a scale of 1-6, how stressful was this            1550           1553          68.114035              6              True
+                        pxrd52, In the Past Year?               0            141           6.184211              6              True
+                     pxrd53, In your entire life?               0            139           6.096491              6              True
+pxrd54, On a scale of 1-6, how stressful was this            1553           1562          68.508772              6              True
+pxrd6, On a scale of 1-6, how stressful was this             1107           1114          48.859649              6              True
+               pxrd7, How often in the past year?               0             50           2.192982              6              True
+            pxrd8, How often in your entire life?               0             42           1.842105              6              True
+                    studyid, Participant Study ID               0              0           0.000000           2280             False
+sualcage, At what age did you start drinking alco             449            452          19.824561             46              True
+sualcdrv, Do you drive after having a drink, even             829            845          37.061404              5              True
+       sualckncf, Have you ever consumed alcohol?               0             19           0.833333              2              True
+subrdosfr, During the average week, how many 12 o            1279           1280          56.140351             22              True
+subrkncf, Have you had any beer or ale in the pas             449            451          19.780702              2              True
+sulqdosfr, During the average week, how many 1.5             1140           1142          50.087719             18              True
+sulqkncf, Have you had any liquor in the past yea             449            452          19.824561              2              True
+             sumrjcdur, Do you use marijuana now?            1651           1656          72.631579              2              True
+sumrjceddur, How many total years have you used m            1651           1662          72.894737             49              True
+sumrjfr, When you used marijuana, approximately h            1652           1694          74.298246              7              True
+sumrjkncf, Have you ever used marijuana (cannabis             799            822          36.052632              2              True
+sumrjstage, At what age did you start using marij            1651           1652          72.456140             52              True
+sumrjtrt, In what form do you usually use marijua            1651           1668          73.157895              3              True
+                     susmkcdur, Do you smoke now?            1587           1591          69.780702              2              True
+susmkdosfr, On average how many cigarettes do/did            1586           1590          69.736842             23              True
+susmkncf, Have you smoked at least 100 cigarettes               0             15           0.657895              2              True
+susmkstaage, At what age did you start smoking? (            1586           1587          69.605263             36              True
+susmkstoage, How many total years have you smoked            1587           1595          69.956140             58              True
+   suvpcdur, Do you vape or use e-cigarettes now?            2153           2159          94.692982              2              True
+suvpdosfr, When you vaped or used e-cigarettes, a            2153           2162          94.824561              7              True
+suvpkncf1, Have you ever vaped or used e-cigarett               0              3           0.131579              2              True
+suvpstage, At what age did you start vaping or us            2153           2153          94.429825             37              True
+suvptoage, How many total years have you vaped or            2153           2156          94.561404             12              True
+suvptoyr, How many total years have you consumed              449            457          20.043860             61              True
+suwndosfr, During the average week, how many 5 oz            1079           1080          47.368421             19              True
+suwnkncf, Have you had any wine in the past year?             449            451          19.780702              2              True
+                                 test_upload_date              15             15           0.657895              1              True
+                               years_of_education              16             16           0.701754             31              True
+     dvamwstdat, Date device given to participant              69             69           3.026316            406              True
+     dvenvstdat, Date device given to participant              69             69           3.026316            406              True
+
+=== VALIDATION ===
+Reduced participant preservation: PASSED
+Reduced non-questionnaire preservation: PASSED
+Full participant preservation: PASSED
+Full non-questionnaire preservation: PASSED
+Correction accounting: PASSED
+Expected correction count: PASSED
+Valid special-looking code preservation: PASSED
+PAID-5 score consistency: PASSED
+Feature selection accounting: PASSED
+Shared questionnaire feature consistency: PASSED
+
+=== METHODOLOGICAL NOTES ===
+Field-specific response correction applied.
+Documented and inferred response meanings recorded separately.
+Original dietary score preserved in full dataset but excluded from reduced dataset.
+PAID-5 individual items preserved in full dataset.
+PAID-5 existing total score retained.
+Candidate nested structural missingness recorded separately.
+No structural missingness replaced with zero.
+No unverified composite scores generated.
+No participant exclusion.
+No statistical imputation or scaling.
+No original source datasets overwritten.
+Task-specific leakage assessment remains pending.

@@ -1,0 +1,3 @@
+score,items,score_available,complete_items,score_and_complete_items,score_available_incomplete_items,score_missing_complete_items,score_min,score_max,score_median,sum_pearson,sum_spearman,sum_exact_matches
+dietscore,9,2176,2151,2151,25,0,-20.0,17.0,-12.0,0.21046531547989916,0.48747134354514887,716
+paidscore,5,2229,2207,2207,22,0,0.0,20.0,2.0,1.0,0.9999999999999998,2207

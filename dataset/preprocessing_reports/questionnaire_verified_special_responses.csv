@@ -1,0 +1,235 @@
+feature,response_code,response_label,target_label,response_type,source_count,current_count,already_missing
+"cl_maristat, Marital Status",777.0,prefer not to say,prefer not to say,explicit_nonresponse,8,8,0
+"cm_act, Have you taken acetaminophen medicines, s",99.0,don't know/not sure,don't know,uncertain_response,11,11,0
+"cm_act, Have you taken acetaminophen medicines, s",777.0,decline to answer,prefer not to say,explicit_nonresponse,3,3,0
+"cm_ant, Have you taken antihistamines, such as co",99.0,don't know/not sure,don't know,uncertain_response,11,11,0
+"cm_ant, Have you taken antihistamines, such as co",777.0,decline to answer,prefer not to say,explicit_nonresponse,1,1,0
+"cm_asp, Have you taken aspirin in the past 2 week",99.0,don't know/not sure,don't know,uncertain_response,1,1,0
+"cm_asp, Have you taken aspirin in the past 2 week",777.0,decline to answer,prefer not to say,explicit_nonresponse,2,2,0
+"cm_dcg, Have you taken decongestants, such as col",99.0,don't know/not sure,don't know,uncertain_response,14,14,0
+"cm_dcg, Have you taken decongestants, such as col",777.0,decline to answer,prefer not to say,explicit_nonresponse,3,3,0
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",99.0,don't know/not sure,don't know,uncertain_response,14,14,0
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",777.0,decline to answer,prefer not to say,explicit_nonresponse,1,1,0
+"cm_slp, Have you taken sleeping pills in the past",99.0,don't know/not sure,don't know,uncertain_response,3,3,0
+"diet1, How many times a week did you eat fast foo",777.0,prefer not to say,prefer not to say,explicit_nonresponse,2,0,2
+"diet2, How many servings of fruit did you eat eac",777.0,prefer not to say,prefer not to say,explicit_nonresponse,9,0,9
+"diet3, How many servings of vegetables did you ea",777.0,prefer not to say,prefer not to say,explicit_nonresponse,6,0,6
+"diet4, How many regular sodas or glasses of sweet",777.0,prefer not to say,prefer not to say,explicit_nonresponse,10,0,10
+"diet5, How many times a week did you eat beans (l",777.0,prefer not to say,prefer not to say,explicit_nonresponse,3,0,3
+"diet6, How many times a week did you eat regular ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,2,0,2
+"diet7, How many times a week did you eat desserts",777.0,prefer not to say,prefer not to say,explicit_nonresponse,3,0,3
+"diet8, How much margarine, butter, or meat fat do",777.0,prefer not to say,prefer not to say,explicit_nonresponse,3,0,3
+"diet9, How many servings of fruit juice did you d",777.0,prefer not to say,prefer not to say,explicit_nonresponse,7,0,7
+"dmlact, What would you consider your typical acti",777.0,prefer not to say,prefer not to say,explicit_nonresponse,6,0,6
+"dmledu, How often would you say that you engage i",777.0,prefer not to say,prefer not to say,explicit_nonresponse,12,0,12
+"dmlfeet, How often do you inspect your feet?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,6,0,6
+"dmlfrveg, In a typical day, how many servings of ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,7,0,7
+"dmlgrain, In a typical day, how often do you cons",777.0,prefer not to say,prefer not to say,explicit_nonresponse,12,0,12
+"dmlhex, How often would you say that you engage i",777.0,prefer not to say,prefer not to say,explicit_nonresponse,5,0,5
+"dmlmd, Which of the following options best descri",777.0,prefer not to say,prefer not to say,explicit_nonresponse,117,0,117
+"dmlpor, When reflecting on your typical eating ha",777.0,prefer not to say,prefer not to say,explicit_nonresponse,14,0,14
+"dmlsugar, When reflecting on your typical eating ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,5,0,5
+"dmlvex, In a typical week, how often do you engag",777.0,prefer not to say,prefer not to say,explicit_nonresponse,6,0,6
+"dri2, About how many miles did you personally dri",99.0,don't know,don't know,uncertain_response,6,6,0
+"fh_dm2pt, Were either of your parents diagnosed w",555.0,unknown,unknown,uncertain_response,214,214,0
+"fh_dm2pt, Were either of your parents diagnosed w",777.0,prefer not to say,prefer not to say,explicit_nonresponse,2,2,0
+"fh_dm2sb, Has a sibling been diagnosed with Type ",555.0,unknown,unknown,uncertain_response,235,235,0
+"fh_dm2sb, Has a sibling been diagnosed with Type ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,2,2,0
+"food_insecurity_change_diet_frequency, How often ",555.0,don't know,don't know,uncertain_response,5,5,0
+"food_insecurity_change_diet_frequency, How often ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,2,2,0
+"mhoccur_ad, Dementia (Examples: Alzheimer's Disea",777.0,prefer not to say,prefer not to say,explicit_nonresponse,4,4,0
+"mhoccur_amd, Age-related macular degeneration (AM",777.0,prefer not to say,prefer not to say,explicit_nonresponse,29,29,0
+"mhoccur_ca, Cancer (any type)",777.0,prefer not to say,prefer not to say,explicit_nonresponse,8,8,0
+"mhoccur_circ, Circulation problems (Examples: art",777.0,prefer not to say,prefer not to say,explicit_nonresponse,5,5,0
+"mhoccur_clsh, High blood cholesterol",777.0,prefer not to say,prefer not to say,explicit_nonresponse,19,19,0
+"mhoccur_cns, Other neurological conditions",777.0,prefer not to say,prefer not to say,explicit_nonresponse,23,23,0
+"mhoccur_cogn, Mild cognitive impairment (known as",777.0,prefer not to say,prefer not to say,explicit_nonresponse,15,15,0
+"mhoccur_crt, Cataracts (in one or both eyes)",777.0,prefer not to say,prefer not to say,explicit_nonresponse,18,18,0
+"mhoccur_cvdot, Other heart issues (Examples: pace",777.0,prefer not to say,prefer not to say,explicit_nonresponse,6,6,0
+"mhoccur_ded, Dry eye (in one or both eyes)",777.0,prefer not to say,prefer not to say,explicit_nonresponse,9,9,0
+"mhoccur_ear, Hearing impairment",777.0,prefer not to say,prefer not to say,explicit_nonresponse,9,9,0
+"mhoccur_fall, Have you fallen in the last 12 mont",777.0,prefer not to say,prefer not to say,explicit_nonresponse,5,5,0
+"mhoccur_gi, Digestive problems (Examples: stomach",777.0,prefer not to say,prefer not to say,explicit_nonresponse,11,11,0
+"mhoccur_glc, Glaucoma (in one or both eyes)",777.0,prefer not to say,prefer not to say,explicit_nonresponse,18,18,0
+"mhoccur_hbp, High blood pressure",777.0,prefer not to say,prefer not to say,explicit_nonresponse,6,6,0
+"mhoccur_lbp, Low blood pressure",777.0,prefer not to say,prefer not to say,explicit_nonresponse,7,7,0
+"mhoccur_mi, Heart attack",777.0,prefer not to say,prefer not to say,explicit_nonresponse,4,4,0
+"mhoccur_ms, Multiple sclerosis",777.0,prefer not to say,prefer not to say,explicit_nonresponse,5,5,0
+"mhoccur_oa, Osteoporosis",777.0,prefer not to say,prefer not to say,explicit_nonresponse,14,14,0
+"mhoccur_obs, Obesity",777.0,prefer not to say,prefer not to say,explicit_nonresponse,34,34,0
+"mhoccur_pd, Parkinson's disease",777.0,prefer not to say,prefer not to say,explicit_nonresponse,6,6,0
+"mhoccur_pdr, Diabetic retinopathy (in one or both",777.0,prefer not to say,prefer not to say,explicit_nonresponse,14,14,0
+"mhoccur_plm, Chronic pulmonary (lung) problems (E",777.0,prefer not to say,prefer not to say,explicit_nonresponse,8,8,0
+"mhoccur_ra, Arthritis (joint pain)",777.0,prefer not to say,prefer not to say,explicit_nonresponse,11,11,0
+"mhoccur_rnl, Kidney problems",777.0,prefer not to say,prefer not to say,explicit_nonresponse,11,11,0
+"mhoccur_rvo, Retinal vascular occlusion (""stroke ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,17,17,0
+"mhoccur_strk, Stroke",777.0,prefer not to say,prefer not to say,explicit_nonresponse,5,5,0
+"mhoccur_ua, Urinary problems (Examples: urinary t",777.0,prefer not to say,prefer not to say,explicit_nonresponse,9,9,0
+"mhoccur_yn, Have you been diagnosed with any cond",777.0,prefer not to say,prefer not to say,explicit_nonresponse,29,29,0
+"pxahc1, About how long has it been since you last",777.0,prefer not to say,prefer not to say,explicit_nonresponse,2,2,0
+"pxahc10, During the past 12 months, was there any",555.0,don't know,don't know,uncertain_response,7,7,0
+"pxahc10, During the past 12 months, was there any",777.0,prefer not to say,prefer not to say,explicit_nonresponse,10,10,0
+"pxahc2, Was this a wellness visit, physical, or g",555.0,don't know,don't know,uncertain_response,9,9,0
+"pxahc2, Was this a wellness visit, physical, or g",777.0,prefer not to say,prefer not to say,explicit_nonresponse,3,3,0
+"pxahc3, About how long has it been since you last",555.0,don't know,don't know,uncertain_response,3,3,0
+"pxahc4, Is there a place that you USUALLY go to i",555.0,don't know,don't know,uncertain_response,11,11,0
+"pxahc4, Is there a place that you USUALLY go to i",777.0,prefer not to say,prefer not to say,explicit_nonresponse,5,5,0
+"pxahc5, What kind of place is it/do you go to mos",555.0,don't know,don't know,uncertain_response,1,1,0
+"pxahc5, What kind of place is it/do you go to mos",777.0,prefer not to say,prefer not to say,explicit_nonresponse,6,6,0
+"pxahc7, During the past 12 months, how many times",555.0,don't know,don't know,uncertain_response,3,3,0
+"pxahc7, During the past 12 months, how many times",777.0,prefer not to say,prefer not to say,explicit_nonresponse,5,5,0
+"pxahc8, During the past 12 months, have you been ",555.0,don't know,don't know,uncertain_response,2,2,0
+"pxahc8, During the past 12 months, have you been ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,2,2,0
+"pxahc9, During the past 12 months, have you DELAY",555.0,don't know,don't know,uncertain_response,5,5,0
+"pxahc9, During the past 12 months, have you DELAY",777.0,prefer not to say,prefer not to say,explicit_nonresponse,7,7,0
+"pxdhc1, You are treated with less courtesy than o",777.0,prefer not to say,prefer not to say,explicit_nonresponse,13,13,0
+"pxdhc2, You are treated with less respect than ot",777.0,prefer not to say,prefer not to say,explicit_nonresponse,14,14,0
+"pxdhc3, You receive poorer service than others.",777.0,prefer not to say,prefer not to say,explicit_nonresponse,18,18,0
+"pxdhc4, A doctor or nurse acts as if he or she th",777.0,prefer not to say,prefer not to say,explicit_nonresponse,16,16,0
+"pxdhc5, A doctor or nurse acts as if he or she is",777.0,prefer not to say,prefer not to say,explicit_nonresponse,7,7,0
+"pxdhc6, A doctor or nurse acts as if he or she is",777.0,prefer not to say,prefer not to say,explicit_nonresponse,13,13,0
+"pxdhc7, You feel like a doctor or nurse is not li",777.0,prefer not to say,prefer not to say,explicit_nonresponse,7,7,0
+"pxed1, What is the highest grade or level of scho",777.0,prefer not to say,prefer not to say,explicit_nonresponse,5,5,0
+"pxep1, Is English your first language?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,6,6,0
+"pxep3, Since you speak a language other than Engl",555.0,don't know,don't know,uncertain_response,1,1,0
+"pxfi1, The first statement is, ""The food that (I/",555.0,don't know,don't know,uncertain_response,21,21,0
+"pxfi1, The first statement is, ""The food that (I/",777.0,prefer not to say,prefer not to say,explicit_nonresponse,17,17,0
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",555.0,don't know,don't know,uncertain_response,21,21,0
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",777.0,prefer not to say,prefer not to say,explicit_nonresponse,14,14,0
+"pxfi3, In the last year, did you and/or other adu",555.0,don't know,don't know,uncertain_response,21,21,0
+"pxfi3, In the last year, did you and/or other adu",777.0,prefer not to say,prefer not to say,explicit_nonresponse,16,16,0
+"pxfi4, In the last 12 months, did you ever eat le",555.0,don't know,don't know,uncertain_response,16,16,0
+"pxfi4, In the last 12 months, did you ever eat le",777.0,prefer not to say,prefer not to say,explicit_nonresponse,21,21,0
+"pxfi5, In the last 12 months, were you ever hungr",555.0,don't know,don't know,uncertain_response,10,10,0
+"pxfi5, In the last 12 months, were you ever hungr",777.0,prefer not to say,prefer not to say,explicit_nonresponse,16,16,0
+"pxhi1, What is your living situation today?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,10,10,0
+"pxhi2, Think about the place you live. Do you hav",777.0,prefer not to say,prefer not to say,explicit_nonresponse,10,10,0
+"pxhic1, Insurance through a current or former emp",777.0,prefer not to say,prefer not to say,explicit_nonresponse,39,39,0
+"pxhic1, Insurance through a current or former emp",999.0,not sure,not sure,uncertain_response,74,74,0
+"pxhic2, Insurance purchased directly from an insu",777.0,prefer not to say,prefer not to say,explicit_nonresponse,41,41,0
+"pxhic2, Insurance purchased directly from an insu",999.0,not sure,not sure,uncertain_response,154,154,0
+"pxhic3, Medicare, for people 65 and older, or peo",777.0,prefer not to say,prefer not to say,explicit_nonresponse,30,30,0
+"pxhic3, Medicare, for people 65 and older, or peo",999.0,not sure,not sure,uncertain_response,86,86,0
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",777.0,prefer not to say,prefer not to say,explicit_nonresponse,25,25,0
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",999.0,not sure,not sure,uncertain_response,109,109,0
+"pxhic5, TRICARE or other military health care, in",777.0,prefer not to say,prefer not to say,explicit_nonresponse,30,30,0
+"pxhic5, TRICARE or other military health care, in",999.0,not sure,not sure,uncertain_response,84,84,0
+"pxhic7, Any other type of health insurance covera",777.0,prefer not to say,prefer not to say,explicit_nonresponse,29,29,0
+"pxhic7, Any other type of health insurance covera",999.0,not sure,not sure,uncertain_response,132,132,0
+"pxji1, Thinking about the next 12 months, how lik",0.0,not applicable,not applicable,not_applicable,995,995,0
+"pxji1, Thinking about the next 12 months, how lik",555.0,don't know,don't know,uncertain_response,109,109,0
+"pxji1, Thinking about the next 12 months, how lik",777.0,prefer not to say,prefer not to say,explicit_nonresponse,26,26,0
+"pxji2, About how easy would it be for you to find",0.0,not applicable,not applicable,not_applicable,894,894,0
+"pxji2, About how easy would it be for you to find",555.0,don't know,don't know,uncertain_response,263,263,0
+"pxji2, About how easy would it be for you to find",777.0,prefer not to say,prefer not to say,explicit_nonresponse,22,22,0
+"pxne1, What is the main type of housing in your n",555.0,don't know/not sure,don't know,uncertain_response,18,18,0
+"pxne1, What is the main type of housing in your n",777.0,prefer not to say,prefer not to say,explicit_nonresponse,9,9,0
+"pxne10, There are many interesting things to look",555.0,don't know/not sure,don't know,uncertain_response,37,37,0
+"pxne10, There are many interesting things to look",777.0,prefer not to say,prefer not to say,explicit_nonresponse,6,6,0
+"pxne11, How many motor vehicles in working order ",555.0,don't know / unsure,don't know,uncertain_response,10,10,0
+"pxne11, How many motor vehicles in working order ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,7,7,0
+"pxne12, There are many four-way intersections in ",555.0,don't know/not sure,don't know,uncertain_response,35,35,0
+"pxne12, There are many four-way intersections in ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,4,4,0
+"pxne13, The sidewalks in my neighborhood are well",555.0,don't know/not sure,don't know,uncertain_response,64,64,0
+"pxne13, The sidewalks in my neighborhood are well",777.0,prefer not to say,prefer not to say,explicit_nonresponse,19,19,0
+"pxne14, Places for bicycling (such as bike paths)",555.0,don't know/not sure,don't know,uncertain_response,213,213,0
+"pxne14, Places for bicycling (such as bike paths)",777.0,prefer not to say,prefer not to say,explicit_nonresponse,20,20,0
+"pxne15, There is so much traffic on the streets t",555.0,don't know/not sure,don't know,uncertain_response,146,146,0
+"pxne15, There is so much traffic on the streets t",777.0,prefer not to say,prefer not to say,explicit_nonresponse,10,10,0
+"pxne16, The crime rate in my neighborhood makes i",555.0,don't know/not sure,don't know,uncertain_response,55,55,0
+"pxne16, The crime rate in my neighborhood makes i",777.0,prefer not to say,prefer not to say,explicit_nonresponse,10,10,0
+"pxne17, There are many places to go within easy w",555.0,don't know/not sure,don't know,uncertain_response,15,15,0
+"pxne17, There are many places to go within easy w",777.0,prefer not to say,prefer not to say,explicit_nonresponse,5,5,0
+"pxne2, Many shops, stores, markets or other place",555.0,don't know/not sure,don't know,uncertain_response,13,13,0
+"pxne2, Many shops, stores, markets or other place",777.0,prefer not to say,prefer not to say,explicit_nonresponse,6,6,0
+"pxne3, It is within a 10-15 minute walk to a tran",555.0,don't know/not sure,don't know,uncertain_response,110,110,0
+"pxne3, It is within a 10-15 minute walk to a tran",777.0,prefer not to say,prefer not to say,explicit_nonresponse,11,11,0
+"pxne4, There are sidewalks on most of the streets",88.0,does not apply to my neighborhood,does not apply to my neighborhood,not_applicable,55,55,0
+"pxne4, There are sidewalks on most of the streets",555.0,don't know/not sure,don't know,uncertain_response,5,5,0
+"pxne4, There are sidewalks on most of the streets",777.0,prefer not to say,prefer not to say,explicit_nonresponse,2,2,0
+"pxne5, There are facilities to bicycle in or near",88.0,does not apply to my neighborhood,does not apply to my neighborhood,not_applicable,61,61,0
+"pxne5, There are facilities to bicycle in or near",555.0,don't know/not sure,don't know,uncertain_response,32,32,0
+"pxne5, There are facilities to bicycle in or near",777.0,prefer not to say,prefer not to say,explicit_nonresponse,3,3,0
+"pxne6, My neighborhood has several free or low co",555.0,don't know/not sure,don't know,uncertain_response,47,47,0
+"pxne6, My neighborhood has several free or low co",777.0,prefer not to say,prefer not to say,explicit_nonresponse,9,9,0
+"pxne7, The crime rate in my neighborhood makes it",555.0,don't know/not sure,don't know,uncertain_response,86,86,0
+"pxne7, The crime rate in my neighborhood makes it",777.0,prefer not to say,prefer not to say,explicit_nonresponse,7,7,0
+"pxne8, There is so much traffic on the streets th",555.0,don't know/not sure,don't know,uncertain_response,16,16,0
+"pxne8, There is so much traffic on the streets th",777.0,prefer not to say,prefer not to say,explicit_nonresponse,4,4,0
+"pxpa1, In the last 12 months, have you delayed ge",555.0,don't know,don't know,uncertain_response,6,6,0
+"pxpa1, In the last 12 months, have you delayed ge",777.0,prefer not to say,prefer not to say,explicit_nonresponse,9,9,0
+"pxpa2, Did any other person in your household del",555.0,don't know,don't know,uncertain_response,34,34,0
+"pxpa2, Did any other person in your household del",777.0,prefer not to say,prefer not to say,explicit_nonresponse,10,10,0
+"pxpa3, In the last 12 months, was there any time ",555.0,don't know,don't know,uncertain_response,5,5,0
+"pxpa3, In the last 12 months, was there any time ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,16,16,0
+"pxpa4, In the last 12 months, was there any time ",555.0,don't know,don't know,uncertain_response,33,33,0
+"pxpa4, In the last 12 months, was there any time ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,20,20,0
+"pxrd1, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,64,64,0
+"pxrd10, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,42,42,0
+"pxrd11, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,40,40,0
+"pxrd12, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,3,3,0
+"pxrd13, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,34,34,0
+"pxrd14, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,37,37,0
+"pxrd15, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,7,7,0
+"pxrd16, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,35,35,0
+"pxrd17, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,39,39,0
+"pxrd18, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,4,4,0
+"pxrd19, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,35,35,0
+"pxrd2, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,34,34,0
+"pxrd20, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,39,39,0
+"pxrd21, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,4,4,0
+"pxrd22, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,40,40,0
+"pxrd23, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,41,41,0
+"pxrd24, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,6,6,0
+"pxrd25, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,39,39,0
+"pxrd26, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,36,36,0
+"pxrd27, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,4,4,0
+"pxrd28, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,30,30,0
+"pxrd29, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,29,29,0
+"pxrd3, On a scale of 1-6, how stressful was this ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,9,9,0
+"pxrd30, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,2,2,0
+"pxrd31, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,36,36,0
+"pxrd32, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,39,39,0
+"pxrd33, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,9,9,0
+"pxrd34, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,38,38,0
+"pxrd35, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,44,44,0
+"pxrd36, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,4,4,0
+"pxrd37, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,37,37,0
+"pxrd38, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,43,43,0
+"pxrd39, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,5,5,0
+"pxrd4, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,54,54,0
+"pxrd40, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,33,33,0
+"pxrd41, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,32,32,0
+"pxrd42, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,4,4,0
+"pxrd43, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,42,42,0
+"pxrd44, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,45,45,0
+"pxrd45, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,5,5,0
+"pxrd46, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,36,36,0
+"pxrd47, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,39,39,0
+"pxrd48, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,4,4,0
+"pxrd49, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,34,34,0
+"pxrd5, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,42,42,0
+"pxrd50, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,42,42,0
+"pxrd51, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,3,3,0
+"pxrd52, In the Past Year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,141,141,0
+"pxrd53, In your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,139,139,0
+"pxrd54, On a scale of 1-6, how stressful was this",777.0,prefer not to say,prefer not to say,explicit_nonresponse,9,9,0
+"pxrd6, On a scale of 1-6, how stressful was this ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,7,7,0
+"pxrd7, How often in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,50,50,0
+"pxrd8, How often in your entire life?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,42,42,0
+"sualcage, At what age did you start drinking alco",999.0,prefer not to say,prefer not to say,explicit_nonresponse,3,3,0
+"sualcdrv, Do you drive after having a drink, even",777.0,prefer not to say,prefer not to say,explicit_nonresponse,16,16,0
+"sualckncf, Have you ever consumed alcohol?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,19,19,0
+"subrdosfr, During the average week, how many 12 o",999.0,prefer not to say,prefer not to say,explicit_nonresponse,1,1,0
+"subrkncf, Have you had any beer or ale in the pas",777.0,prefer not to say,prefer not to say,explicit_nonresponse,2,2,0
+"sulqdosfr, During the average week, how many 1.5 ",777.0,prefer not to say,prefer not to say,explicit_nonresponse,2,2,0
+"sulqkncf, Have you had any liquor in the past yea",777.0,prefer not to say,prefer not to say,explicit_nonresponse,3,3,0
+"susmkcdur, Do you smoke now?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,4,4,0
+"susmkdosfr, On average how many cigarettes do/did",999.0,prefer not to say,prefer not to say,explicit_nonresponse,4,4,0
+"susmkncf, Have you smoked at least 100 cigarettes",777.0,prefer not to say,prefer not to say,explicit_nonresponse,15,15,0
+"susmkstaage, At what age did you start smoking? (",999.0,prefer not to say,prefer not to say,explicit_nonresponse,1,1,0
+"susmkstoage, How many total years have you smoked",999.0,prefer not to say,prefer not to say,explicit_nonresponse,8,8,0
+"suvpkncf1, Have you ever vaped or used e-cigarett",777.0,prefer not to say,prefer not to say,explicit_nonresponse,3,3,0
+"suvptoyr, How many total years have you consumed ",999.0,prefer not to say,prefer not to say,explicit_nonresponse,8,8,0
+"suwndosfr, During the average week, how many 5 oz",777.0,prefer not to say,prefer not to say,explicit_nonresponse,1,1,0
+"suwnkncf, Have you had any wine in the past year?",777.0,prefer not to say,prefer not to say,explicit_nonresponse,2,2,0

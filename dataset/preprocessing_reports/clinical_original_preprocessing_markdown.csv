@@ -1,0 +1,208 @@
+cell,markdown
+1,<h1> Preprocess dataset
+2,"<h2 style=""color:blue;"">Notes</h2>
+*Marijuana use not assessed for participants living in Alabama because it is an illegal substance.
+
+*HbA1c need to verify as there are 2 variables. lbscat_a1c HbA1c (Lab) and import_hba1c (HbA1c (Imported))"
+3,"<h1 style=""color:yellow;"">Clinical Data preprocess</h1>"
+4,"
+<h3 style=""color:green;""> 1. Remove cognitive data. (MoCA block)</h3>
+    - Contain overlapping cognitive information
+    - MoCA could potentially reflect downstream effects of diabetes.
+
+<h3 style=""color:blue;"">  
+Do CGM, wearable and environmental data add information beyond conventional clinical measurements for distinguishing diabetes-related phenotypes? </h3>
+
+"
+8,"<h2 style=""color:red;"">Temp</h2>"
+12,"<h2 style=""color:red;"">Temp End</h2>"
+14," <h3 style=""color:green;""> 2. Dataset contains 2 diastolic and 2 systolic measurement which we will take mean value and remove the original reading. </h3>
+"
+15,Individual repeated blood pressure and heart-rate measurements were excluded because participant-level mean values were already derived and retained. This reduces redundant information while preserving the overall physiological measurement.
+17,"<h3 style=""color:green;"">3. Remove height_cm, weight_kg, hip_cm, waist_hip_ratio </h3>"
+18,"BMI and waist circumference were retained to represent overall and central adiposity, respectively. Height and weight were excluded because they are incorporated into BMI, while hip circumference and waist-to-hip ratio were excluded from the primary feature set to reduce derived and correlated anthropometric information.
+"
+19,"<h3 style=""color:red;"">Both waist circumference and waist-to-hip ratio are interpreted differently by sex, so the ratio does not solve the missing-sex problem.</h3>"
+21,"<h3 style=""color:green;""> 4. For kidney functions excluded are - 
+""egfr_estimated"",         
+    ""bun_creatinine_ratio"",    
+    ""urine_albumin_mgdl"",      
+    ""urine_creatinine_mgdl</h3>"
+22,"eGFR already summarizes renal filtration using creatinine-related information, and ACR summarizes urine albumin relative to urine creatinine"
+23,"<h2 style=""color:red;""> bun_mgdl us excluded but should i include it ?</h2>"
+24,"eGFR and albumin-to-creatinine ratio (ACR) were retained as summary measures of renal filtration and kidney damage, respectively. Serum creatinine and the individual urine albumin and creatinine measurements were excluded to reduce redundancy with these derived measures. BUN and the BUN-to-creatinine ratio were excluded from the primary feature set because they provide less specific and partly overlapping information on renal function."
+26,"<h3 style=""color:blue;"">Monofilament Test
+
+<h4>The monofilament test, also known as the Semmes-Weinstein monofilament test, is widely utilized as a clinical assessment tool for evaluating tactile sensitivity and detecting peripheral neuropathy (nerve damage of the extremities). During the test, a small, flexible nylon filament is applied to the sole of the feet (sites A, B and C), exerting a predetermined amount of pressure. The patient is then asked to report whether they feel the sensation. By recording the responses, healthcare providers identify areas of reduced sensitivity, which may indicate nerve damage. Scoring eight correct responses out of ten applications is typically considered normal. If a patient responds correctly to one to seven applications, it indicates reduced sensation, while no correct responses suggest absent sensation.</h4></h3>"
+27,"<h3 style=""color:green;"">5. Eye tests are removed for now from dataset. This includes clinical and survey. </h3>"
+28,"They represent specialised ophthalmic examinations, visual-function measurements, or retinal imaging acquisition information, rather than conventional clinical measurements used for your primary T2D baseline."
+30,"<h3 style=""color:green;"">  6.Remove derived pulse pressure </h3>
+
+`pulse_pressure` was calculated as:
+
+`sbp_mean - dbp_mean`
+
+Because both mean systolic and mean diastolic blood pressure are retained,
+pulse pressure does not provide independent information and introduces a
+deterministic derived feature.
+
+It is therefore excluded from the primary modelling dataset. The original
+SBP and DBP summary measurements are retained."
+32,Check clinical process
+34,"<h1 style=""color:yellow;"">Survey data preprocess</h1>"
+35,"### Survey preprocessing — Remove direct diabetes-status and treatment leakage
+
+Several questionnaire variables directly describe diabetes diagnosis or treatment status. These variables closely correspond to the AI-READI `study_group` categories and could allow the model to reconstruct the target rather than learn independent clinical, wearable, CGM, or environmental patterns.
+
+The following variables are therefore excluded from modelling:
+
+- `cmtrt_a1c` — use of pills to control A1C
+- `cmtrt_glcs` — use of non-insulin injections for glucose control
+- `cmtrt_insln` — insulin use
+- `cmtrt_lfst` — lifestyle changes for glucose control
+- `mhterm_dm1` — Type 1 diabetes diagnosis
+- `mhterm_dm2` — Type 2 diabetes diagnosis
+- `mhterm_predm` — prediabetes diagnosis
+- `mh_dm_age` — age at diabetes diagnosis
+- `mh_a1c` — history of elevated A1C
+
+These variables are removed from the modelling dataset but remain available in the original merged dataset."
+37,"<h1 style=""color:yellow;"">Refer doc Survey Preprocessing — CES-D-10 Depression Questionnaire </h1>"
+39,"<h1 style=""color:yellow;"">Check ref ### PAID-5 Questionnaire — Feature Selection (On Hold) </h1>
+"
+40,"### PAID-5 Questionnaire Preprocessing
+
+- Retained 5 individual items and `paidscore`.
+- Verified valid item responses (`0–4`) and total score (`0–20`).
+- Confirmed `paidscore` matches the five-item sum for all 2,207 complete records.
+- No `777` codes detected; missing values already represented as `NaN`.
+- Identified a likely duplicate-item error in the OMOP mapping formula; recorded scores are correct.
+- Flagged all PAID-5 features for exclusion from early T2D detection models due to potential diagnosis-related leakage."
+42,"<h1 style=""color:yellow;"">### DML Questionnaire Preprocessing (Diabetes Survey)<h1>"
+43,"- ***10 DML features retained** in the general cleaned dataset.
+- Official AI-READI OMOP mapping verified:** `0`, `5`, and `10` represent valid ordinal responses (higher = healthier/more frequent self-care).
+- Missingness:** `777` = ""Prefer not to say""; converted to `NaN` (190 responses).
+- Leakage control:** Flagged `dmledu`, `dmlfeet`, and `dmlmd` for exclusion from early T2D detection models because they reflect diabetes management.
+- Remaining 7 lifestyle features** retained as candidate predictors.
+- Source:** AI-READI OMOP Mapping Table."
+45,lllll
+47,"<h1 style=""color:yellow;"">CGM Data Preprocessing </h1>"
+49,"## CGM preprocessing and feature engineering
+
+### Data source
+
+Continuous glucose monitoring data were collected using Dexcom G6 devices.
+The raw AI-READI CGM files contain timestamped Estimated Glucose Value (EGV)
+measurements in mg/dL, generally sampled at approximately 5-minute intervals.
+
+The raw CGM data do not directly contain participant-level modelling features.
+Summary variables were therefore engineered from each participant's glucose
+time series.
+
+### Engineered features
+
+The following features were calculated from the raw EGV measurements:
+
+**Overall glucose**
+- Mean glucose
+- Standard deviation
+- Coefficient of variation
+- Minimum and maximum glucose
+- Glucose Management Indicator (GMI)
+
+**Day-level variability**
+- Mean of daily mean glucose values
+- Standard deviation of daily mean glucose
+- Mean daily glucose standard deviation
+- Day-to-day glucose variability
+
+**Glucose-range metrics**
+- Time below 54 mg/dL
+- Time between 54–69 mg/dL
+- Time in range 70–180 mg/dL
+- Time between 181–250 mg/dL
+- Time above 250 mg/dL
+- Time in tighter range 70–140 mg/dL
+- Time between 140–180 mg/dL
+- Time above 180 mg/dL
+
+### Quality-control / coverage variables
+
+The following variables describe data availability or preprocessing quality
+rather than participant glucose physiology:
+
+- `cgm_n_readings`
+- `cgm_n_days`
+- `cgm_mean_manifest`
+- `cgm_mean_match`
+
+These will not be used as modelling predictors.Several engineered CGM variables were also excluded because they are deterministic
+or near-deterministic representations of features already retained:
+
+- `cgm_gmi` — calculated directly from mean CGM glucose
+- `cgm_t_gt180` — equivalent to the combined 181–250 and >250 mg/dL ranges
+- `cgm_mean_of_daily_means` — highly overlapping with overall mean glucose
+
+The underlying clinically interpretable glucose level, variability and
+time-in-range variables are retained.
+
+### Redundant derived variables
+
+Some CGM variables are mathematical transformations or combinations of other
+CGM variables. These are removed from the primary feature set to avoid giving
+the model duplicate representations of the same information.
+
+### Clinical questions
+
+- Which CGM metrics are most clinically useful for distinguishing the four
+  AI-READI study groups?
+- Is GMI useful when laboratory HbA1c and mean CGM glucose are already available?
+- Which time-in-range metrics should form the primary clinically interpretable set?
+- Should day-to-day variability metrics be included in the primary analysis?"
+51,"### Wearable feature preprocessing
+
+The AI-READI Garmin wearable time series were summarized into participant-level
+features describing heart rate, oxygen saturation, respiratory rate, stress,
+physical activity, calorie expenditure, and sleep.
+
+The upstream wearable processing was revised to:
+
+- convert timestamps to participant-local time;
+- remove invalid/device sentinel measurements;
+- distinguish daytime and nighttime measurements;
+- summarize repeated physiological measurements at participant level;
+- calculate physical activity using valid wear days;
+- summarize sleep on a nightly rather than calendar-day basis; and
+- normalize calorie measures by day rather than using monitoring-period totals.
+
+For modelling, variables that primarily reflect recording duration or data
+coverage are excluded.
+
+The following variables are removed:
+
+- `wear_n_wear_days`: number of valid recording days; primarily a coverage/QC measure.
+- `wear_total_steps`: cumulative step count depends on the number of valid wear days.
+- `wear_sleep_total_min`: cumulative sleep duration depends on the number of recorded nights.
+
+Daily or nightly normalized alternatives are retained:
+
+- `wear_steps_mean_daily`
+- `wear_sleep_mean_nightly_min`
+- `wear_sleep_sd_nightly_min`
+
+The remaining physiological and behavioural wearable summaries are retained at
+this stage. Further redundancy or correlation will be assessed during feature
+analysis rather than removing potentially useful wearable information a priori.
+
+### Questions for clinical discussion
+
+- Is the operational daytime period (07:00–22:00) clinically appropriate?
+- Should Garmin stress measurements be included in the primary wearable feature set?
+- Is the ≥500 steps/day definition appropriate for identifying valid activity days?
+- Which wearable domains are most relevant for distinguishing the four AI-READI
+  diabetes-related management/severity groups?"
+53,"<h3 style=""color:green;"">Run all preprocess</h3>"
+57,"<h3 style=""color:green;"">Save clinical data preprocess </h3>"
+60,"Check dml response. 
+What the value represents and how is it spread"
+63,Diet score validation

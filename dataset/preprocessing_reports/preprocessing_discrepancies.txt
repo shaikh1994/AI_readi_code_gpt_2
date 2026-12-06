@@ -1,0 +1,262 @@
+Total differing values: 235
+Differing columns: 19
+
+=== DIFFERENCE SUMMARY ===
+column                                             original  reconstructed
+diet1, How many times a week did you eat fast foo  777.0     NaN                2
+diet2, How many servings of fruit did you eat eac  777.0     NaN                9
+diet3, How many servings of vegetables did you ea  777.0     NaN                6
+diet4, How many regular sodas or glasses of sweet  777.0     NaN               10
+diet5, How many times a week did you eat beans (l  777.0     NaN                3
+diet6, How many times a week did you eat regular   777.0     NaN                2
+diet7, How many times a week did you eat desserts  777.0     NaN                3
+diet8, How much margarine, butter, or meat fat do  777.0     NaN                3
+diet9, How many servings of fruit juice did you d  777.0     NaN                7
+dmlact, What would you consider your typical acti  777.0     NaN                6
+dmledu, How often would you say that you engage i  777.0     NaN               12
+dmlfeet, How often do you inspect your feet?       777.0     NaN                6
+dmlfrveg, In a typical day, how many servings of   777.0     NaN                7
+dmlgrain, In a typical day, how often do you cons  777.0     NaN               12
+dmlhex, How often would you say that you engage i  777.0     NaN                5
+dmlmd, Which of the following options best descri  777.0     NaN              117
+dmlpor, When reflecting on your typical eating ha  777.0     NaN               14
+dmlsugar, When reflecting on your typical eating   777.0     NaN                5
+dmlvex, In a typical week, how often do you engag  777.0     NaN                6
+
+=== ALL DIFFERENCES ===
+person_id                                            column  original  reconstructed
+     1195 diet1, How many times a week did you eat fast foo     777.0            NaN
+     4285 diet1, How many times a week did you eat fast foo     777.0            NaN
+     1139 diet2, How many servings of fruit did you eat eac     777.0            NaN
+     4012 diet2, How many servings of fruit did you eat eac     777.0            NaN
+     4370 diet2, How many servings of fruit did you eat eac     777.0            NaN
+     7155 diet2, How many servings of fruit did you eat eac     777.0            NaN
+     7177 diet2, How many servings of fruit did you eat eac     777.0            NaN
+     7206 diet2, How many servings of fruit did you eat eac     777.0            NaN
+     7613 diet2, How many servings of fruit did you eat eac     777.0            NaN
+     7668 diet2, How many servings of fruit did you eat eac     777.0            NaN
+     7775 diet2, How many servings of fruit did you eat eac     777.0            NaN
+     1701 diet3, How many servings of vegetables did you ea     777.0            NaN
+     4550 diet3, How many servings of vegetables did you ea     777.0            NaN
+     7096 diet3, How many servings of vegetables did you ea     777.0            NaN
+     7155 diet3, How many servings of vegetables did you ea     777.0            NaN
+     7613 diet3, How many servings of vegetables did you ea     777.0            NaN
+     7668 diet3, How many servings of vegetables did you ea     777.0            NaN
+     1139 diet4, How many regular sodas or glasses of sweet     777.0            NaN
+     1264 diet4, How many regular sodas or glasses of sweet     777.0            NaN
+     1313 diet4, How many regular sodas or glasses of sweet     777.0            NaN
+     1481 diet4, How many regular sodas or glasses of sweet     777.0            NaN
+     4285 diet4, How many regular sodas or glasses of sweet     777.0            NaN
+     4314 diet4, How many regular sodas or glasses of sweet     777.0            NaN
+     4345 diet4, How many regular sodas or glasses of sweet     777.0            NaN
+     4370 diet4, How many regular sodas or glasses of sweet     777.0            NaN
+     4618 diet4, How many regular sodas or glasses of sweet     777.0            NaN
+     7651 diet4, How many regular sodas or glasses of sweet     777.0            NaN
+     1481 diet5, How many times a week did you eat beans (l     777.0            NaN
+     7212 diet5, How many times a week did you eat beans (l     777.0            NaN
+     7613 diet5, How many times a week did you eat beans (l     777.0            NaN
+     4370 diet6, How many times a week did you eat regular      777.0            NaN
+     7552 diet6, How many times a week did you eat regular      777.0            NaN
+     1313 diet7, How many times a week did you eat desserts     777.0            NaN
+     1481 diet7, How many times a week did you eat desserts     777.0            NaN
+     7552 diet7, How many times a week did you eat desserts     777.0            NaN
+     1586 diet8, How much margarine, butter, or meat fat do     777.0            NaN
+     4251 diet8, How much margarine, butter, or meat fat do     777.0            NaN
+     4314 diet8, How much margarine, butter, or meat fat do     777.0            NaN
+     1139 diet9, How many servings of fruit juice did you d     777.0            NaN
+     1481 diet9, How many servings of fruit juice did you d     777.0            NaN
+     1519 diet9, How many servings of fruit juice did you d     777.0            NaN
+     4141 diet9, How many servings of fruit juice did you d     777.0            NaN
+     4314 diet9, How many servings of fruit juice did you d     777.0            NaN
+     4370 diet9, How many servings of fruit juice did you d     777.0            NaN
+     7177 diet9, How many servings of fruit juice did you d     777.0            NaN
+     1056 dmlact, What would you consider your typical acti     777.0            NaN
+     1135 dmlact, What would you consider your typical acti     777.0            NaN
+     1160 dmlact, What would you consider your typical acti     777.0            NaN
+     1313 dmlact, What would you consider your typical acti     777.0            NaN
+     1469 dmlact, What would you consider your typical acti     777.0            NaN
+     7093 dmlact, What would you consider your typical acti     777.0            NaN
+     1314 dmledu, How often would you say that you engage i     777.0            NaN
+     1469 dmledu, How often would you say that you engage i     777.0            NaN
+     1620 dmledu, How often would you say that you engage i     777.0            NaN
+     4132 dmledu, How often would you say that you engage i     777.0            NaN
+     4141 dmledu, How often would you say that you engage i     777.0            NaN
+     4285 dmledu, How often would you say that you engage i     777.0            NaN
+     4361 dmledu, How often would you say that you engage i     777.0            NaN
+     7032 dmledu, How often would you say that you engage i     777.0            NaN
+     7070 dmledu, How often would you say that you engage i     777.0            NaN
+     7093 dmledu, How often would you say that you engage i     777.0            NaN
+     7114 dmledu, How often would you say that you engage i     777.0            NaN
+     7159 dmledu, How often would you say that you engage i     777.0            NaN
+     1180      dmlfeet, How often do you inspect your feet?     777.0            NaN
+     1188      dmlfeet, How often do you inspect your feet?     777.0            NaN
+     1620      dmlfeet, How often do you inspect your feet?     777.0            NaN
+     4141      dmlfeet, How often do you inspect your feet?     777.0            NaN
+     7070      dmlfeet, How often do you inspect your feet?     777.0            NaN
+     7761      dmlfeet, How often do you inspect your feet?     777.0            NaN
+     1135 dmlfrveg, In a typical day, how many servings of      777.0            NaN
+     1469 dmlfrveg, In a typical day, how many servings of      777.0            NaN
+     4078 dmlfrveg, In a typical day, how many servings of      777.0            NaN
+     4280 dmlfrveg, In a typical day, how many servings of      777.0            NaN
+     4285 dmlfrveg, In a typical day, how many servings of      777.0            NaN
+     7019 dmlfrveg, In a typical day, how many servings of      777.0            NaN
+     7198 dmlfrveg, In a typical day, how many servings of      777.0            NaN
+     1255 dmlgrain, In a typical day, how often do you cons     777.0            NaN
+     1264 dmlgrain, In a typical day, how often do you cons     777.0            NaN
+     1469 dmlgrain, In a typical day, how often do you cons     777.0            NaN
+     1475 dmlgrain, In a typical day, how often do you cons     777.0            NaN
+     1672 dmlgrain, In a typical day, how often do you cons     777.0            NaN
+     4313 dmlgrain, In a typical day, how often do you cons     777.0            NaN
+     4317 dmlgrain, In a typical day, how often do you cons     777.0            NaN
+     4364 dmlgrain, In a typical day, how often do you cons     777.0            NaN
+     4616 dmlgrain, In a typical day, how often do you cons     777.0            NaN
+     7421 dmlgrain, In a typical day, how often do you cons     777.0            NaN
+     7687 dmlgrain, In a typical day, how often do you cons     777.0            NaN
+     7764 dmlgrain, In a typical day, how often do you cons     777.0            NaN
+     1056 dmlhex, How often would you say that you engage i     777.0            NaN
+     1718 dmlhex, How often would you say that you engage i     777.0            NaN
+     4264 dmlhex, How often would you say that you engage i     777.0            NaN
+     7093 dmlhex, How often would you say that you engage i     777.0            NaN
+     7159 dmlhex, How often would you say that you engage i     777.0            NaN
+     1024 dmlmd, Which of the following options best descri     777.0            NaN
+     1026 dmlmd, Which of the following options best descri     777.0            NaN
+     1029 dmlmd, Which of the following options best descri     777.0            NaN
+     1033 dmlmd, Which of the following options best descri     777.0            NaN
+     1049 dmlmd, Which of the following options best descri     777.0            NaN
+     1062 dmlmd, Which of the following options best descri     777.0            NaN
+     1075 dmlmd, Which of the following options best descri     777.0            NaN
+     1093 dmlmd, Which of the following options best descri     777.0            NaN
+     1135 dmlmd, Which of the following options best descri     777.0            NaN
+     1166 dmlmd, Which of the following options best descri     777.0            NaN
+     1168 dmlmd, Which of the following options best descri     777.0            NaN
+     1171 dmlmd, Which of the following options best descri     777.0            NaN
+     1185 dmlmd, Which of the following options best descri     777.0            NaN
+     1188 dmlmd, Which of the following options best descri     777.0            NaN
+     1225 dmlmd, Which of the following options best descri     777.0            NaN
+     1260 dmlmd, Which of the following options best descri     777.0            NaN
+     1266 dmlmd, Which of the following options best descri     777.0            NaN
+     1277 dmlmd, Which of the following options best descri     777.0            NaN
+     1293 dmlmd, Which of the following options best descri     777.0            NaN
+     1302 dmlmd, Which of the following options best descri     777.0            NaN
+     1314 dmlmd, Which of the following options best descri     777.0            NaN
+     1323 dmlmd, Which of the following options best descri     777.0            NaN
+     1324 dmlmd, Which of the following options best descri     777.0            NaN
+     1346 dmlmd, Which of the following options best descri     777.0            NaN
+     1349 dmlmd, Which of the following options best descri     777.0            NaN
+     1381 dmlmd, Which of the following options best descri     777.0            NaN
+     1389 dmlmd, Which of the following options best descri     777.0            NaN
+     1397 dmlmd, Which of the following options best descri     777.0            NaN
+     1451 dmlmd, Which of the following options best descri     777.0            NaN
+     1453 dmlmd, Which of the following options best descri     777.0            NaN
+     1454 dmlmd, Which of the following options best descri     777.0            NaN
+     1456 dmlmd, Which of the following options best descri     777.0            NaN
+     1459 dmlmd, Which of the following options best descri     777.0            NaN
+     1461 dmlmd, Which of the following options best descri     777.0            NaN
+     1467 dmlmd, Which of the following options best descri     777.0            NaN
+     1469 dmlmd, Which of the following options best descri     777.0            NaN
+     1471 dmlmd, Which of the following options best descri     777.0            NaN
+     1472 dmlmd, Which of the following options best descri     777.0            NaN
+     1550 dmlmd, Which of the following options best descri     777.0            NaN
+     1554 dmlmd, Which of the following options best descri     777.0            NaN
+     1574 dmlmd, Which of the following options best descri     777.0            NaN
+     1579 dmlmd, Which of the following options best descri     777.0            NaN
+     1584 dmlmd, Which of the following options best descri     777.0            NaN
+     1600 dmlmd, Which of the following options best descri     777.0            NaN
+     1617 dmlmd, Which of the following options best descri     777.0            NaN
+     1620 dmlmd, Which of the following options best descri     777.0            NaN
+     1640 dmlmd, Which of the following options best descri     777.0            NaN
+     1651 dmlmd, Which of the following options best descri     777.0            NaN
+     1654 dmlmd, Which of the following options best descri     777.0            NaN
+     1672 dmlmd, Which of the following options best descri     777.0            NaN
+     1676 dmlmd, Which of the following options best descri     777.0            NaN
+     1701 dmlmd, Which of the following options best descri     777.0            NaN
+     1703 dmlmd, Which of the following options best descri     777.0            NaN
+     1717 dmlmd, Which of the following options best descri     777.0            NaN
+     1718 dmlmd, Which of the following options best descri     777.0            NaN
+     1722 dmlmd, Which of the following options best descri     777.0            NaN
+     1746 dmlmd, Which of the following options best descri     777.0            NaN
+     4002 dmlmd, Which of the following options best descri     777.0            NaN
+     4044 dmlmd, Which of the following options best descri     777.0            NaN
+     4069 dmlmd, Which of the following options best descri     777.0            NaN
+     4158 dmlmd, Which of the following options best descri     777.0            NaN
+     4169 dmlmd, Which of the following options best descri     777.0            NaN
+     4176 dmlmd, Which of the following options best descri     777.0            NaN
+     4192 dmlmd, Which of the following options best descri     777.0            NaN
+     4217 dmlmd, Which of the following options best descri     777.0            NaN
+     4265 dmlmd, Which of the following options best descri     777.0            NaN
+     4314 dmlmd, Which of the following options best descri     777.0            NaN
+     4324 dmlmd, Which of the following options best descri     777.0            NaN
+     4354 dmlmd, Which of the following options best descri     777.0            NaN
+     4360 dmlmd, Which of the following options best descri     777.0            NaN
+     4370 dmlmd, Which of the following options best descri     777.0            NaN
+     4397 dmlmd, Which of the following options best descri     777.0            NaN
+     4440 dmlmd, Which of the following options best descri     777.0            NaN
+     4501 dmlmd, Which of the following options best descri     777.0            NaN
+     4523 dmlmd, Which of the following options best descri     777.0            NaN
+     4535 dmlmd, Which of the following options best descri     777.0            NaN
+     4598 dmlmd, Which of the following options best descri     777.0            NaN
+     4640 dmlmd, Which of the following options best descri     777.0            NaN
+     7008 dmlmd, Which of the following options best descri     777.0            NaN
+     7017 dmlmd, Which of the following options best descri     777.0            NaN
+     7032 dmlmd, Which of the following options best descri     777.0            NaN
+     7070 dmlmd, Which of the following options best descri     777.0            NaN
+     7093 dmlmd, Which of the following options best descri     777.0            NaN
+     7108 dmlmd, Which of the following options best descri     777.0            NaN
+     7132 dmlmd, Which of the following options best descri     777.0            NaN
+     7159 dmlmd, Which of the following options best descri     777.0            NaN
+     7173 dmlmd, Which of the following options best descri     777.0            NaN
+     7177 dmlmd, Which of the following options best descri     777.0            NaN
+     7196 dmlmd, Which of the following options best descri     777.0            NaN
+     7207 dmlmd, Which of the following options best descri     777.0            NaN
+     7220 dmlmd, Which of the following options best descri     777.0            NaN
+     7254 dmlmd, Which of the following options best descri     777.0            NaN
+     7293 dmlmd, Which of the following options best descri     777.0            NaN
+     7311 dmlmd, Which of the following options best descri     777.0            NaN
+     7334 dmlmd, Which of the following options best descri     777.0            NaN
+     7340 dmlmd, Which of the following options best descri     777.0            NaN
+     7365 dmlmd, Which of the following options best descri     777.0            NaN
+     7381 dmlmd, Which of the following options best descri     777.0            NaN
+     7402 dmlmd, Which of the following options best descri     777.0            NaN
+     7425 dmlmd, Which of the following options best descri     777.0            NaN
+     7461 dmlmd, Which of the following options best descri     777.0            NaN
+     7463 dmlmd, Which of the following options best descri     777.0            NaN
+     7491 dmlmd, Which of the following options best descri     777.0            NaN
+     7520 dmlmd, Which of the following options best descri     777.0            NaN
+     7576 dmlmd, Which of the following options best descri     777.0            NaN
+     7625 dmlmd, Which of the following options best descri     777.0            NaN
+     7631 dmlmd, Which of the following options best descri     777.0            NaN
+     7661 dmlmd, Which of the following options best descri     777.0            NaN
+     7662 dmlmd, Which of the following options best descri     777.0            NaN
+     7725 dmlmd, Which of the following options best descri     777.0            NaN
+     7753 dmlmd, Which of the following options best descri     777.0            NaN
+     7758 dmlmd, Which of the following options best descri     777.0            NaN
+     7768 dmlmd, Which of the following options best descri     777.0            NaN
+     7771 dmlmd, Which of the following options best descri     777.0            NaN
+     7776 dmlmd, Which of the following options best descri     777.0            NaN
+     7788 dmlmd, Which of the following options best descri     777.0            NaN
+     7795 dmlmd, Which of the following options best descri     777.0            NaN
+     1129 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     1135 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     1314 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     1718 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     1785 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     4012 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     4370 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     4550 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     4561 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     7019 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     7093 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     7206 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     7365 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     7778 dmlpor, When reflecting on your typical eating ha     777.0            NaN
+     1056 dmlsugar, When reflecting on your typical eating      777.0            NaN
+     1469 dmlsugar, When reflecting on your typical eating      777.0            NaN
+     1672 dmlsugar, When reflecting on your typical eating      777.0            NaN
+     4300 dmlsugar, When reflecting on your typical eating      777.0            NaN
+     4505 dmlsugar, When reflecting on your typical eating      777.0            NaN
+     1135 dmlvex, In a typical week, how often do you engag     777.0            NaN
+     1339 dmlvex, In a typical week, how often do you engag     777.0            NaN
+     4232 dmlvex, In a typical week, how often do you engag     777.0            NaN
+     4345 dmlvex, In a typical week, how often do you engag     777.0            NaN
+     4422 dmlvex, In a typical week, how often do you engag     777.0            NaN
+     7018 dmlvex, In a typical week, how often do you engag     777.0            NaN

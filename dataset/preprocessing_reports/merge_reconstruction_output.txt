@@ -1,0 +1,79 @@
+=== ORIGINAL MULTIMODAL RECONSTRUCTION ===
+measurement: (2280, 119)
+observation: (2280, 284)
+environment: (2231, 132)
+cgm: (2245, 23)
+wearable: (2280, 36)
+
+Clinical site mismatches: 0
+After merging observation: (2280, 402)
+After merging environment: (2280, 532)
+After merging cgm: (2280, 554)
+After merging wearable: (2280, 589)
+
+=== RECONSTRUCTION COMPARISON ===
+Original shape: (2280, 589)
+Rebuilt shape: (2280, 589)
+Identical column order: True
+Identical participant order: True
+Missing columns: []
+Extra columns: []
+
+Compared columns: 588
+Columns with differences: 52
+                                   column                        status  original_missing  rebuilt_missing
+                                      acr Floating-point tolerance only                54               54
+                           egfr_estimated Floating-point tolerance only                48               48
+                                 cgm_mean Floating-point tolerance only                36               36
+                                  cgm_std Floating-point tolerance only                36               36
+                                   cgm_cv Floating-point tolerance only                36               36
+                                  cgm_gmi Floating-point tolerance only                36               36
+                  cgm_mean_of_daily_means Floating-point tolerance only                36               36
+                    cgm_sd_of_daily_means Floating-point tolerance only                40               40
+                    cgm_mean_of_daily_sds Floating-point tolerance only                36               36
+                    cgm_day_mean_abs_diff Floating-point tolerance only                40               40
+                             cgm_tbr_lt54 Floating-point tolerance only                36               36
+                            cgm_tbr_54_69 Floating-point tolerance only                36               36
+                           cgm_tir_70_180 Floating-point tolerance only                36               36
+                          cgm_tar_181_250 Floating-point tolerance only                36               36
+                            cgm_tar_gt250 Floating-point tolerance only                36               36
+                          cgm_titr_70_140 Floating-point tolerance only                36               36
+                            cgm_t_140_180 Floating-point tolerance only                36               36
+                              cgm_t_gt180 Floating-point tolerance only                36               36
+                        cgm_mean_manifest Floating-point tolerance only                35               35
+                 wear_heart_rate_day_mean Floating-point tolerance only               282              282
+                   wear_heart_rate_day_sd Floating-point tolerance only               286              286
+               wear_heart_rate_night_mean Floating-point tolerance only               292              292
+                 wear_heart_rate_night_sd Floating-point tolerance only               293              293
+      wear_heart_rate_mean_of_daily_means Floating-point tolerance only               281              281
+        wear_heart_rate_sd_of_daily_means Floating-point tolerance only               291              291
+        wear_heart_rate_mean_of_daily_sds Floating-point tolerance only               286              286
+           wear_respiratory_rate_day_mean Floating-point tolerance only               286              286
+             wear_respiratory_rate_day_sd Floating-point tolerance only               289              289
+         wear_respiratory_rate_night_mean Floating-point tolerance only               299              299
+           wear_respiratory_rate_night_sd Floating-point tolerance only               299              299
+wear_respiratory_rate_mean_of_daily_means Floating-point tolerance only               285              285
+  wear_respiratory_rate_sd_of_daily_means Floating-point tolerance only               295              295
+  wear_respiratory_rate_mean_of_daily_sds Floating-point tolerance only               288              288
+                     wear_stress_day_mean Floating-point tolerance only               284              284
+                       wear_stress_day_sd Floating-point tolerance only               286              286
+                   wear_stress_night_mean Floating-point tolerance only               297              297
+                     wear_stress_night_sd Floating-point tolerance only               297              297
+          wear_stress_mean_of_daily_means Floating-point tolerance only               284              284
+            wear_stress_sd_of_daily_means Floating-point tolerance only               294              294
+            wear_stress_mean_of_daily_sds Floating-point tolerance only               286              286
+               wear_oxygen_sat_night_mean Floating-point tolerance only               672              672
+                 wear_oxygen_sat_night_sd Floating-point tolerance only               681              681
+    wear_oxygen_sat_mean_of_nightly_means Floating-point tolerance only               672              672
+      wear_oxygen_sat_sd_of_nightly_means Floating-point tolerance only               687              687
+      wear_oxygen_sat_mean_of_nightly_sds Floating-point tolerance only               681              681
+             wear_calories_day_mean_daily Floating-point tolerance only               286              286
+           wear_calories_night_mean_daily Floating-point tolerance only               293              293
+                 wear_calories_mean_daily Floating-point tolerance only               286              286
+                    wear_steps_mean_daily Floating-point tolerance only               287              287
+                     wear_sleep_total_min Floating-point tolerance only               171              171
+              wear_sleep_mean_nightly_min Floating-point tolerance only               171              171
+                wear_sleep_sd_nightly_min Floating-point tolerance only               278              278
+
+Reconstructed dataset saved: dataset\processed\multimodal_merged_reconstructed.csv
+Original source datasets not overwritten.

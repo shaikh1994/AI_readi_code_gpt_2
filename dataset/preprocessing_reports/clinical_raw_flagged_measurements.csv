@@ -1,0 +1,14 @@
+Unnamed: 0,measurement_id,person_id,measurement_concept_id,measurement_date,measurement_datetime,measurement_time,measurement_type_concept_id,operator_concept_id,value_as_number,value_as_concept_id,unit_concept_id,range_low,range_high,provider_id,visit_occurrence_id,visit_detail_id,measurement_source_value,measurement_source_concept_id,unit_source_value,unit_source_concept_id,value_source_value,measurement_event_id,meas_event_field_concept_id,qualifier_concept_id,qualifier_source_value,field_id,processed_feature
+113190,112739,1096,3017250,2024-01-02,2024-01-02 00:00:00, ,32856,4172703,0.0,0,0,,,0,3454,0,"import_urine_creatinine, Creatinine [Mass/volume]",0,_g/mL,0,,0,0,0.0, ,import_urine_creatinine,urine_creatinine_mgdl
+113191,112740,1096,3012516,2024-01-02,2024-01-02 00:00:00, ,32856,4172703,0.08,0,0,,,0,3454,0,"import_urine_albumin, Albumin [Mass/volume] in Ur",0,_g/mL,0,,0,0,0.0, ,import_urine_albumin,urine_albumin_mgdl
+94696,96652,1095,3036277,2024-01-02,2024-01-02 00:00:00, ,32862,0,160.0,0,0,,,0,3871,0,"height_vsorres, Height (cm)",0, ,0,,0,0,0.0, ,height_vsorres,height_cm
+94697,96653,1095,3025315,2024-01-02,2024-01-02 00:00:00, ,32862,0,190.8,0,0,,,0,3871,0,"weight_vsorres, Weight (kilograms)",0, ,0,,0,0,0.0, ,weight_vsorres,weight_kg
+94704,96660,1095,4245997,2024-01-02,2024-01-02 00:00:00, ,32862,0,74.53125,0,0,,,0,3871,0,"bmi_vsorres, BMI",0, ,0,,0,0,0.0, ,bmi_vsorres,bmi
+63681,65000,4537,3036277,2025-01-30,2025-01-30 00:00:00, ,32862,0,100.4,0,0,,,0,2600,0,"height_vsorres, Height (cm)",0, ,0,,0,0,0.0, ,height_vsorres,height_cm
+63682,65001,4537,3025315,2025-01-30,2025-01-30 00:00:00, ,32862,0,96.0,0,0,,,0,2600,0,"weight_vsorres, Weight (kilograms)",0, ,0,,0,0,0.0, ,weight_vsorres,weight_kg
+63689,65008,4537,4245997,2025-01-30,2025-01-30 00:00:00, ,32862,0,95.23658355,0,0,,,0,2600,0,"bmi_vsorres, BMI",0, ,0,,0,0,0.0, ,bmi_vsorres,bmi
+156506,112726,7167,3023103,2024-02-07,2024-02-07 00:00:00, ,32856,4172704,10.0,0,9557,3.6,5.2,0,850,0,"import_potassium, Potassium [Moles/volume] in Ser",0,mEq/L,0,,0,0,0.0, ,import_potassium,potassium_meqL
+156509,112729,7167,3006906,2024-02-07,2024-02-07 00:00:00, ,32856,4172703,0.0,0,9557,8.9,10.2,0,850,0,"import_calcium, Calcium [Mass/volume] in Serum or",0,mEq/L,0,,0,0,0.0, ,import_calcium,calcium_meqL
+156515,112735,7167,3035995,2024-02-07,2024-02-07 00:00:00, ,32856,4172703,2.0,0,8923,25.0,112.0,0,850,0,"import_alkaline_phosphatase, Alkaline phosphatase",0,IU/L,0,,0,0,0.0, ,import_alkaline_phosphatase,alp_IUL
+158090,112714,7222,3010084,2024-03-20,2024-03-20 00:00:00, ,32856,4172703,0.0,0,8725,1.1,4.4,0,928,0,"import_c_peptide, C peptide [Mass/volume] in Seru",0,ng/L,0,,0,0,0.0, ,import_c_peptide,c_peptide_ngL
+139054,112720,4234,3028288,2024-06-20,2024-06-20 00:00:00, ,32856,4172703,0.0727488,0,8840,,130.0,0,2445,0,"import_ldl_cholesterol, Cholesterol in LDL [Mass/",0,mg/dL,0,,0,0,0.0, ,import_ldl_cholesterol,ldl_mgdl

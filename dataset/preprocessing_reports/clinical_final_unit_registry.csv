@@ -1,0 +1,5 @@
+original_feature,final_feature,source_unit,unit_status,reason,numerical_conversion
+calcium_meqL,calcium,mEq/L,unresolved,Source reference range suggests possible unit inconsistency,False
+c_peptide_ngL,c_peptide,ng/L,unresolved,Source reference range suggests possible unit inconsistency,False
+insulin_uL,insulin,ng/L,unresolved,Source concept and reported unit are inconsistent,False
+acr,acr,_g/mL for both components,unresolved,Original ratio calculation retained; component units ambiguous,False

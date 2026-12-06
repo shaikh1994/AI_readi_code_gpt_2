@@ -1,0 +1,96 @@
+=== CLINICAL CELL 2C ===
+TARGETED RAW MEASUREMENT EXTRACTION
+
+=== ORIGINAL MEASUREMENT UNITS ===
+                   field_id     processed_feature                          measurement_source_value  measurement_concept_id unit_source_value  unit_concept_id  records  participants    minimum     median      maximum
+                bmi_vsorres                   bmi                                  bmi_vsorres, BMI                 4245997                                  0     2273          2273  15.954716  28.392372    95.236584
+             height_vsorres             height_cm                       height_vsorres, Height (cm)                 3036277                                  0     2273          2273 100.400000 166.000000   195.600000
+import_alkaline_phosphatase               alp_IUL import_alkaline_phosphatase, Alkaline phosphatase                 3035995              IU/L             8923     2232          2232   2.000000  70.000000   215.000000
+import_alkaline_phosphatase               alp_IUL import_alkaline_phosphatase, Alkaline phosphatase                 3035995               NaN                0        1             1  48.000000  48.000000    48.000000
+           import_c_peptide         c_peptide_ngL import_c_peptide, C peptide [Mass/volume] in Seru                 3010084              ng/L             8725     2228          2228   0.000000   2.570000    17.270000
+             import_calcium          calcium_meqL import_calcium, Calcium [Mass/volume] in Serum or                 3006906             mEq/L             9557     2232          2232   0.000000   9.400000    11.500000
+             import_calcium          calcium_meqL import_calcium, Calcium [Mass/volume] in Serum or                 3006906               NaN                0        1             1   9.600000   9.600000     9.600000
+             import_insulin            insulin_uL import_insulin, Insulin [Units/volume] in Serum o                 3016244              ng/L             8725     2228          2228   0.010000   0.600000   171.240000
+     import_ldl_cholesterol              ldl_mgdl import_ldl_cholesterol, Cholesterol in LDL [Mass/                 3028288             mg/dL             8840     2231          2231  -9.251418  88.700641   278.563477
+     import_ldl_cholesterol              ldl_mgdl import_ldl_cholesterol, Cholesterol in LDL [Mass/                 3028288               NaN                0        1             1 133.179821 133.179821   133.179821
+           import_nt_probnp        nt_probnp_pgmL import_nt_probnp, Natriuretic peptide.B prohormon                 3029187             pg/mL             8845     2232          2232   6.000000  42.295000 70280.000000
+           import_nt_probnp        nt_probnp_pgmL import_nt_probnp, Natriuretic peptide.B prohormon                 3029187               NaN                0        1             1  36.000000  36.000000    36.000000
+           import_potassium        potassium_meqL import_potassium, Potassium [Moles/volume] in Ser                 3023103             mEq/L             9557     2232          2232   3.000000   4.200000    10.000000
+           import_potassium        potassium_meqL import_potassium, Potassium [Moles/volume] in Ser                 3023103               NaN                0        1             1   4.300000   4.300000     4.300000
+          import_troponin_t        troponin_t_ngL import_troponin_t, Troponin T.cardiac [Mass/volum                40769783              ng/L             8725     2232          2232   1.770000   7.955000   407.200000
+          import_troponin_t        troponin_t_ngL import_troponin_t, Troponin T.cardiac [Mass/volum                40769783               NaN                0        1             1   8.800000   8.800000     8.800000
+       import_urine_albumin    urine_albumin_mgdl import_urine_albumin, Albumin [Mass/volume] in Ur                 3012516             _g/mL                0     2225          2225   0.000000   0.480000   581.400000
+       import_urine_albumin    urine_albumin_mgdl import_urine_albumin, Albumin [Mass/volume] in Ur                 3012516               NaN                0        1             1   0.360000   0.360000     0.360000
+    import_urine_creatinine urine_creatinine_mgdl import_urine_creatinine, Creatinine [Mass/volume]                 3017250             _g/mL                0     2225          2225   0.000000  65.800000   754.300000
+    import_urine_creatinine urine_creatinine_mgdl import_urine_creatinine, Creatinine [Mass/volume]                 3017250               NaN                0        1             1  17.900000  17.900000    17.900000
+             weight_vsorres             weight_kg                weight_vsorres, Weight (kilograms)                 3025315                                  0     2274          2274  34.900000  80.550000   215.800000
+
+=== FLAGGED ORIGINAL MEASUREMENT RECORDS ===
+person_id  measurement_id measurement_date                          measurement_source_value  measurement_concept_id  value_as_number  value_source_value  operator_concept_id unit_source_value  unit_concept_id  range_low  range_high
+     1096          112739       2024-01-02 import_urine_creatinine, Creatinine [Mass/volume]                 3017250         0.000000                 NaN              4172703             _g/mL                0        NaN         NaN
+     1096          112740       2024-01-02 import_urine_albumin, Albumin [Mass/volume] in Ur                 3012516         0.080000                 NaN              4172703             _g/mL                0        NaN         NaN
+     1095           96652       2024-01-02                       height_vsorres, Height (cm)                 3036277       160.000000                 NaN                    0                                  0        NaN         NaN
+     1095           96653       2024-01-02                weight_vsorres, Weight (kilograms)                 3025315       190.800000                 NaN                    0                                  0        NaN         NaN
+     1095           96660       2024-01-02                                  bmi_vsorres, BMI                 4245997        74.531250                 NaN                    0                                  0        NaN         NaN
+     4537           65000       2025-01-30                       height_vsorres, Height (cm)                 3036277       100.400000                 NaN                    0                                  0        NaN         NaN
+     4537           65001       2025-01-30                weight_vsorres, Weight (kilograms)                 3025315        96.000000                 NaN                    0                                  0        NaN         NaN
+     4537           65008       2025-01-30                                  bmi_vsorres, BMI                 4245997        95.236584                 NaN                    0                                  0        NaN         NaN
+     7167          112726       2024-02-07 import_potassium, Potassium [Moles/volume] in Ser                 3023103        10.000000                 NaN              4172704             mEq/L             9557        3.6         5.2
+     7167          112729       2024-02-07 import_calcium, Calcium [Mass/volume] in Serum or                 3006906         0.000000                 NaN              4172703             mEq/L             9557        8.9        10.2
+     7167          112735       2024-02-07 import_alkaline_phosphatase, Alkaline phosphatase                 3035995         2.000000                 NaN              4172703              IU/L             8923       25.0       112.0
+     7222          112714       2024-03-20 import_c_peptide, C peptide [Mass/volume] in Seru                 3010084         0.000000                 NaN              4172703              ng/L             8725        1.1         4.4
+     4234          112720       2024-06-20 import_ldl_cholesterol, Cholesterol in LDL [Mass/                 3028288         0.072749                 NaN              4172703             mg/dL             8840        NaN       130.0
+
+=== LABORATORY REPORTING CONVENTIONS ===
+            field_id  value_as_number  value_source_value  operator_concept_id  range_low  range_high  count
+    import_c_peptide             2.37                 NaN              4172703        1.1         4.4     12
+    import_c_peptide             2.24                 NaN              4172703        1.1         4.4     11
+    import_c_peptide             3.40                 NaN              4172703        1.1         4.4     11
+    import_c_peptide             0.99                 NaN              4172703        1.1         4.4     10
+    import_c_peptide             1.16                 NaN              4172703        1.1         4.4     10
+    import_c_peptide             1.61                 NaN              4172703        1.1         4.4     10
+    import_c_peptide             1.68                 NaN              4172703        1.1         4.4     10
+    import_c_peptide             1.80                 NaN              4172703        1.1         4.4     10
+    import_c_peptide             2.04                 NaN              4172703        1.1         4.4     10
+    import_c_peptide             1.01                 NaN              4172703        1.1         4.4      9
+    import_nt_probnp            36.00                 NaN              4171756        0.0         NaN    983
+    import_nt_probnp            36.94                 NaN              4172703        0.0         NaN      3
+    import_nt_probnp            41.18                 NaN              4172703        0.0         NaN      3
+    import_nt_probnp            50.62                 NaN              4172703        0.0         NaN      3
+    import_nt_probnp            59.05                 NaN              4172703        0.0         NaN      3
+    import_nt_probnp           104.60                 NaN              4172703        0.0         NaN      3
+    import_nt_probnp           111.60                 NaN              4172703        0.0         NaN      3
+    import_nt_probnp           123.50                 NaN              4172703        0.0         NaN      3
+    import_nt_probnp           128.60                 NaN              4172703        0.0         NaN      3
+    import_nt_probnp           129.40                 NaN              4172703        0.0         NaN      3
+   import_troponin_t             6.00                 NaN              4171756        NaN        16.0    712
+   import_troponin_t             6.24                 NaN              4172703        NaN        16.0      6
+   import_troponin_t             7.17                 NaN              4172703        NaN        16.0      6
+   import_troponin_t             8.81                 NaN              4172703        NaN        16.0      6
+   import_troponin_t             8.88                 NaN              4172703        NaN        16.0      6
+   import_troponin_t             9.17                 NaN              4172703        NaN        16.0      6
+   import_troponin_t             6.07                 NaN              4172703        NaN        16.0      5
+   import_troponin_t             6.32                 NaN              4172703        NaN        16.0      5
+   import_troponin_t             6.34                 NaN              4172703        NaN        16.0      5
+   import_troponin_t             6.58                 NaN              4172703        NaN        16.0      5
+import_urine_albumin             0.00                 NaN              4172703        NaN         NaN    254
+import_urine_albumin             0.29                 NaN              4172703        NaN         NaN     31
+import_urine_albumin             0.28                 NaN              4172703        NaN         NaN     28
+import_urine_albumin             0.10                 NaN              4172703        NaN         NaN     27
+import_urine_albumin             0.35                 NaN              4172703        NaN         NaN     26
+import_urine_albumin             0.06                 NaN              4172703        NaN         NaN     24
+import_urine_albumin             0.30                 NaN              4172703        NaN         NaN     24
+import_urine_albumin             0.33                 NaN              4172703        NaN         NaN     24
+import_urine_albumin             0.19                 NaN              4172703        NaN         NaN     23
+import_urine_albumin             0.32                 NaN              4172703        NaN         NaN     23
+
+=== EXACT OMOP FIELD MATCHES ===
+Matching rows: 0
+Empty DataFrame
+Columns: [Protected_or_open-source, FORM_NAME, FIELD_TYPE, FIELD_ID, FIELD_ ID_NUM, SRC_CODE, SRC_CODE_ID, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, LOCAL _CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, TARGET_ VOCABULARY_ ID, TARGET_ CONCEPT _CLASS_ID, TARGET_ STANDARD _CONCEPT, TARGET_ CONCEPT_CODE, PREDICATE _ID, CONFIDENCE, qualifier_concept_id, qualifier_source_value, value_as_concept_id]
+Index: []
+
+=== NOTES ===
+No measurements modified.
+No participants removed.
+No existing datasets overwritten.

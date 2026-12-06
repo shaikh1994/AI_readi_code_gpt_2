@@ -1,0 +1,4 @@
+dataset,participants,features,missing_cells,missing_pct
+Original questionnaire,2280,212,75849,15.69203078450844
+Corrected full questionnaire,2280,212,83524,17.27987421383648
+Corrected reduced questionnaire,2280,204,83128,17.872377020983834

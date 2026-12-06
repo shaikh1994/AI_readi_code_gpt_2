@@ -1,0 +1,8 @@
+person_id,feature,current_value,source_value,clinical_site,study_group
+1095,bmi,74.53125,74.53125,UW,insulin_dependent
+4537,bmi,95.23658355,95.23658355,UCSD,healthy
+7167,calcium_meqL,0.0,0.0,UAB,oral_medication_and_or_non_insulin_injectable_medication_controlled
+7222,c_peptide_ngL,0.0,0.0,UAB,insulin_dependent
+7167,potassium_meqL,10.0,10.0,UAB,oral_medication_and_or_non_insulin_injectable_medication_controlled
+4234,ldl_mgdl,0.0727488,0.0727488,UCSD,oral_medication_and_or_non_insulin_injectable_medication_controlled
+7167,alp_IUL,2.0,2.0,UAB,oral_medication_and_or_non_insulin_injectable_medication_controlled

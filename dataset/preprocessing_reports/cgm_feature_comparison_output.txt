@@ -1,0 +1,101 @@
+=== ORIGINAL VS CORRECTED CGM ===
+Original shape: (2245, 22)
+Corrected shape: (2280, 18)
+
+=== PAIRED FEATURE COMPARISON ===
+                feature  n_paired  original_mean  corrected_mean  mean_change  median_change  mean_abs_change  max_abs_change  pearson  spearman  original_missing_pct  corrected_missing_pct
+               cgm_mean      2163       135.5089        135.9466       0.4377         0.0000           0.5559         57.7822   0.9966    0.9996                1.5789                 5.1316
+                cgm_std      2163        26.9220         27.1621       0.2401         0.0000           0.2534         17.8672   0.9969    0.9984                1.5789                 5.1316
+                 cgm_cv      2163        19.4782         19.5832       0.1050         0.0000           0.1330         18.7191   0.9942    0.9960                1.5789                 5.1316
+                cgm_min      2163        67.4734         66.9884      -0.4850         0.0000           0.4859         49.0000   0.9948    0.9872                1.5789                 5.1316
+                cgm_max      2163       247.2672        247.3158       0.0485         0.0000           0.0624         16.0000   0.9999    0.9999                1.5789                 5.1316
+                cgm_gmi      2163         6.5514          6.5618       0.0105         0.0000           0.0133          1.3822   0.9966    0.9996                1.5789                 5.1316
+           cgm_tbr_lt54      2163         0.1218          0.1947       0.0729         0.0000           0.0740         18.7297   0.8575    0.9840                1.5789                 5.1316
+          cgm_tbr_54_69      2163         0.5431          0.5401      -0.0029         0.0000           0.0031          1.6572   0.9996    0.9999                1.5789                 5.1316
+         cgm_tir_70_180      2163        87.1411         87.0402      -0.1009         0.0000           0.1049         18.5797   0.9996    0.9984                1.5789                 5.1316
+        cgm_tar_181_250      2163         8.7061          8.6319      -0.0741         0.0000           0.0771         11.2741   0.9990    0.9996                1.5789                 5.1316
+          cgm_tar_gt250      2163         3.4880          3.5930       0.1051         0.0000           0.1064         17.9766   0.9983    1.0000                1.5789                 5.1316
+        cgm_titr_70_140      2163        67.8473         67.7760      -0.0713         0.0000           0.0787         13.8451   0.9999    0.9998                1.5789                 5.1316
+          cgm_t_140_180      2163        19.2939         19.2642      -0.0297         0.0000           0.0350          4.7345   0.9999    0.9998                1.5789                 5.1316
+            cgm_t_gt180      2163        12.1940         12.2250       0.0309         0.0000           0.0401          9.3135   0.9999    1.0000                1.5789                 5.1316
+cgm_mean_of_daily_means      2163       135.7276        135.7971       0.0695        -0.4039           1.9999         60.5642   0.9958    0.9957                1.5789                 5.1316
+  cgm_sd_of_daily_means      2163        11.2549          9.0178      -2.2370        -1.3408           2.7197         27.1452   0.8802    0.8077                1.7544                 5.1316
+  cgm_mean_of_daily_sds      2163        24.0178         24.4016       0.3838         0.2590           1.0362         15.6219   0.9913    0.9908                1.5789                 5.1316
+  cgm_day_mean_abs_diff      2163         9.1279          8.1459      -0.9820        -0.7957           1.6575         35.3648   0.9288    0.8992                1.7544                 5.1316
+
+=== ELIGIBILITY BY STUDY GROUP ===
+                                                                     total  eligible  eligibility_pct  mean_censored_pct  unavailable
+study_group                                                                                                                          
+healthy                                                                776       739          95.2320             0.4381           37
+insulin_dependent                                                      258       231          89.5349             2.9400           27
+oral_medication_and_or_non_insulin_injectable_medication_controlled    686       656          95.6268             0.7156           30
+pre_diabetes_lifestyle_controlled                                      560       537          95.8929             0.3845           23
+
+=== STATUS BY STUDY GROUP ===
+status                                                               eligible  insufficient_coverage  no_file
+study_group                                                                                                  
+healthy                                                                   739                     22       15
+insulin_dependent                                                         231                     20        7
+oral_medication_and_or_non_insulin_injectable_medication_controlled       656                     25        5
+pre_diabetes_lifestyle_controlled                                         537                     15        8
+
+=== HIGH CORRELATIONS: ALL FEATURES ===
+      feature_1               feature_2  pearson  spearman  n_paired
+       cgm_mean                 cgm_gmi   1.0000    1.0000      2163
+       cgm_mean          cgm_tir_70_180  -0.9324   -0.7618      2163
+       cgm_mean         cgm_titr_70_140  -0.8645   -0.9482      2163
+       cgm_mean             cgm_t_gt180   0.9456    0.9022      2163
+       cgm_mean cgm_mean_of_daily_means   0.9995    0.9989      2163
+        cgm_std          cgm_tir_70_180  -0.8170   -0.9069      2163
+        cgm_std         cgm_tar_181_250   0.7314    0.9002      2163
+        cgm_std             cgm_t_gt180   0.8111    0.9126      2163
+        cgm_std   cgm_mean_of_daily_sds   0.9776    0.9809      2163
+        cgm_max         cgm_tar_181_250   0.7707    0.9111      2163
+        cgm_max             cgm_t_gt180   0.8227    0.9366      2163
+        cgm_gmi          cgm_tir_70_180  -0.9324   -0.7618      2163
+        cgm_gmi         cgm_titr_70_140  -0.8645   -0.9482      2163
+        cgm_gmi             cgm_t_gt180   0.9456    0.9022      2163
+        cgm_gmi cgm_mean_of_daily_means   0.9995    0.9989      2163
+ cgm_tir_70_180             cgm_t_gt180  -0.9959   -0.9055      2163
+ cgm_tir_70_180 cgm_mean_of_daily_means  -0.9317   -0.7638      2163
+cgm_tar_181_250         cgm_titr_70_140  -0.8715   -0.9165      2163
+cgm_tar_181_250             cgm_t_gt180   0.8138    0.9805      2163
+cgm_tar_181_250   cgm_mean_of_daily_sds   0.7374    0.9004      2163
+cgm_titr_70_140             cgm_t_gt180  -0.8706   -0.9341      2163
+cgm_titr_70_140 cgm_mean_of_daily_means  -0.8642   -0.9486      2163
+    cgm_t_gt180 cgm_mean_of_daily_means   0.9446    0.9000      2163
+    cgm_t_gt180   cgm_mean_of_daily_sds   0.7821    0.9104      2163
+
+=== HIGH CORRELATIONS AFTER PREVIOUS REMOVALS ===
+      feature_1             feature_2  pearson  spearman  n_paired
+       cgm_mean        cgm_tir_70_180  -0.9324   -0.7618      2163
+       cgm_mean       cgm_titr_70_140  -0.8645   -0.9482      2163
+        cgm_std        cgm_tir_70_180  -0.8170   -0.9069      2163
+        cgm_std       cgm_tar_181_250   0.7314    0.9002      2163
+        cgm_std cgm_mean_of_daily_sds   0.9776    0.9809      2163
+        cgm_max       cgm_tar_181_250   0.7707    0.9111      2163
+cgm_tar_181_250       cgm_titr_70_140  -0.8715   -0.9165      2163
+cgm_tar_181_250 cgm_mean_of_daily_sds   0.7374    0.9004      2163
+
+=== PREVIOUS REDUCED FEATURE SET ===
+Number of features: 14
+cgm_mean
+cgm_std
+cgm_cv
+cgm_min
+cgm_max
+cgm_tbr_lt54
+cgm_tbr_54_69
+cgm_tir_70_180
+cgm_tar_181_250
+cgm_tar_gt250
+cgm_titr_70_140
+cgm_sd_of_daily_means
+cgm_mean_of_daily_sds
+cgm_day_mean_abs_diff
+
+=== MATHEMATICAL REDUNDANCY CHECKS ===
+GMI derived from mean: PASSED
+Total TAR equals component TAR: PASSED
+TIR equals component ranges: PASSED
+Five primary ranges sum to 100: PASSED

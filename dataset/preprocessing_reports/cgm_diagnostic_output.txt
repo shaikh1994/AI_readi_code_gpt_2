@@ -1,0 +1,121 @@
+=== CGM RAW DATA QUALITY ===
+Cohort: 2280
+Manifest rows: 2245
+Manifest IDs outside cohort: 0
+
+=== PROCESSING STATUS ===
+status
+processed               2244
+no_manifest_filepath      35
+no_screened_records        1
+
+=== EVENT TYPES ===
+Counter({'EGV': 6194153})
+
+=== GLUCOSE UNITS ===
+Counter({'mg/dL': 6194153})
+
+=== NONNUMERIC GLUCOSE VALUES ===
+Counter({'High': 34449, 'Low': 5183})
+
+=== SITE / HEADER TIMEZONES ===
+Counter({('UAB', 'cst'): 791, ('UW', 'pst'): 790, ('UCSD', 'pst'): 664})
+
+=== RECORD COUNTS ===
+raw_records                   6194153.0
+egv_records                   6194153.0
+non_egv_records                     0.0
+raw_duplicate_records              40.0
+missing_glucose                     0.0
+nonnumeric_glucose              39632.0
+nonfinite_glucose                   0.0
+unexpected_units                    0.0
+invalid_timestamps                  0.0
+invalid_end_timestamps              0.0
+nonzero_intervals                   0.0
+zero_glucose                        0.0
+negative_glucose                    0.0
+below_40                            1.0
+above_400                           1.0
+equal_40                          379.0
+equal_400                         419.0
+screened_records              6154519.0
+duplicate_timestamp_value          40.0
+conflicting_timestamps            920.0
+conflicting_records              1840.0
+clean_records                 6152639.0
+exact_5min_intervals          6136879.0
+intervals_below_4min                0.0
+intervals_above_6min             5427.0
+gaps_above_15min                 3807.0
+gaps_above_1hour                 1133.0
+gaps_above_24hours                 15.0
+unique_5min_slots             6152625.0
+multiple_readings_per_slot         14.0
+recorded_dates                  24016.0
+
+=== PARTICIPANT DISTRIBUTIONS ===
+                             count      mean      std      min       25%       50%       75%       max
+raw_records                 2245.0  2759.088  325.990   28.000  2832.000  2855.000  2856.000  3670.000
+egv_records                 2245.0  2759.088  325.990   28.000  2832.000  2855.000  2856.000  3670.000
+non_egv_records             2245.0     0.000    0.000    0.000     0.000     0.000     0.000     0.000
+raw_duplicate_records       2245.0     0.018    0.236    0.000     0.000     0.000     0.000     8.000
+missing_glucose             2245.0     0.000    0.000    0.000     0.000     0.000     0.000     0.000
+nonnumeric_glucose          2245.0    17.653  126.658    0.000     0.000     0.000     0.000  2258.000
+nonfinite_glucose           2245.0     0.000    0.000    0.000     0.000     0.000     0.000     0.000
+unexpected_units            2245.0     0.000    0.000    0.000     0.000     0.000     0.000     0.000
+invalid_timestamps          2245.0     0.000    0.000    0.000     0.000     0.000     0.000     0.000
+invalid_end_timestamps      2245.0     0.000    0.000    0.000     0.000     0.000     0.000     0.000
+nonzero_intervals           2245.0     0.000    0.000    0.000     0.000     0.000     0.000     0.000
+zero_glucose                2245.0     0.000    0.000    0.000     0.000     0.000     0.000     0.000
+negative_glucose            2245.0     0.000    0.000    0.000     0.000     0.000     0.000     0.000
+below_40                    2245.0     0.000    0.021    0.000     0.000     0.000     0.000     1.000
+above_400                   2245.0     0.000    0.021    0.000     0.000     0.000     0.000     1.000
+equal_40                    2245.0     0.169    0.847    0.000     0.000     0.000     0.000    22.000
+equal_400                   2245.0     0.187    1.359    0.000     0.000     0.000     0.000    23.000
+screened_records            2245.0  2741.434  351.725    0.000  2818.000  2853.000  2856.000  3636.000
+duplicate_timestamp_value   2244.0     0.018    0.236    0.000     0.000     0.000     0.000     8.000
+conflicting_timestamps      2244.0     0.410    2.144    0.000     0.000     0.000     0.000    12.000
+conflicting_records         2244.0     0.820    4.288    0.000     0.000     0.000     0.000    24.000
+clean_records               2244.0  2741.818  346.962    2.000  2817.000  2851.500  2856.000  3636.000
+median_interval_sec         2244.0   302.406  113.994  300.000   300.000   300.000   300.000  5700.000
+exact_5min_intervals        2244.0  2734.795  347.922    0.000  2809.000  2846.000  2851.000  3619.000
+intervals_below_4min        2244.0     0.000    0.000    0.000     0.000     0.000     0.000     0.000
+intervals_above_6min        2244.0     2.418    5.410    0.000     0.000     1.000     2.000    58.000
+gaps_above_15min            2244.0     1.697    4.264    0.000     0.000     0.000     1.000    46.000
+gaps_above_1hour            2244.0     0.505    1.940    0.000     0.000     0.000     0.000    23.000
+gaps_above_24hours          2244.0     0.007    0.087    0.000     0.000     0.000     0.000     2.000
+max_gap_hours               2244.0     0.931    4.013    0.083     0.084     0.167     0.750    94.986
+recording_span_days         2244.0     9.617    1.117    0.066     9.896     9.913     9.913    13.618
+unique_5min_slots           2244.0  2741.811  346.964    2.000  2817.000  2851.500  2856.000  3636.000
+multiple_readings_per_slot  2244.0     0.006    0.112    0.000     0.000     0.000     0.000     3.000
+recorded_dates              2244.0    10.702    1.146    1.000    11.000    11.000    11.000    14.000
+glucose_min                 2244.0    67.498   24.342   40.000    50.000    66.000    79.000   323.000
+glucose_max                 2244.0   247.586   64.267   44.000   200.000   231.000   280.250   400.000
+glucose_mean                2244.0   135.974   37.429   42.500   113.516   125.006   145.487   372.452
+glucose_sd                  2244.0    27.153   12.311    2.121    18.706    23.139    32.051   106.990
+manifest_mean               2244.0   135.323   34.704   67.560   113.474   124.959   145.463   310.917
+manifest_mean_abs_diff      2244.0     0.690    5.955    0.000     0.000     0.000     0.005   151.634
+
+=== MOST COMMON SAMPLING INTERVALS (SECONDS) ===
+[(300, 6136879), (301, 3968), (299, 3958), (600, 850), (900, 768), (1200, 468), (1800, 424), (1500, 387), (2100, 378), (2400, 319), (2700, 257), (3900, 221), (3000, 182), (3300, 149), (3600, 110), (298, 81), (302, 80), (4500, 73), (4200, 72), (4800, 55), (5400, 44), (5100, 36), (6300, 36), (5700, 35), (6000, 30), (6600, 28), (6900, 24), (7200, 21), (7800, 19), (8700, 19)]
+
+=== DAILY COVERAGE ===
+                     count     mean     std      min      25%      50%      75%      max
+n_readings         24016.0  256.189  64.134    2.000  285.000  288.000  288.000  288.000
+unique_5min_slots  24016.0  256.189  64.134    2.000  285.000  288.000  288.000  288.000
+expected_slots     24016.0  287.993   0.936  276.000  288.000  288.000  288.000  300.000
+coverage_pct       24016.0   88.957  22.267    0.694   98.611  100.000  100.000  100.000
+glucose_mean       24016.0  135.997  39.565   42.500  112.833  125.656  145.712  395.333
+glucose_sd         24016.0   24.122  12.593    1.712   15.662   20.859   29.226  117.790
+glucose_min        24016.0   92.285  30.916   40.000   76.000   88.000  102.000  389.000
+glucose_max        24016.0  203.680  59.708   44.000  163.000  189.000  229.000  400.000
+
+=== COVERAGE SENSITIVITY ===
+Coverage >= 50% | Dates: 20757 | Participants >=3 days: 2228 | >=5 days: 2205 | >=7 days: 2161 | >=10 days: 1118
+Coverage >= 60% | Dates: 19648 | Participants >=3 days: 2221 | >=5 days: 2191 | >=7 days: 2147 | >=10 days: 131
+Coverage >= 70% | Dates: 19463 | Participants >=3 days: 2216 | >=5 days: 2186 | >=7 days: 2140 | >=10 days: 9
+Coverage >= 80% | Dates: 19368 | Participants >=3 days: 2212 | >=5 days: 2178 | >=7 days: 2132 | >=10 days: 8
+Coverage >= 90% | Dates: 19152 | Participants >=3 days: 2196 | >=5 days: 2168 | >=7 days: 2106 | >=10 days: 6
+Coverage >= 95% | Dates: 18856 | Participants >=3 days: 2188 | >=5 days: 2151 | >=7 days: 2067 | >=10 days: 3
+Coverage >= 100% | Dates: 17303 | Participants >=3 days: 2164 | >=5 days: 2080 | >=7 days: 1886 | >=10 days: 1

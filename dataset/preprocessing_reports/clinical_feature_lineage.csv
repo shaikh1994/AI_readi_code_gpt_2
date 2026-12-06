@@ -1,0 +1,402 @@
+source,original_feature,mapped_feature,renamed,in_original_merged,in_clinical_reconstructed,in_current_reduced,in_current_full,status
+clinical_measurement,bmi,bmi,False,True,True,True,True,retained
+clinical_measurement,dbp1_mmhg,dbp1_mmhg,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,sbp1_mmhg,sbp1_mmhg,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,dbp2_mmhg,dbp2_mmhg,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,sbp2_mmhg,sbp2_mmhg,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_clock,moca_clock,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,clock_visuospatial_executive_time,clock_visuospatial_executive_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_cube,moca_cube,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,cube_visuospatial_executive_time,cube_visuospatial_executive_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_delayed_recall,moca_delayed_recall,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,delayed_recall_with_no_clue_time,delayed_recall_with_no_clue_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_digitspan,moca_digitspan,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,digitspan_time,digitspan_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_fluency,moca_fluency,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,fluency_language_time,fluency_language_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,height_cm,height_cm,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,hip_cm,hip_cm,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,ag_ratio,ag_ratio,False,True,True,True,True,retained
+clinical_measurement,albumin_gdl,albumin_gdl,False,True,True,True,True,retained
+clinical_measurement,alp_IUL,alp_IUL,False,True,True,True,True,retained
+clinical_measurement,alt_IUL,alt_IUL,False,True,True,True,True,retained
+clinical_measurement,ast_IUL,ast_IUL,False,True,True,True,True,retained
+clinical_measurement,bilirubin_total,bilirubin_total,False,True,True,True,True,retained
+clinical_measurement,bun_mgdl,bun_mgdl,False,True,True,True,True,retained
+clinical_measurement,bun_creatinine_ratio,bun_creatinine_ratio,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,c_peptide_ngL,c_peptide_ngL,False,True,True,True,True,retained
+clinical_measurement,calcium_meqL,calcium_meqL,False,True,True,True,True,retained
+clinical_measurement,co2_total_meqL,co2_total_meqL,False,True,True,True,True,retained
+clinical_measurement,chloride_meqL,chloride_meqL,False,True,True,True,True,retained
+clinical_measurement,creatinine_mgdl,creatinine_mgdl,False,True,True,True,True,retained
+clinical_measurement,crp_hs_mgL,crp_hs_mgL,False,True,True,True,True,retained
+clinical_measurement,globulin_gdl,globulin_gdl,False,True,True,True,True,retained
+clinical_measurement,glucose_mgdl,glucose_mgdl,False,True,True,True,True,retained
+clinical_measurement,hba1c_pct,hba1c_pct,False,True,True,True,True,retained
+clinical_measurement,hdl_mgdl,hdl_mgdl,False,True,True,True,True,retained
+clinical_measurement,insulin_uL,insulin_uL,False,True,True,True,True,retained
+clinical_measurement,ldl_mgdl,ldl_mgdl,False,True,True,True,True,retained
+clinical_measurement,nt_probnp_pgmL,nt_probnp_pgmL,False,True,True,True,True,retained
+clinical_measurement,potassium_meqL,potassium_meqL,False,True,True,True,True,retained
+clinical_measurement,protein_total_gdl,protein_total_gdl,False,True,True,True,True,retained
+clinical_measurement,sodium_meqL,sodium_meqL,False,True,True,True,True,retained
+clinical_measurement,total_cholesterol_mgdl,total_cholesterol_mgdl,False,True,True,True,True,retained
+clinical_measurement,triglycerides_mgdl,triglycerides_mgdl,False,True,True,True,True,retained
+clinical_measurement,troponin_t_ngL,troponin_t_ngL,False,True,True,True,True,retained
+clinical_measurement,urine_albumin_mgdl,urine_albumin_mgdl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,urine_creatinine_mgdl,urine_creatinine_mgdl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,hba1c_local_gdl,hemoglobin_total_gdl,True,True,True,True,True,retained
+clinical_measurement,hematocrit_pct,hematocrit_pct,False,True,True,True,True,retained
+clinical_measurement,mch_pg,mch_pg,False,True,True,True,True,retained
+clinical_measurement,mchc_gdl,mchc_gdl,False,True,True,True,True,retained
+clinical_measurement,mcv_fL,mcv_fL,False,True,True,True,True,retained
+clinical_measurement,platelets_x10e3,platelets_x10e3,False,True,True,True,True,retained
+clinical_measurement,rbc_x10e6,rbc_x10e6,False,True,True,True,True,retained
+clinical_measurement,rdw_pct,rdw_pct,False,True,True,True,True,retained
+clinical_measurement,wbc_x10e3,wbc_x10e3,False,True,True,True,True,retained
+clinical_measurement,lettera,lettera,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,lettera_time,lettera_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_memory_trial1,moca_memory_trial1,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,memory_trial1_time,memory_trial1_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_memory_trial2,moca_memory_trial2,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,memory_trial2_time,memory_trial2_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,mlcsodfcl,mlcsodfcl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,mlcsodlog,mlcsodlog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,mlcsodmiss,mlcsodmiss,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,mlcsosfcl,mlcsosfcl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,mlcsoslog,mlcsoslog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,mlcsosmiss,mlcsosmiss,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_abstraction,moca_abstraction,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_abstraction_time,moca_abstraction_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_combined_mis,moca_combined_mis,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_orientation,moca_orientation,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_orientation_time,moca_orientation_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_total,moca_total,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,monofilament_left_foot,monofilament_left_foot,False,True,True,True,True,retained
+clinical_measurement,monofilament_right_foot,monofilament_right_foot,False,True,True,True,True,retained
+clinical_measurement,moca_naming,moca_naming,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,naming_time,naming_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,plcsodfcl,plcsodfcl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,plcsodlog,plcsodlog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,plcsodmiss,plcsodmiss,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,plcsosfcl,plcsosfcl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,plcsoslog,plcsoslog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,plcsosmiss,plcsosmiss,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,heart_rate1_bpm,heart_rate1_bpm,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,heart_rate2_bpm,heart_rate2_bpm,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_repetition,moca_repetition,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,repetition_time,repetition_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_subtraction,moca_subtraction,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,subtraction_time,subtraction_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_trails,moca_trails,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,trails_visuospatial_executive_time,trails_visuospatial_executive_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodaxi,viaodaxi,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodcyl,viaodcyl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodmlog,viaodmlog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodmscore,viaodmscore,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodplog,viaodplog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodpscore,viaodpscore,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodsph,viaodsph,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaosaxi,viaosaxi,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaoscyl,viaoscyl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaosmlog,viaosmlog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaosmscore,viaosmscore,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaosplog,viaosplog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaospscore,viaospscore,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaossph,viaossph,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,waist_cm,waist_cm,False,True,True,True,True,retained
+clinical_measurement,weight_kg,weight_kg,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,waist_hip_ratio,waist_hip_ratio,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,acr,acr,False,True,True,True,True,retained
+clinical_measurement,egfr_estimated,egfr_estimated,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,sbp_mean,sbp_mean,False,True,True,True,True,retained
+clinical_measurement,dbp_mean,dbp_mean,False,True,True,True,True,retained
+clinical_measurement,heart_rate_mean,heart_rate_mean,False,True,True,True,True,retained
+clinical_measurement,pulse_pressure,pulse_pressure,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,age,age,False,True,True,True,True,retained
+clinical_measurement,study_group,study_group,False,True,True,True,True,retained
+clinical_measurement,clinical_site,clinical_site,False,True,True,True,True,retained
+clinical_measurement,recommended_split,recommended_split,False,True,True,True,True,retained
+clinical_observation,"ces1, I was bothered by things that usually don't","ces1, I was bothered by things that usually don't",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces10, I could not ""get going""","ces10, I could not ""get going""",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces2, I had trouble keeping my mind on what I was","ces2, I had trouble keeping my mind on what I was",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces3, I felt depressed","ces3, I felt depressed",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces4, I felt that everything I did was an effort","ces4, I felt that everything I did was an effort",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces5, I felt hopeful about the future","ces5, I felt hopeful about the future",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces6, I felt fearful","ces6, I felt fearful",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces7, My sleep was restless","ces7, My sleep was restless",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces8, I was happy","ces8, I was happy",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces9, I felt lonely","ces9, I felt lonely",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"cestl, CESD-10 Score","cestl, CESD-10 Score",False,True,True,True,True,retained
+clinical_observation,"cl_maristat, Marital Status","cl_maristat, Marital Status",False,True,True,True,True,retained
+clinical_observation,"cm_act, Have you taken acetaminophen medicines, s","cm_act, Have you taken acetaminophen medicines, s",False,True,True,True,True,retained
+clinical_observation,"cm_ant, Have you taken antihistamines, such as co","cm_ant, Have you taken antihistamines, such as co",False,True,True,True,True,retained
+clinical_observation,"cm_asp, Have you taken aspirin in the past 2 week","cm_asp, Have you taken aspirin in the past 2 week",False,True,True,True,True,retained
+clinical_observation,"cm_dcg, Have you taken decongestants, such as col","cm_dcg, Have you taken decongestants, such as col",False,True,True,True,True,retained
+clinical_observation,"cm_ibp, Have you taken ibuprofen or ibuprofen-con","cm_ibp, Have you taken ibuprofen or ibuprofen-con",False,True,True,True,True,retained
+clinical_observation,"cm_slp, Have you taken sleeping pills in the past","cm_slp, Have you taken sleeping pills in the past",False,True,True,True,True,retained
+clinical_observation,"cmtrt_a1c, Do you take pills to control your A1C ","cmtrt_a1c, Do you take pills to control your A1C ",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"cmtrt_glcs, Do you use other injections to contro","cmtrt_glcs, Do you use other injections to contro",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"cmtrt_insln, Do you inject insulin to control you","cmtrt_insln, Do you inject insulin to control you",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"cmtrt_lfst, Do you use lifestyle changes to contr","cmtrt_lfst, Do you use lifestyle changes to contr",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"diet1, How many times a week did you eat fast foo","diet1, How many times a week did you eat fast foo",False,True,True,True,True,retained
+clinical_observation,"diet2, How many servings of fruit did you eat eac","diet2, How many servings of fruit did you eat eac",False,True,True,True,True,retained
+clinical_observation,"diet3, How many servings of vegetables did you ea","diet3, How many servings of vegetables did you ea",False,True,True,True,True,retained
+clinical_observation,"diet4, How many regular sodas or glasses of sweet","diet4, How many regular sodas or glasses of sweet",False,True,True,True,True,retained
+clinical_observation,"diet5, How many times a week did you eat beans (l","diet5, How many times a week did you eat beans (l",False,True,True,True,True,retained
+clinical_observation,"diet6, How many times a week did you eat regular ","diet6, How many times a week did you eat regular ",False,True,True,True,True,retained
+clinical_observation,"diet7, How many times a week did you eat desserts","diet7, How many times a week did you eat desserts",False,True,True,True,True,retained
+clinical_observation,"diet8, How much margarine, butter, or meat fat do","diet8, How much margarine, butter, or meat fat do",False,True,True,True,True,retained
+clinical_observation,"diet9, How many servings of fruit juice did you d","diet9, How many servings of fruit juice did you d",False,True,True,True,True,retained
+clinical_observation,"dietscore, Diet score","dietscore, Diet score",False,True,True,True,True,retained
+clinical_observation,"dmlact, What would you consider your typical acti","dmlact, What would you consider your typical acti",False,True,True,True,True,retained
+clinical_observation,"dmledu, How often would you say that you engage i","dmledu, How often would you say that you engage i",False,True,True,True,True,retained
+clinical_observation,"dmlfeet, How often do you inspect your feet?","dmlfeet, How often do you inspect your feet?",False,True,True,True,True,retained
+clinical_observation,"dmlfrveg, In a typical day, how many servings of ","dmlfrveg, In a typical day, how many servings of ",False,True,True,True,True,retained
+clinical_observation,"dmlgrain, In a typical day, how often do you cons","dmlgrain, In a typical day, how often do you cons",False,True,True,True,True,retained
+clinical_observation,"dmlhex, How often would you say that you engage i","dmlhex, How often would you say that you engage i",False,True,True,True,True,retained
+clinical_observation,"dmlmd, Which of the following options best descri","dmlmd, Which of the following options best descri",False,True,True,True,True,retained
+clinical_observation,"dmlpor, When reflecting on your typical eating ha","dmlpor, When reflecting on your typical eating ha",False,True,True,True,True,retained
+clinical_observation,"dmlsugar, When reflecting on your typical eating ","dmlsugar, When reflecting on your typical eating ",False,True,True,True,True,retained
+clinical_observation,"dmlvex, In a typical week, how often do you engag","dmlvex, In a typical week, how often do you engag",False,True,True,True,True,retained
+clinical_observation,"dri1, In an average week, how many days per week ","dri1, In an average week, how many days per week ",False,True,True,True,True,retained
+clinical_observation,"dri2, About how many miles did you personally dri","dri2, About how many miles did you personally dri",False,True,True,True,True,retained
+clinical_observation,"eos_ds, Did the subject complete the study?","eos_ds, Did the subject complete the study?",False,True,True,True,True,retained
+clinical_observation,"fh_dm2pt, Were either of your parents diagnosed w","fh_dm2pt, Were either of your parents diagnosed w",False,True,True,True,True,retained
+clinical_observation,"fh_dm2sb, Has a sibling been diagnosed with Type ","fh_dm2sb, Has a sibling been diagnosed with Type ",False,True,True,True,True,retained
+clinical_observation,"food_insecurity_change_diet_frequency, How often ","food_insecurity_change_diet_frequency, How often ",False,True,True,True,True,retained
+clinical_observation,"mh_a1c, Elevated A1C levels (elevated blood sugar","mh_a1c, Elevated A1C levels (elevated blood sugar",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"mh_dm_age, If yes, at what age were you first dia","mh_dm_age, If yes, at what age were you first dia",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"mhoccur_ad, Dementia (Examples: Alzheimer's Disea","mhoccur_ad, Dementia (Examples: Alzheimer's Disea",False,True,True,True,True,retained
+clinical_observation,"mhoccur_amd, Age-related macular degeneration (AM","mhoccur_amd, Age-related macular degeneration (AM",False,True,True,True,True,retained
+clinical_observation,"mhoccur_ca, Cancer (any type)","mhoccur_ca, Cancer (any type)",False,True,True,True,True,retained
+clinical_observation,"mhoccur_circ, Circulation problems (Examples: art","mhoccur_circ, Circulation problems (Examples: art",False,True,True,True,True,retained
+clinical_observation,"mhoccur_clsh, High blood cholesterol","mhoccur_clsh, High blood cholesterol",False,True,True,True,True,retained
+clinical_observation,"mhoccur_cns, Other neurological conditions","mhoccur_cns, Other neurological conditions",False,True,True,True,True,retained
+clinical_observation,"mhoccur_cogn, Mild cognitive impairment (known as","mhoccur_cogn, Mild cognitive impairment (known as",False,True,True,True,True,retained
+clinical_observation,"mhoccur_crt, Cataracts (in one or both eyes)","mhoccur_crt, Cataracts (in one or both eyes)",False,True,True,True,True,retained
+clinical_observation,"mhoccur_cvdot, Other heart issues (Examples: pace","mhoccur_cvdot, Other heart issues (Examples: pace",False,True,True,True,True,retained
+clinical_observation,"mhoccur_ded, Dry eye (in one or both eyes)","mhoccur_ded, Dry eye (in one or both eyes)",False,True,True,True,True,retained
+clinical_observation,"mhoccur_ear, Hearing impairment","mhoccur_ear, Hearing impairment",False,True,True,True,True,retained
+clinical_observation,"mhoccur_fall, Have you fallen in the last 12 mont","mhoccur_fall, Have you fallen in the last 12 mont",False,True,True,True,True,retained
+clinical_observation,"mhoccur_fallot, If so, how many times in the last","mhoccur_fallot, If so, how many times in the last",False,True,True,True,True,retained
+clinical_observation,"mhoccur_gi, Digestive problems (Examples: stomach","mhoccur_gi, Digestive problems (Examples: stomach",False,True,True,True,True,retained
+clinical_observation,"mhoccur_glc, Glaucoma (in one or both eyes)","mhoccur_glc, Glaucoma (in one or both eyes)",False,True,True,True,True,retained
+clinical_observation,"mhoccur_hbp, High blood pressure","mhoccur_hbp, High blood pressure",False,True,True,True,True,retained
+clinical_observation,"mhoccur_lbp, Low blood pressure","mhoccur_lbp, Low blood pressure",False,True,True,True,True,retained
+clinical_observation,"mhoccur_mi, Heart attack","mhoccur_mi, Heart attack",False,True,True,True,True,retained
+clinical_observation,"mhoccur_ms, Multiple sclerosis","mhoccur_ms, Multiple sclerosis",False,True,True,True,True,retained
+clinical_observation,"mhoccur_oa, Osteoporosis","mhoccur_oa, Osteoporosis",False,True,True,True,True,retained
+clinical_observation,"mhoccur_obs, Obesity","mhoccur_obs, Obesity",False,True,True,True,True,retained
+clinical_observation,"mhoccur_pd, Parkinson's disease","mhoccur_pd, Parkinson's disease",False,True,True,True,True,retained
+clinical_observation,"mhoccur_pdr, Diabetic retinopathy (in one or both","mhoccur_pdr, Diabetic retinopathy (in one or both",False,True,True,True,True,retained
+clinical_observation,"mhoccur_plm, Chronic pulmonary (lung) problems (E","mhoccur_plm, Chronic pulmonary (lung) problems (E",False,True,True,True,True,retained
+clinical_observation,"mhoccur_ra, Arthritis (joint pain)","mhoccur_ra, Arthritis (joint pain)",False,True,True,True,True,retained
+clinical_observation,"mhoccur_rnl, Kidney problems","mhoccur_rnl, Kidney problems",False,True,True,True,True,retained
+clinical_observation,"mhoccur_rvo, Retinal vascular occlusion (""stroke ","mhoccur_rvo, Retinal vascular occlusion (""stroke ",False,True,True,True,True,retained
+clinical_observation,"mhoccur_strk, Stroke","mhoccur_strk, Stroke",False,True,True,True,True,retained
+clinical_observation,"mhoccur_ua, Urinary problems (Examples: urinary t","mhoccur_ua, Urinary problems (Examples: urinary t",False,True,True,True,True,retained
+clinical_observation,"mhoccur_yn, Have you been diagnosed with any cond","mhoccur_yn, Have you been diagnosed with any cond",False,True,True,True,True,retained
+clinical_observation,"mhterm_dm1, Type I Diabetes","mhterm_dm1, Type I Diabetes",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"mhterm_dm2, Type II Diabetes","mhterm_dm2, Type II Diabetes",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"mhterm_predm, Pre-diabetes","mhterm_predm, Pre-diabetes",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,moca_total_score_time,moca_total_score_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"paate, How many hours since you last ate? (number","paate, How many hours since you last ate? (number",False,True,True,True,True,retained
+clinical_observation,"paid_cml, Coping with complications of diabetes","paid_cml, Coping with complications of diabetes",False,True,True,True,True,retained
+clinical_observation,"paid_dpr, Feeling depressed when you think about ","paid_dpr, Feeling depressed when you think about ",False,True,True,True,True,retained
+clinical_observation,"paid_eng, Feeling that diabetes is taking up too ","paid_eng, Feeling that diabetes is taking up too ",False,True,True,True,True,retained
+clinical_observation,"paid_scrd, Feeling scared when you think about li","paid_scrd, Feeling scared when you think about li",False,True,True,True,True,retained
+clinical_observation,"paid_wr, Worrying about the future and the possib","paid_wr, Worrying about the future and the possib",False,True,True,True,True,retained
+clinical_observation,"paidscore, PAID score","paidscore, PAID score",False,True,True,True,True,retained
+clinical_observation,"pdrx9, On a scale of 1-6, how stressful was this ","pdrx9, On a scale of 1-6, how stressful was this ",False,True,True,True,True,retained
+clinical_observation,"pxahc1, About how long has it been since you last","pxahc1, About how long has it been since you last",False,True,True,True,True,retained
+clinical_observation,"pxahc10, During the past 12 months, was there any","pxahc10, During the past 12 months, was there any",False,True,True,True,True,retained
+clinical_observation,"pxahc2, Was this a wellness visit, physical, or g","pxahc2, Was this a wellness visit, physical, or g",False,True,True,True,True,retained
+clinical_observation,"pxahc3, About how long has it been since you last","pxahc3, About how long has it been since you last",False,True,True,True,True,retained
+clinical_observation,"pxahc4, Is there a place that you USUALLY go to i","pxahc4, Is there a place that you USUALLY go to i",False,True,True,True,True,retained
+clinical_observation,"pxahc5, What kind of place is it/do you go to mos","pxahc5, What kind of place is it/do you go to mos",False,True,True,True,True,retained
+clinical_observation,"pxahc7, During the past 12 months, how many times","pxahc7, During the past 12 months, how many times",False,True,True,True,True,retained
+clinical_observation,"pxahc8, During the past 12 months, have you been ","pxahc8, During the past 12 months, have you been ",False,True,True,True,True,retained
+clinical_observation,"pxahc9, During the past 12 months, have you DELAY","pxahc9, During the past 12 months, have you DELAY",False,True,True,True,True,retained
+clinical_observation,"pxdhc1, You are treated with less courtesy than o","pxdhc1, You are treated with less courtesy than o",False,True,True,True,True,retained
+clinical_observation,"pxdhc2, You are treated with less respect than ot","pxdhc2, You are treated with less respect than ot",False,True,True,True,True,retained
+clinical_observation,"pxdhc3, You receive poorer service than others.","pxdhc3, You receive poorer service than others.",False,True,True,True,True,retained
+clinical_observation,"pxdhc4, A doctor or nurse acts as if he or she th","pxdhc4, A doctor or nurse acts as if he or she th",False,True,True,True,True,retained
+clinical_observation,"pxdhc5, A doctor or nurse acts as if he or she is","pxdhc5, A doctor or nurse acts as if he or she is",False,True,True,True,True,retained
+clinical_observation,"pxdhc6, A doctor or nurse acts as if he or she is","pxdhc6, A doctor or nurse acts as if he or she is",False,True,True,True,True,retained
+clinical_observation,"pxdhc7, You feel like a doctor or nurse is not li","pxdhc7, You feel like a doctor or nurse is not li",False,True,True,True,True,retained
+clinical_observation,"pxed1, What is the highest grade or level of scho","pxed1, What is the highest grade or level of scho",False,True,True,True,True,retained
+clinical_observation,"pxep1, Is English your first language?","pxep1, Is English your first language?",False,True,True,True,True,retained
+clinical_observation,"pxep2, Do you speak another language at home?","pxep2, Do you speak another language at home?",False,True,True,True,True,retained
+clinical_observation,"pxep3, Since you speak a language other than Engl","pxep3, Since you speak a language other than Engl",False,True,True,True,True,retained
+clinical_observation,"pxfi1, The first statement is, ""The food that (I/","pxfi1, The first statement is, ""The food that (I/",False,True,True,True,True,retained
+clinical_observation,"pxfi2, ""(I/we) couldn't afford to eat balanced me","pxfi2, ""(I/we) couldn't afford to eat balanced me",False,True,True,True,True,retained
+clinical_observation,"pxfi3, In the last year, did you and/or other adu","pxfi3, In the last year, did you and/or other adu",False,True,True,True,True,retained
+clinical_observation,"pxfi4, In the last 12 months, did you ever eat le","pxfi4, In the last 12 months, did you ever eat le",False,True,True,True,True,retained
+clinical_observation,"pxfi5, In the last 12 months, were you ever hungr","pxfi5, In the last 12 months, were you ever hungr",False,True,True,True,True,retained
+clinical_observation,"pxhi1, What is your living situation today?","pxhi1, What is your living situation today?",False,True,True,True,True,retained
+clinical_observation,"pxhi2, Think about the place you live. Do you hav","pxhi2, Think about the place you live. Do you hav",False,True,True,True,True,retained
+clinical_observation,"pxhic1, Insurance through a current or former emp","pxhic1, Insurance through a current or former emp",False,True,True,True,True,retained
+clinical_observation,"pxhic2, Insurance purchased directly from an insu","pxhic2, Insurance purchased directly from an insu",False,True,True,True,True,retained
+clinical_observation,"pxhic3, Medicare, for people 65 and older, or peo","pxhic3, Medicare, for people 65 and older, or peo",False,True,True,True,True,retained
+clinical_observation,"pxhic4, Medicaid, Medical Assistance (MA), the Ch","pxhic4, Medicaid, Medical Assistance (MA), the Ch",False,True,True,True,True,retained
+clinical_observation,"pxhic5, TRICARE or other military health care, in","pxhic5, TRICARE or other military health care, in",False,True,True,True,True,retained
+clinical_observation,"pxhic7, Any other type of health insurance covera","pxhic7, Any other type of health insurance covera",False,True,True,True,True,retained
+clinical_observation,"pxji1, Thinking about the next 12 months, how lik","pxji1, Thinking about the next 12 months, how lik",False,True,True,True,True,retained
+clinical_observation,"pxji2, About how easy would it be for you to find","pxji2, About how easy would it be for you to find",False,True,True,True,True,retained
+clinical_observation,"pxne1, What is the main type of housing in your n","pxne1, What is the main type of housing in your n",False,True,True,True,True,retained
+clinical_observation,"pxne10, There are many interesting things to look","pxne10, There are many interesting things to look",False,True,True,True,True,retained
+clinical_observation,"pxne11, How many motor vehicles in working order ","pxne11, How many motor vehicles in working order ",False,True,True,True,True,retained
+clinical_observation,"pxne12, There are many four-way intersections in ","pxne12, There are many four-way intersections in ",False,True,True,True,True,retained
+clinical_observation,"pxne13, The sidewalks in my neighborhood are well","pxne13, The sidewalks in my neighborhood are well",False,True,True,True,True,retained
+clinical_observation,"pxne14, Places for bicycling (such as bike paths)","pxne14, Places for bicycling (such as bike paths)",False,True,True,True,True,retained
+clinical_observation,"pxne15, There is so much traffic on the streets t","pxne15, There is so much traffic on the streets t",False,True,True,True,True,retained
+clinical_observation,"pxne16, The crime rate in my neighborhood makes i","pxne16, The crime rate in my neighborhood makes i",False,True,True,True,True,retained
+clinical_observation,"pxne17, There are many places to go within easy w","pxne17, There are many places to go within easy w",False,True,True,True,True,retained
+clinical_observation,"pxne2, Many shops, stores, markets or other place","pxne2, Many shops, stores, markets or other place",False,True,True,True,True,retained
+clinical_observation,"pxne3, It is within a 10-15 minute walk to a tran","pxne3, It is within a 10-15 minute walk to a tran",False,True,True,True,True,retained
+clinical_observation,"pxne4, There are sidewalks on most of the streets","pxne4, There are sidewalks on most of the streets",False,True,True,True,True,retained
+clinical_observation,"pxne5, There are facilities to bicycle in or near","pxne5, There are facilities to bicycle in or near",False,True,True,True,True,retained
+clinical_observation,"pxne6, My neighborhood has several free or low co","pxne6, My neighborhood has several free or low co",False,True,True,True,True,retained
+clinical_observation,"pxne7, The crime rate in my neighborhood makes it","pxne7, The crime rate in my neighborhood makes it",False,True,True,True,True,retained
+clinical_observation,"pxne8, There is so much traffic on the streets th","pxne8, There is so much traffic on the streets th",False,True,True,True,True,retained
+clinical_observation,"pxne9, I see many people being physically active ","pxne9, I see many people being physically active ",False,True,True,True,True,retained
+clinical_observation,"pxpa1, In the last 12 months, have you delayed ge","pxpa1, In the last 12 months, have you delayed ge",False,True,True,True,True,retained
+clinical_observation,"pxpa2, Did any other person in your household del","pxpa2, Did any other person in your household del",False,True,True,True,True,retained
+clinical_observation,"pxpa3, In the last 12 months, was there any time ","pxpa3, In the last 12 months, was there any time ",False,True,True,True,True,retained
+clinical_observation,"pxpa4, In the last 12 months, was there any time ","pxpa4, In the last 12 months, was there any time ",False,True,True,True,True,retained
+clinical_observation,"pxrd1, How often in the past year?","pxrd1, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd10, How often in the past year?","pxrd10, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd11, How often in your entire life?","pxrd11, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd12, On a scale of 1-6, how stressful was this","pxrd12, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd13, How often in the past year?","pxrd13, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd14, How often in your entire life?","pxrd14, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd15, On a scale of 1-6, how stressful was this","pxrd15, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd16, How often in the past year?","pxrd16, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd17, How often in your entire life?","pxrd17, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd18, On a scale of 1-6, how stressful was this","pxrd18, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd19, How often in the past year?","pxrd19, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd2, How often in your entire life?","pxrd2, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd20, How often in your entire life?","pxrd20, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd21, On a scale of 1-6, how stressful was this","pxrd21, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd22, How often in the past year?","pxrd22, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd23, How often in your entire life?","pxrd23, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd24, On a scale of 1-6, how stressful was this","pxrd24, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd25, How often in the past year?","pxrd25, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd26, How often in your entire life?","pxrd26, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd27, On a scale of 1-6, how stressful was this","pxrd27, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd28, How often in the past year?","pxrd28, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd29, How often in your entire life?","pxrd29, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd3, On a scale of 1-6, how stressful was this ","pxrd3, On a scale of 1-6, how stressful was this ",False,True,True,True,True,retained
+clinical_observation,"pxrd30, On a scale of 1-6, how stressful was this","pxrd30, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd31, How often in the past year?","pxrd31, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd32, How often in your entire life?","pxrd32, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd33, On a scale of 1-6, how stressful was this","pxrd33, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd34, How often in the past year?","pxrd34, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd35, How often in your entire life?","pxrd35, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd36, On a scale of 1-6, how stressful was this","pxrd36, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd37, How often in the past year?","pxrd37, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd38, How often in your entire life?","pxrd38, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd39, On a scale of 1-6, how stressful was this","pxrd39, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd4, How often in the past year?","pxrd4, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd40, How often in the past year?","pxrd40, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd41, How often in your entire life?","pxrd41, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd42, On a scale of 1-6, how stressful was this","pxrd42, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd43, How often in the past year?","pxrd43, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd44, How often in your entire life?","pxrd44, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd45, On a scale of 1-6, how stressful was this","pxrd45, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd46, How often in the past year?","pxrd46, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd47, How often in your entire life?","pxrd47, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd48, On a scale of 1-6, how stressful was this","pxrd48, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd49, How often in the past year?","pxrd49, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd5, How often in your entire life?","pxrd5, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd50, How often in your entire life?","pxrd50, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd51, On a scale of 1-6, how stressful was this","pxrd51, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd52, In the Past Year?","pxrd52, In the Past Year?",False,True,True,True,True,retained
+clinical_observation,"pxrd53, In your entire life?","pxrd53, In your entire life?",False,True,True,True,True,retained
+clinical_observation,"pxrd54, On a scale of 1-6, how stressful was this","pxrd54, On a scale of 1-6, how stressful was this",False,True,True,True,True,retained
+clinical_observation,"pxrd6, On a scale of 1-6, how stressful was this ","pxrd6, On a scale of 1-6, how stressful was this ",False,True,True,True,True,retained
+clinical_observation,"pxrd7, How often in the past year?","pxrd7, How often in the past year?",False,True,True,True,True,retained
+clinical_observation,"pxrd8, How often in your entire life?","pxrd8, How often in your entire life?",False,True,True,True,True,retained
+clinical_observation,"rtci_odd1, Cirrus-Disc Cube-200x200-OCT","rtci_odd1, Cirrus-Disc Cube-200x200-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_odd2, Cirrus-Disc 6x6-OCTA","rtci_odd2, Cirrus-Disc 6x6-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_odm1, Cirrus-Mac Cube-512x128-OCT","rtci_odm1, Cirrus-Mac Cube-512x128-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_odm2, Cirrus-Macula 6x6-OCTA","rtci_odm2, Cirrus-Macula 6x6-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_osd1, Cirrus-Disc Cube-200x200-OCT","rtci_osd1, Cirrus-Disc Cube-200x200-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_osd2, Cirrus-Disc 6x6-OCTA","rtci_osd2, Cirrus-Disc 6x6-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_osm1, Cirrus-Mac Cube-512x128-OCT","rtci_osm1, Cirrus-Mac Cube-512x128-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_osm2, Cirrus-Macula 6x6-OCTA","rtci_osm2, Cirrus-Macula 6x6-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtei_odfaf, Eidon-UWF Central-FAF","rtei_odfaf, Eidon-UWF Central-FAF",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtei_odir, Eidon-UWF Central-IR","rtei_odir, Eidon-UWF Central-IR",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtei_osfaf, Eidon-UWF Central-FAF","rtei_osfaf, Eidon-UWF Central-FAF",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtei_osir, Eidon-UWF Central-IR","rtei_osir, Eidon-UWF Central-IR",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtfl_od, FLIO-Mac-HS","rtfl_od, FLIO-Mac-HS",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtfl_os, FLIO-Mac-HS","rtfl_os, FLIO-Mac-HS",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtma_odm, M2-3D Macula 6x6-OCT","rtma_odm, M2-3D Macula 6x6-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtma_odm1, M2-Mac 6x6-360x360-(rep3)-OCTA","rtma_odm1, M2-Mac 6x6-360x360-(rep3)-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtma_odw, M2-3D Wide(H) 12x9-OCT","rtma_odw, M2-3D Wide(H) 12x9-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtma_osm, M2-3D Macula 6x6-OCT","rtma_osm, M2-3D Macula 6x6-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtma_osm1, M2-Mac 6x6-360x360-(rep3)-OCTA","rtma_osm1, M2-Mac 6x6-360x360-(rep3)-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtma_osw, M2-3D Wide(H) 12x9-OCT","rtma_osw, M2-3D Wide(H) 12x9-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtop_odd, OptoMed-Disc centered-CFP","rtop_odd, OptoMed-Disc centered-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtop_odm, OptoMed-Mac centered-CFP","rtop_odm, OptoMed-Mac centered-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtop_osd, OptoMed-Disc centered-CFP","rtop_osd, OptoMed-Disc centered-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtop_osm, OptoMed-Mac centered-CFP","rtop_osm, OptoMed-Mac centered-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_odc, Eidon-UWF Central-CFP","rtsm_odc, Eidon-UWF Central-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_odm, Eidon-Create Mosaic Image-CFP","rtsm_odm, Eidon-Create Mosaic Image-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_odn, Eidon-UWF Nasal-CFP","rtsm_odn, Eidon-UWF Nasal-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_odt, Eidon-UWF Temporal-CFP","rtsm_odt, Eidon-UWF Temporal-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_osc, Eidon-UWF Central-CFP","rtsm_osc, Eidon-UWF Central-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_osm, Eidon- Create Mosaic Image-CFP","rtsm_osm, Eidon- Create Mosaic Image-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_osn, Eidon-UWF Nasal-CFP","rtsm_osn, Eidon-UWF Nasal-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_ost, Eidon-UWF temporal-CFP","rtsm_ost, Eidon-UWF temporal-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtso_odm, Spec-Mac-20x20-HS-512 lines-OCTA","rtso_odm, Spec-Mac-20x20-HS-512 lines-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtso_odo, Spec-ONH-RC-HR-OCT","rtso_odo, Spec-ONH-RC-HR-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtso_odp, Spec-PPole Mac-HR-61 lines-OCT","rtso_odp, Spec-PPole Mac-HR-61 lines-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtso_osm, Spec-Mac-20x20-HS-512 lines-OCTA","rtso_osm, Spec-Mac-20x20-HS-512 lines-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtso_oso, Spec-ONH-RC-HR-OCT","rtso_oso, Spec-ONH-RC-HR-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtso_osp, Spec-PPole Mac-HR-61 lines-OCT","rtso_osp, Spec-PPole Mac-HR-61 lines-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rttr_odm1, Triton-Macula 6x6-OCTA","rttr_odm1, Triton-Macula 6x6-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rttr_odm2, Triton-Macula 12x12-OCTA","rttr_odm2, Triton-Macula 12x12-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rttr_odr, Triton-3D(H)+Radial 12x9-OCT","rttr_odr, Triton-3D(H)+Radial 12x9-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rttr_osm1, Triton-Macula 6x6-OCTA","rttr_osm1, Triton-Macula 6x6-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rttr_osm2, Triton-Macula 12x12-OCTA","rttr_osm2, Triton-Macula 12x12-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rttr_osr, Triton-3D(H)+Radial 12x9-OCT","rttr_osr, Triton-3D(H)+Radial 12x9-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"studyid, Participant Study ID","studyid, Participant Study ID",False,True,True,True,True,retained
+clinical_observation,"sualcage, At what age did you start drinking alco","sualcage, At what age did you start drinking alco",False,True,True,True,True,retained
+clinical_observation,"sualcdrv, Do you drive after having a drink, even","sualcdrv, Do you drive after having a drink, even",False,True,True,True,True,retained
+clinical_observation,"sualckncf, Have you ever consumed alcohol?","sualckncf, Have you ever consumed alcohol?",False,True,True,True,True,retained
+clinical_observation,"subrdosfr, During the average week, how many 12 o","subrdosfr, During the average week, how many 12 o",False,True,True,True,True,retained
+clinical_observation,"subrkncf, Have you had any beer or ale in the pas","subrkncf, Have you had any beer or ale in the pas",False,True,True,True,True,retained
+clinical_observation,"sulqdosfr, During the average week, how many 1.5 ","sulqdosfr, During the average week, how many 1.5 ",False,True,True,True,True,retained
+clinical_observation,"sulqkncf, Have you had any liquor in the past yea","sulqkncf, Have you had any liquor in the past yea",False,True,True,True,True,retained
+clinical_observation,"sumrjcdur, Do you use marijuana now?","sumrjcdur, Do you use marijuana now?",False,True,True,True,True,retained
+clinical_observation,"sumrjceddur, How many total years have you used m","sumrjceddur, How many total years have you used m",False,True,True,True,True,retained
+clinical_observation,"sumrjfr, When you used marijuana, approximately h","sumrjfr, When you used marijuana, approximately h",False,True,True,True,True,retained
+clinical_observation,"sumrjkncf, Have you ever used marijuana (cannabis","sumrjkncf, Have you ever used marijuana (cannabis",False,True,True,True,True,retained
+clinical_observation,"sumrjstage, At what age did you start using marij","sumrjstage, At what age did you start using marij",False,True,True,True,True,retained
+clinical_observation,"sumrjtrt, In what form do you usually use marijua","sumrjtrt, In what form do you usually use marijua",False,True,True,True,True,retained
+clinical_observation,"susmkcdur, Do you smoke now?","susmkcdur, Do you smoke now?",False,True,True,True,True,retained
+clinical_observation,"susmkdosfr, On average how many cigarettes do/did","susmkdosfr, On average how many cigarettes do/did",False,True,True,True,True,retained
+clinical_observation,"susmkncf, Have you smoked at least 100 cigarettes","susmkncf, Have you smoked at least 100 cigarettes",False,True,True,True,True,retained
+clinical_observation,"susmkstaage, At what age did you start smoking? (","susmkstaage, At what age did you start smoking? (",False,True,True,True,True,retained
+clinical_observation,"susmkstoage, How many total years have you smoked","susmkstoage, How many total years have you smoked",False,True,True,True,True,retained
+clinical_observation,"suvpcdur, Do you vape or use e-cigarettes now?","suvpcdur, Do you vape or use e-cigarettes now?",False,True,True,True,True,retained
+clinical_observation,"suvpdosfr, When you vaped or used e-cigarettes, a","suvpdosfr, When you vaped or used e-cigarettes, a",False,True,True,True,True,retained
+clinical_observation,"suvpkncf1, Have you ever vaped or used e-cigarett","suvpkncf1, Have you ever vaped or used e-cigarett",False,True,True,True,True,retained
+clinical_observation,"suvpstage, At what age did you start vaping or us","suvpstage, At what age did you start vaping or us",False,True,True,True,True,retained
+clinical_observation,"suvptoage, How many total years have you vaped or","suvptoage, How many total years have you vaped or",False,True,True,True,True,retained
+clinical_observation,"suvptoyr, How many total years have you consumed ","suvptoyr, How many total years have you consumed ",False,True,True,True,True,retained
+clinical_observation,"suwndosfr, During the average week, how many 5 oz","suwndosfr, During the average week, how many 5 oz",False,True,True,True,True,retained
+clinical_observation,"suwnkncf, Have you had any wine in the past year?","suwnkncf, Have you had any wine in the past year?",False,True,True,True,True,retained
+clinical_observation,test_upload_date,test_upload_date,False,True,True,True,True,retained
+clinical_observation,"via1, How much difficulty, if any, do you have in","via1, How much difficulty, if any, do you have in",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"via2, How much difficulty, if any, do you have re","via2, How much difficulty, if any, do you have re",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"via3, Because of your eyesight, how much difficul","via3, Because of your eyesight, how much difficul",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"via4, When was the last time you had your eyes ex","via4, When was the last time you had your eyes ex",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"via5, You have indicated that you have not seen a","via5, You have indicated that you have not seen a",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"via6, When was the last time you had an eye exam ","via6, When was the last time you had an eye exam ",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"viaomthd, Method used to complete form","viaomthd, Method used to complete form",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,years_of_education,years_of_education,False,True,True,True,True,retained
+clinical_observation,"dvamwstdat, Date device given to participant","dvamwstdat, Date device given to participant",False,True,True,True,True,retained
+clinical_observation,"dvenvstdat, Date device given to participant","dvenvstdat, Date device given to participant",False,True,True,True,True,retained

@@ -1,0 +1,25 @@
+=== WEARABLE INTEGRATION ===
+Baseline: reconstructed preprocessing dataset
+Questionnaire corrections incorporated: 235
+Final sleep lineage: PASSED
+Reduced feature correlation check: PASSED
+
+multimodal_after_wearable_preprocessing
+Shape: (2280, 429)
+Wearable features: 25
+Participants with wearable data: 2032
+Participants without wearable data: 248
+Complete wearable data: 1479
+Wearable missingness: 16.658%
+Non-wearable values unchanged.
+Source-value and saved-file validation: PASSED
+
+multimodal_after_wearable_preprocessing_full
+Shape: (2280, 434)
+Wearable features: 30
+Participants with wearable data: 2032
+Participants without wearable data: 248
+Complete wearable data: 1479
+Wearable missingness: 17.545%
+Non-wearable values unchanged.
+Source-value and saved-file validation: PASSED

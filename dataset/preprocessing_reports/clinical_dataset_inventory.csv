@@ -1,0 +1,7 @@
+dataset,participants,columns,missing_pct
+measurement_cleaned,2280,119,1.5391763306571509
+observation_cleaned,2280,284,13.052352612981219
+original_merged,2280,589,8.071443489676572
+clinical_reconstructed,2280,436,9.758217382536802
+current_reduced,2280,325,12.792262291531294
+current_full,2280,636,11.76419394944053

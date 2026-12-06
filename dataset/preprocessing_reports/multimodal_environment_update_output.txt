@@ -1,0 +1,218 @@
+=== MULTIMODAL ENVIRONMENTAL INTEGRATION ===
+
+=== BASELINE DATASETS ===
+Reduced baseline: (2280, 428)
+Full baseline: (2280, 438)
+
+=== ENVIRONMENTAL SOURCE DATASETS ===
+Original environmental dataset: (2231, 132)
+Reduced environmental dataset: (2280, 24)
+Full corrected environmental dataset: (2280, 325)
+
+=== ORIGINAL ENVIRONMENTAL FEATURES REMOVED ===
+Total removed: 126
+lch0_day_mean
+lch0_day_median
+lch0_day_std
+lch1_day_mean
+lch1_day_median
+lch1_day_std
+lch2_day_mean
+lch2_day_median
+lch2_day_std
+lch3_day_mean
+lch3_day_median
+lch3_day_std
+lch6_day_mean
+lch6_day_median
+lch6_day_std
+lch7_day_mean
+lch7_day_median
+lch7_day_std
+lch8_day_mean
+lch8_day_median
+lch8_day_std
+lch9_day_mean
+lch9_day_median
+lch9_day_std
+lch10_day_mean
+lch10_day_median
+lch10_day_std
+lch11_day_mean
+lch11_day_median
+lch11_day_std
+pm1_day_mean
+pm1_day_median
+pm1_day_std
+pm2.5_day_mean
+pm2.5_day_median
+pm2.5_day_std
+pm4_day_mean
+pm4_day_median
+pm4_day_std
+pm10_day_mean
+pm10_day_median
+pm10_day_std
+hum_day_mean
+hum_day_median
+hum_day_std
+temp_day_mean
+temp_day_median
+temp_day_std
+voc_day_mean
+voc_day_median
+voc_day_std
+nox_day_mean
+nox_day_median
+nox_day_std
+screen_day_mean
+screen_day_median
+screen_day_std
+ff_day_mean
+ff_day_median
+ff_day_std
+inttemp_day_mean
+inttemp_day_median
+inttemp_day_std
+lch0_night_mean
+lch0_night_median
+lch0_night_std
+lch1_night_mean
+lch1_night_median
+lch1_night_std
+lch2_night_mean
+lch2_night_median
+lch2_night_std
+lch3_night_mean
+lch3_night_median
+lch3_night_std
+lch6_night_mean
+lch6_night_median
+lch6_night_std
+lch7_night_mean
+lch7_night_median
+lch7_night_std
+lch8_night_mean
+lch8_night_median
+lch8_night_std
+lch9_night_mean
+lch9_night_median
+lch9_night_std
+lch10_night_mean
+lch10_night_median
+lch10_night_std
+lch11_night_mean
+lch11_night_median
+lch11_night_std
+pm1_night_mean
+pm1_night_median
+pm1_night_std
+pm2.5_night_mean
+pm2.5_night_median
+pm2.5_night_std
+pm4_night_mean
+pm4_night_median
+pm4_night_std
+pm10_night_mean
+pm10_night_median
+pm10_night_std
+hum_night_mean
+hum_night_median
+hum_night_std
+temp_night_mean
+temp_night_median
+temp_night_std
+voc_night_mean
+voc_night_median
+voc_night_std
+nox_night_mean
+nox_night_median
+nox_night_std
+screen_night_mean
+screen_night_median
+screen_night_std
+ff_night_mean
+ff_night_median
+ff_night_std
+inttemp_night_mean
+inttemp_night_median
+inttemp_night_std
+
+=== PRESERVED ENVIRONMENTAL/SHARED METADATA ===
+clinical_site
+sensor_location
+n_observations
+n_day_observations
+n_night_observations
+
+=== FINAL REDUCED ENVIRONMENTAL FEATURES ===
+env_lch2_day_mean_of_daily_sds
+env_lch2_night_mean_of_daily_sds
+env_lch10_day_mean_of_daily_means
+env_lch10_day_sd_of_daily_means
+env_lch10_night_mean_of_daily_means
+env_lch10_night_sd_of_daily_means
+env_pm2_5_full_mean_of_daily_means
+env_pm2_5_full_sd_of_daily_means
+env_temp_day_mean_of_daily_means
+env_temp_day_sd_of_daily_means
+env_temp_day_mean_of_daily_sds
+env_temp_night_mean_of_daily_means
+env_temp_night_sd_of_daily_means
+env_temp_night_mean_of_daily_sds
+env_hum_day_mean_of_daily_means
+env_hum_day_sd_of_daily_means
+env_hum_day_mean_of_daily_sds
+env_hum_night_mean_of_daily_means
+env_hum_night_mean_of_daily_sds
+env_voc_full_mean_of_daily_means
+env_voc_full_sd_of_daily_means
+env_voc_full_mean_of_daily_sds
+env_nox_full_mean_of_daily_means
+
+=== INTEGRATION SUMMARY ===
+dataset  participants  baseline_columns  original_environment_removed  corrected_environment_added  final_columns  baseline_missing_pct  final_missing_pct
+Reduced          2280               428                           126                           23            325                9.8825            12.7923
+   Full          2280               438                           126                          324            636                9.9666            11.7642
+
+=== SENSOR MODALITY SUMMARY ===
+dataset      modality  features  participants  any_available  complete  partial  none_available  availability_pct  missing_pct
+Reduced      Wearable        25          2280           2032      1479      553             248           89.1228      16.6579
+Reduced           CGM        13          2280           2163      2163        0             117           94.8684       5.1316
+Reduced Environmental        23          2280           2041      2033        8             239           89.5175      10.6178
+   Full      Wearable        30          2280           2032      1479      553             248           89.1228      17.5453
+   Full           CGM        18          2280           2163      2163        0             117           94.8684       5.1316
+   Full Environmental       324          2280           2041      2033        8             239           89.5175      10.5994
+
+=== COMBINED SENSOR MODALITY AVAILABILITY ===
+dataset  available_sensor_modalities  participants  percentage
+Reduced                            0            17      0.7456
+Reduced                            1            38      1.6667
+Reduced                            2           477     20.9211
+Reduced                            3          1748     76.6667
+   Full                            0            17      0.7456
+   Full                            1            38      1.6667
+   Full                            2           477     20.9211
+   Full                            3          1748     76.6667
+
+=== VALIDATION RESULTS ===
+dataset participant_validation participant_order expected_dimensions column_uniqueness original_environment_removed non_environmental_equality environmental_source_equality no_environmental_infinities environmental_availability
+Reduced                 PASSED            PASSED              PASSED            PASSED                       PASSED                     PASSED                        PASSED                      PASSED                     PASSED
+   Full                 PASSED            PASSED              PASSED            PASSED                       PASSED                     PASSED                        PASSED                      PASSED                     PASSED
+
+Reduced/full shared feature equality: PASSED
+Reduced/full environmental source equality: PASSED
+Dataset save/reload validation: PASSED
+
+=== FINAL DATASETS ===
+Reduced multimodal dataset: (2280, 325)
+Full multimodal dataset: (2280, 636)
+
+=== METHODOLOGICAL NOTES ===
+All 2280 participants preserved.
+Original environmental measurement features replaced with corrected features.
+Existing non-environmental features and shared metadata preserved without modification.
+No missing values imputed.
+No additional participants excluded.
+Reduced feature selection remains exploratory and requires training-only reassessment.
+All original baseline datasets preserved.

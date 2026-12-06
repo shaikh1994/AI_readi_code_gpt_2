@@ -1,0 +1,1702 @@
+=== CLINICAL CELL 2B ===
+FINAL SOURCE VERIFICATION
+
+=== ORIGINAL MEASUREMENT FILES ===
+dataset\clinical_data\measurement.csv | 34.95 MB
+
+=== FILE: measurement.csv ===
+Columns: ['Unnamed: 0', 'measurement_id', 'person_id', 'measurement_concept_id', 'measurement_date', 'measurement_datetime', 'measurement_time', 'measurement_type_concept_id', 'operator_concept_id', 'value_as_number', 'value_as_concept_id', 'unit_concept_id', 'range_low', 'range_high', 'provider_id', 'visit_occurrence_id', 'visit_detail_id', 'measurement_source_value', 'measurement_source_concept_id', 'unit_source_value', 'unit_source_concept_id', 'value_source_value', 'measurement_event_id', 'meas_event_field_concept_id', 'qualifier_concept_id', 'qualifier_source_value']
+
+Sample records:
+ Unnamed: 0  measurement_id  person_id  measurement_concept_id measurement_date measurement_datetime measurement_time  measurement_type_concept_id  operator_concept_id  value_as_number  value_as_concept_id  unit_concept_id  range_low  range_high  provider_id  visit_occurrence_id  visit_detail_id                       measurement_source_value  measurement_source_concept_id unit_source_value  unit_source_concept_id  value_source_value  measurement_event_id  meas_event_field_concept_id  qualifier_concept_id qualifier_source_value
+          1               3       7117              2005200042       2023-12-12  2023-12-12 08:19:00                                         32862                    0            89.00                    0                0        NaN         NaN            0                    2                0  viaodplog, VA Letter Score - Photopic VA - OD                              0                                         0                 NaN                     0                            0              45876703              Right eye
+          2               4       7117              2005200043       2023-12-12  2023-12-12 08:19:00                                         32862                    0            85.00                    0                0        NaN         NaN            0                    2                0  viaosplog, VA Letter Score - Photopic VA - OS                              0                                         0                 NaN                     0                            0              45883829               Left eye
+          3               5       7117              2005200052       2023-12-12  2023-12-12 08:19:00                                         32862                    0            -0.08                    0                0        NaN         NaN            0                    2                0          viaodpscore, Photopic LogMAR OD Score                              0                                         0                 NaN                     0                            0              45876703              Right eye
+          4               6       7117              2005200053       2023-12-12  2023-12-12 08:19:00                                         32862                    0             0.00                    0                0        NaN         NaN            0                    2                0          viaospscore, Photopic LogMAR OS Score                              0                                         0                 NaN                     0                            0              45883829               Left eye
+          5               7       7117              2005200056       2023-12-12  2023-12-12 08:19:00                                         32862                    0            72.00                    0                0        NaN         NaN            0                    2                0 viaodmlog, LLVA Letter Score - Mesopic VA - OD                              0                                         0                 NaN                     0                            0              45876703              Right eye
+
+=== RELEVANT EXTRACTION CODE INVENTORY ===
+            notebook  cell                                                                                                                                                         matched_terms
+           app.ipynb    12 calcium_meql, c_peptide_ngl, insulin_ul, potassium_meql, alp_iul, ldl_mgdl, egfr_estimated, urine_albumin_mgdl, urine_creatinine_mgdl, nt_probnp_pgml, troponin_t_ngl
+           app.ipynb    14                                                                                                                                              ldl_mgdl, egfr_estimated
+        graphs.ipynb     5                                                                                                             egfr_estimated, urine_albumin_mgdl, urine_creatinine_mgdl
+        graphs.ipynb    17                                                                            calcium_meql, c_peptide_ngl, insulin_ul, potassium_meql, alp_iul, ldl_mgdl, egfr_estimated
+         merge.ipynb    40                                                                            calcium_meql, c_peptide_ngl, insulin_ul, potassium_meql, alp_iul, ldl_mgdl, egfr_estimated
+         merge.ipynb    47                                                                            calcium_meql, c_peptide_ngl, insulin_ul, potassium_meql, alp_iul, ldl_mgdl, egfr_estimated
+      merge_No.ipynb    39                                                                            calcium_meql, c_peptide_ngl, insulin_ul, potassium_meql, alp_iul, ldl_mgdl, egfr_estimated
+      merge_No.ipynb    46                                                                            calcium_meql, c_peptide_ngl, insulin_ul, potassium_meql, alp_iul, ldl_mgdl, egfr_estimated
+    preprocess.ipynb    25                                                                                                             egfr_estimated, urine_albumin_mgdl, urine_creatinine_mgdl
+report_figures.ipynb     3                                                                            calcium_meql, c_peptide_ngl, insulin_ul, potassium_meql, alp_iul, ldl_mgdl, egfr_estimated
+
+--- app.ipynb | Cell 12 ---
+import pandas as pd
+import numpy as np
+
+meas = pd.read_csv('dataset/clinical_data/preprocessed/measurement_cleaned.csv')
+
+# Pivot to wide
+wide = meas.pivot_table(
+    index='person_id',
+    columns='measurement_source_value',
+    values='value_as_number',
+    aggfunc='first'
+)
+
+# Clean column names — keep only the prefix before the comma
+wide.columns = [col.split(',')[0].strip() for col in wide.columns]
+wide = wide.reset_index()
+
+# --- Rename columns to clean readable names ---
+rename_map = {
+    'import_hba1c': 'hba1c_pct',
+    'lbscat_a1c': 'hba1c_local_gdl',
+    'import_glucose': 'glucose_mgdl',
+    'import_insulin': 'insulin_uL',
+    'import_c_peptide': 'c_peptide_ngL',
+    'import_total_cholesterol': 'total_cholesterol_mgdl',
+    'import_hdl_cholesterol': 'hdl_mgdl',
+    'import_ldl_cholesterol': 'ldl_mgdl',
+    'import_triglycerides': 'triglycerides_mgdl',
+    'import_crp_hs': 'crp_hs_mgL',
+    'import_creatinine': 'creatinine_mgdl',
+    'import_bun': 'bun_mgdl',
+    'import_buncreatinineratio': 'bun_creatinine_ratio',
+    'import_urine_creatinine': 'urine_creatinine_mgdl',
+    'import_urine_albumin': 'urine_albumin_mgdl',
+    'import_albumin': 'albumin_gdl',
+    'import_protein_total': 'protein_total_gdl',
+    'import_globulin_total': 'globulin_gdl',
+    'import_a_g_ratio': 'ag_ratio',
+    'import_bilirubin_total': 'bilirubin_total',
+    'import_alkaline_phosphatase': 'alp_IUL',
+    'import_alt_got': 'alt_IUL',
+    'import_ast_got': 'ast_IUL',
+    'import_calcium': 'calcium_meqL',
+    'import_sodium': 'sodium_meqL',
+    'import_potassium': 'potassium_meqL',
+    'import_chloride': 'chloride_meqL',
+    'import_carbon_dioxide_total': 'co2_total_meqL',
+    'import_troponin_t': 'troponin_t_ngL',
+    'import_nt_probnp': 'nt_probnp_pgmL',
+    'lbscat_hct': 'hematocrit_pct',
+    'lbscat_wbc': 'wbc_x10e3',
+    'lbscat_rbc': 'rbc_x10e6',
+    'lbscat_plt': 'platelets_x10e3',
+    'lbscat_mcv': 'mcv_fL',
+    'lbscat_mch': 'mch_pg',
+    'lbscat_mchc': 'mchc_gdl',
+    'lbscat_rdw': 'rdw_pct',
+    'bp1_sysbp_vsorres': 'sbp1_mmhg',
+    'bp2_sysbp_vsorres': 'sbp2_mmhg',
+    'bp1_diabp_vsorres': 'dbp1_mmhg',
+    'bp2_diabp_vsorres': 'dbp2_mmhg',
+    'pulse_vsorres': 'heart_rate1_bpm',
+    'pulse_vsorres_2': 'heart_rate2_bpm',
+    'weight_vsorres': 'weight_kg',
+    'height_vsorres': 'height_cm',
+    'bmi_vsorres': 'bmi',
+    'waist_vsorres': 'waist_cm',
+    'hip_vsorres': 'hip_cm',
+    'whr_vsorres': 'waist_hip_ratio',
+    'mssrffl': 'monofilament_right_foot',
+    'msslffl': 'monofilament_left_foot',
+    'moca_total_score': 'moca_total',
+    'moca_combined_mis_score': 'moca_combined_mis',
+    'moca_orientation': 'moca_orientation',
+    'moca_abstraction': 'moca_abstraction',
+    'clock_visuospatial_executive': 'moca_clock',
+    'cube_visuospatial_executive': 'moca_cube',
+    'trails_visuospatial_executive': 'moca_trails',
+    'digitspan': 'moca_digitspan',
+    'repetition': 'moca_repetition',
+    'fluency_language': 'moca_fluency',
+    'naming': 'moca_naming',
+    'subtraction': 'moca_subtraction',
+    'delayed_recall_with_no_clue': 'moca_delayed_recall',
+    'memory_trial1': 'moca_memory_trial1',
+    'memory_trial2': 'moca_memory_trial2',
+}
+
+wide = wide.rename(columns=rename_map)
+
+# --- Derived variables ---
+
+# ACR (albumin-to-creatinine ratio) — marker for diabetic nephropathy
+wide['acr'] = (wide['urine_albumin_mgdl'] / wide['urine_creatinine_mgdl']) * 1000
+
+# eGFR using CKD-EPI formula (simplified, sex-neutral version)
+# Note: AI-READI removed sex from public data, so using a simplified creatinine-only estimate
+# This is an approximation — flag this in your methods
+def egfr_simple(creatinine):
+    """Simplified eGFR approximation without sex adjustment (MDRD-style)"""
+    return 186 * (creatinine ** -1.154) * (60 ** -0.203)  # assumes age 60 as cohort mean
+
+wide['egfr_estimated'] = wide['creatinine_mgdl'].apply(
+    lambda x: egfr_simple(x) if pd.notna(x) and x > 0 else np.nan
+)
+
+# Average BP from duplicate readings
+wide['sbp_mean'] = wide[['sbp1_mmhg', 'sbp2_mmhg']].mean(axis=1)
+wide['dbp_mean'] = wide[['dbp1_mmhg', 'dbp2_mmhg']].mean(axis=1)
+wide['heart_rate_mean'] = wide[['heart_rate1_bpm', 'heart_rate2_bpm']].mean(axis=1)
+
+# Pulse pressure (SBP - DBP) — cardiovascular risk marker
+wide['pulse_pressure'] = wide['sbp_mean'] - wide['dbp_mean']
+
+print(wide.shape)
+print(wide[['hba1c_pct', 'acr', 'egfr_estimated', 'sbp_mean', 'dbp_mean']].describe())
+
+wide.to_csv('dataset/clinical_data/preprocessed/measurement_wide.csv', index=False)
+print("Saved.")
+
+--- app.ipynb | Cell 14 ---
+import os
+import textwrap
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Create output folder
+os.makedirs("output", exist_ok=True)
+
+# Load data
+wide = pd.read_csv("dataset/clinical_data/preprocessed/measurement_wide.csv")
+parts = pd.read_csv("dataset/participants.tsv", sep="\t")
+df = wide.merge(parts[["person_id", "study_group", "age"]], on="person_id")
+
+# Clean group labels for display
+label_map = {
+    "pre_diabetes_lifestyle_controlled": "Pre-diabetes\nLifestyle",
+    "healthy": "Healthy",
+    "oral_medication_and_or_non_insulin_injectable_medication_controlled": "Oral / Non-insulin\nMedication",
+    "insulin_dependent": "Insulin\nDependent",
+}
+
+df["study_group_clean"] = df["study_group"].map(label_map).fillna(df["study_group"])
+
+sns.set_theme(style="whitegrid", font_scale=1.1)
+
+# 1. HbA1c boxplot
+plt.figure(figsize=(9, 6))
+ax = sns.boxplot(
+    data=df,
+    x="study_group_clean",
+    y="hba1c_pct",
+    hue="study_group_clean",
+    palette="viridis",
+    legend=False,
+    width=0.6,
+    showfliers=False
+)
+sns.stripplot(
+    data=df,
+    x="study_group_clean",
+    y="hba1c_pct",
+    color="black",
+    alpha=0.25,
+    size=2,
+    jitter=0.25
+)
+plt.title("HbA1c Distribution by Study Group", fontsize=16, weight="bold")
+plt.xlabel("")
+plt.ylabel("HbA1c (%)")
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.savefig("output/hba1c_by_group.png", dpi=300, bbox_inches="tight")
+plt.close()
+
+# 2. Missing data barplot
+key_cols = [
+    "hba1c_pct", "glucose_mgdl", "ldl_mgdl", "creatinine_mgdl",
+    "acr", "egfr_estimated", "bmi", "sbp_mean", "moca_total"
+]
+
+miss = df[key_cols].isnull().mean().mul(100).reset_index()
+miss.columns = ["variable", "missing_pct"]
+miss = miss.sort_values("missing_pct", ascending=True)
+
+plt.figure(figsize=(8, 6))
+ax = sns.barplot(data=miss, x="missing_pct", y="variable", color="teal")
+plt.title("Missing Data Rate for Key Variables", fontsize=16, weight="bold")
+plt.xlabel("Missing data (%)")
+plt.ylabel("")
+for i, v in enumerate(miss["missing_pct"]):
+    ax.text(v + 0.1, i, f"{v:.1f}%", va="center", fontsize=10)
+plt.xlim(0, max(miss["missing_pct"]) + 5)
+plt.tight_layout()
+plt.savefig("output/missing_data_rate.png", dpi=300, bbox_inches="tight")
+plt.close()
+
+# 3. Age distribution - better as KDE
+plt.figure(figsize=(9, 6))
+sns.kdeplot(
+    data=df,
+    x="age",
+    hue="study_group_clean",
+    fill=True,
+    common_norm=False,
+    alpha=0.25,
+    linewidth=2
+)
+plt.title("Age Distribution by Study Group", fontsize=16, weight="bold")
+plt.xlabel("Age")
+plt.ylabel("Density")
+plt.tight_layout()
+plt.savefig("output/age_distribution_by_group.png", dpi=300, bbox_inches="tight")
+plt.close()
+
+print("Saved figures in the output folder.")
+
+--- graphs.ipynb | Cell 5 ---
+kidney_cols = [
+    "creatinine_mgdl", "bun_mgdl", "bun_creatinine_ratio",
+    "egfr_estimated", "acr", "urine_albumin_mgdl", "urine_creatinine_mgdl"
+]
+kidney_cols = [c for c in kidney_cols if c in merged.columns]
+
+corr = merged[kidney_cols].corr()
+
+fig, ax = plt.subplots(figsize=(7.5, 6.5))
+sns.heatmap(
+    corr, annot=True, fmt=".2f", cmap="RdBu_r", center=0,
+    vmin=-1, vmax=1, square=True, ax=ax,
+    cbar_kws={"label": "Pearson r"}
+)
+ax.set_title("Kidney-function feature correlation")
+plt.tight_layout()
+plt.savefig("output/fig_kidney_correlation.png", dpi=300, bbox_inches="tight")
+plt.show()
+
+print("bun_mgdl vs creatinine_mgdl:", corr.loc["bun_mgdl", "creatinine_mgdl"])
+
+--- graphs.ipynb | Cell 17 ---
+"""
+report_figures.py  --  figures for the PhD confirmation report (AI-READI, T2DM multimodal study)
+
+HOW TO RUN (VS Code)
+  * Put this file next to your notebooks (the folder that contains  dataset/ ).
+  * Terminal:   python report_figures.py            -> all figures
+                python report_figures.py 2 3 7      -> only figures 2, 3 and 7
+  * or open it in VS Code and run the  # %%  cells one by one (Interactive Window).
+  * Needs: pandas numpy matplotlib scikit-learn  (+ xgboost for figs 6-8, shap for fig 8).
+
+OUTPUT   report_figures/figN_*.png (300 dpi, for Word)  +  .pdf (vector)  +  captions.md
+
+FIGURE LIST
+  1  Study design schematic (no data needed)               -> Section 4.3
+  2  Cohort overview (study groups, sites, splits)         -> Section 2.6 / 4.3
+  3  Modality availability (coverage + UpSet-style combos) -> Section 2.4 / 4.3
+  4  Missingness (feature level, by modality)              -> Section 2.4 / 4.4
+  5  Clinical / CGM distributions by study group           -> Section 4.3 (outcome definition)
+  6  Leakage audit (unrestricted vs leakage-free model)    -> Section 4.4 / Appendix C
+  7  Modality ablation: macro-F1 + paired bootstrap delta  -> Section 4.4 / Appendix C
+  8  SHAP: top features + share of attribution by modality -> Section 4.4 / Appendix C
+  9  Project timeline (Gantt, PLACEHOLDER months)          -> Appendix B
+
+Report format: A4, 2.54 cm margins -> text width 15.9 cm = 6.27 in. Every figure is drawn at that
+width with 8-9 pt Calibri (falls back to Carlito/Arial), so it needs NO rescaling in Word.
+No titles are drawn inside figures: use the Word caption (see captions.md).
+"""
+
+# %% ------------------------------------------------------------------ 0. CONFIG
+from __future__ import annotations
+
+import os
+import sys
+import textwrap
+from datetime import datetime
+from pathlib import Path
+
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
+
+# ---- paths (edit if your layout differs) -------------------------------------------------------
+DATA_DIR = Path(os.environ.get("AIREADI_DATA_DIR", "dataset/processed"))
+MAIN_FILE = "multimodal_after_cgm_preprocessing.csv"        # reduced feature set, 2280 x 428
+OUT_DIR = Path(os.environ.get("REPORT_FIG_DIR", "report_figures"))
+
+# ---- analysis settings -------------------------------------------------------------------------
+RANDOM_STATE = 42               # same as your notebooks
+EVAL_SPLIT = "val"              # "val" reproduces Appendix C. Use "test" for FINAL reported numbers
+                                # (early stopping always uses the validation split, as in merge.ipynb)
+N_BOOT = 2000                   # bootstrap resamples for CIs (fig 7)
+CLINICAL_DROP: list[str] = []   # e.g. ["hba1c_pct", "glucose_mgdl", "insulin_uL", "c_peptide_ngL"]
+                                # -> sensitivity run without label-defining variables (see note in chat)
+SHAP_EXPERIMENT = "Clinical + Wearable + CGM"   # model explained in fig 8 (same as merge.ipynb)
+
+# ---- column definitions (copied from merge.ipynb) ----------------------------------------------
+META_COLS = ["person_id", "clinical_site", "study_group", "age", "study_visit_date", "recommended_split"]
+NON_PREDICTORS = META_COLS + [
+    "cl_maristat, Marital Status",
+    "dvamwstdat, Date device given to participant",
+    "dvenvstdat, Date device given to participant",
+    "sensor_location",
+]
+CLINICAL_FEATURES = [
+    "age", "bmi", "height_cm", "weight_kg", "waist_cm", "hip_cm", "waist_hip_ratio",
+    "sbp_mean", "dbp_mean", "heart_rate_mean", "pulse_pressure",
+    "glucose_mgdl", "hba1c_pct", "insulin_uL", "c_peptide_ngL",
+    "creatinine_mgdl", "egfr_estimated", "acr", "bun_mgdl",
+    "hdl_mgdl", "ldl_mgdl", "total_cholesterol_mgdl", "triglycerides_mgdl",
+    "crp_hs_mgL", "albumin_gdl", "protein_total_gdl", "alt_IUL", "ast_IUL", "alp_IUL",
+    "sodium_meqL", "potassium_meqL", "calcium_meqL", "chloride_meqL",
+]
+ENV_PREFIXES = ("lch", "pm1_", "pm2.5_", "pm4_", "pm10_", "hum_", "temp_", "voc_", "nox_",
+                "screen_", "ff_", "inttemp_")
+
+GROUP_ORDER = ["healthy", "pre_diabetes_lifestyle_controlled",
+               "oral_medication_and_or_non_insulin_injectable_medication_controlled",
+               "insulin_dependent"]
+GROUP_LABEL = {
+    "healthy": "No diabetes",
+    "pre_diabetes_lifestyle_controlled": "Prediabetes /\nlifestyle-controlled",
+    "oral_medication_and_or_non_insulin_injectable_medication_controlled": "Oral / non-insulin\ninjectable",
+    "insulin_dependent": "Insulin-dependent",
+}
+
+# Okabe-Ito colour-blind-safe palette, one fixed colour per modality across ALL figures
+COL = {
+    "Clinical": "#0072B2", "CGM": "#D55E00", "Wearable": "#009E73",
+    "Environmental": "#CC79A7", "Questionnaire / other": "#E69F00", "Other": "#7F7F7F",
+}
+GREY, DARK = "#B8B8B8", "#222222"
+
+TEXT_W = 6.27   # inches: A4 width minus 2 x 2.54 cm margins
+
+
+def set_style() -> None:
+    mpl.rcParams.update({
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Calibri", "Carlito", "Arial", "DejaVu Sans"],
+        "font.size": 8.5, "axes.labelsize": 8.5, "axes.titlesize": 9,
+        "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8,
+        "axes.spines.top": False, "axes.spines.right": False,
+        "axes.linewidth": 0.7, "xtick.major.width": 0.7, "ytick.major.width": 0.7,
+        "axes.unicode_minus": False, "figure.dpi": 120, "savefig.dpi": 300,
+        "savefig.bbox": "tight", "savefig.pad_inches": 0.04,
+        "pdf.fonttype": 42, "ps.fonttype": 42,          # editable text in the PDF
+        "axes.grid": False,
+    })
+
+
+def panel_label(ax, letter: str, x: float = -0.02, y: float = 1.04) -> None:
+    ax.text(x, y, f"({letter})", transform=ax.transAxes, fontsize=9.5, fontweight="bold",
+            va="bottom", ha="right")
+
+
+def save(fig, name: str) -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT_DIR / f"{name}.png")
+    fig.savefig(OUT_DIR / f"{name}.pdf")
+    plt.close(fig)
+    print(f"  saved {OUT_DIR / (name + '.png')}")
+
+
+def clean_label(col: str, width: int = 44) -> str:
+    """'mh_dm_age, Age at diabetes diagnosis' -> 'Age at diabetes diagnosis'; snake_case -> words."""
+    s = col.split(",", 1)[1].strip() if "," in col else col.replace("_", " ")
+    return s if len(s) <= width else s[: width - 1] + "…"
+
+
+# %% ------------------------------------------------------------------ 1. DATA LOADING
+def load_data():
+    path = DATA_DIR / MAIN_FILE
+    if not path.exists():
+        sys.exit(f"Cannot find {path}. Run from the folder containing 'dataset/' or set DATA_DIR.")
+    df = pd.read_csv(path, low_memory=False, dtype={"person_id": str})
+    df = df.replace([np.inf, -np.inf], np.nan)
+
+    clinical = [c for c in CLINICAL_FEATURES if c in df.columns]
+    absent = sorted(set(CLINICAL_FEATURES) - set(clinical))
+    if absent:
+        print(f"  [warn] clinical columns not in file (ignored): {absent}")
+    clinical_model = [c for c in clinical if c not in CLINICAL_DROP]
+
+    cgm = [c for c in df.columns if c.startswith("cgm_")]
+    wear = [c for c in df.columns if c.startswith("wear_")]
+    env = [c for c in df.columns if c.startswith(ENV_PREFIXES)]
+    used = set(clinical) | set(cgm) | set(wear) | set(env) | set(META_COLS)
+    other = [c for c in df.columns if c not in used]
+
+    groups = {"Clinical": clinical, "CGM": cgm, "Wearable": wear,
+              "Environmental": env, "Questionnaire / other": other}
+    model_groups = {"Clinical": clinical_model, "CGM": cgm, "Wearable": wear, "Environmental": env}
+
+    print(f"  loaded {path.name}: {df.shape[0]} participants x {df.shape[1]} columns")
+    print("  feature groups:", {k: len(v) for k, v in groups.items()})
+    if env:
+        print("  [note] environmental features are the ones still being re-processed -> "
+              "results involving them are provisional")
+    return df, groups, model_groups
+
+
+def availability(df: pd.DataFrame, groups: dict) -> pd.DataFrame:
+    """A participant 'has' a modality if at least one of its features is observed."""
+    return pd.DataFrame({k: df[v].notna().any(axis=1) for k, v in groups.items() if v})
+
+
+# %% ------------------------------------------------------------------ FIG 1  design schematic
+def fig1_design(**_):
+    fig, ax = plt.subplots(figsize=(TEXT_W, 3.7))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 60); ax.axis("off")
+
+    def box(x, y, w, h, fc="white", ec=DARK, lw=0.9, r=1.2):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}",
+                                    fc=fc, ec=ec, lw=lw))
+
+    def head(x, w, text):
+        ax.text(x + w / 2, 57.4, text, ha="center", va="center", fontsize=8.4, fontweight="bold")
+
+    def arrow(x0, x1, y=29):
+        ax.add_patch(FancyArrowPatch((x0, y), (x1, y), arrowstyle="-|>", mutation_scale=8, lw=1.0, color=DARK))
+
+    # A: modalities
+    head(0.5, 18, "Data modalities")
+    mods = [("Clinical", "Clinical"), ("CGM", "CGM"), ("Wearable", "Wearable"),
+            ("Environmental", "Environmental"), ("Questionnaire", "Questionnaire / other")]
+    for i, (lab, key) in enumerate(mods):
+        y = 46.5 - i * 10.2
+        box(0.5, y, 18, 8, fc=COL[key], ec=COL[key])
+        ax.text(9.5, y + 4, lab, ha="center", va="center", color="white", fontsize=7.8, fontweight="bold")
+
+    # B: preprocessing
+    head(23, 25, "Preprocessing")
+    box(23, 5, 25, 49)
+    items = ["Modality-specific\nquality control", "Derived features\n(e.g. CGM time-in-range)",
+             "Leakage audit: exclude\nvariables that\nencode the label",
+             "Participant-level\ntrain / val / test split\n(recommended 70/15/15)",
+             "Imputation and scaling\nfitted on training\ndata only"]
+    for i, t in enumerate(items):
+        ax.text(35.5, 49.4 - i * 9.8, t, ha="center", va="center", fontsize=6.6, linespacing=1.12)
+
+    # C: ablation
+    head(53, 25, "Staged modality ablation")
+    box(53, 5, 25, 49)
+    cfg = [("M0", "Clinical only (baseline)"), ("M1", "+ CGM"), ("M2", "+ Wearable"),
+           ("M3", "+ Questionnaire"), ("M4", "+ Environmental"), ("M5", "+ CGM + Wearable"),
+           ("M6", "Full multimodal")]
+    for i, (m, t) in enumerate(cfg):
+        y = 49.5 - i * 5.6
+        ax.text(54.5, y, m, fontsize=7.0, fontweight="bold", va="center", color=COL["Clinical"] if i == 0 else DARK)
+        ax.text(59.6, y, t, fontsize=6.5, va="center")
+    ax.text(65.5, 8.2, "Logistic regression,\nRandom Forest, XGBoost", ha="center", va="center",
+            fontsize=6.2, color="#444444", linespacing=1.1)
+
+    # D: checks
+    head(83, 16.5, "Reliability and utility")
+    box(83, 5, 16.5, 49)
+    chk = ["Calibration", "SHAP\nexplainability", "Subgroup\nperformance", "Missing-modality\nrobustness",
+           "Decision-curve\nanalysis", "External\nvalidation"]
+    for i, t in enumerate(chk):
+        ax.text(91.25, 49.6 - i * 8.2, t, ha="center", va="center", fontsize=6.8, linespacing=1.1)
+
+    arrow(19.1, 22.6); arrow(48.5, 52.5); arrow(78.5, 82.5)
+    for x, w, t in [(23, 25, "Objective 1"), (53, 25, "RQ1 - RQ3"), (83, 16.5, "RQ4 - RQ6")]:
+        ax.text(x + w / 2, 1.8, t, ha="center", va="center", fontsize=7.2, style="italic", color="#444444")
+    save(fig, "fig1_study_design")
+
+
+# %% ------------------------------------------------------------------ FIG 2  cohort overview
+def fig2_cohort(df, **_):
+    need = {"study_group", "recommended_split"}
+    if not need <= set(df.columns):
+        return print("  [skip] fig2: study_group / recommended_split missing")
+    fig, axes = plt.subplots(1, 2, figsize=(TEXT_W, 2.7), gridspec_kw={"width_ratios": [1.15, 1]})
+
+    # (a) participants per study group, stacked by site
+    ax = axes[0]
+    order = [g for g in GROUP_ORDER if g in df["study_group"].unique()]
+    ylabels = [GROUP_LABEL.get(g, g).replace("\n", " ") for g in order]
+    if "clinical_site" in df.columns:
+        sites = sorted(df["clinical_site"].dropna().unique())
+        ct = pd.crosstab(df["study_group"], df["clinical_site"]).reindex(order)
+        left = np.zeros(len(order))
+        palette = ["#56B4E9", "#E69F00", "#009E73", "#CC79A7", "#7F7F7F"]
+        for s, c in zip(sites, palette):
+            ax.barh(ylabels, ct[s].values, left=left, color=c, label=str(s), edgecolor="white", lw=0.5)
+            left += ct[s].values
+        ax.legend(title="Clinical site", frameon=False, loc="upper center", bbox_to_anchor=(0.45, -0.3),
+                  ncol=len(sites), fontsize=7.4, title_fontsize=7.6, handlelength=1, columnspacing=1.0)
+        totals = ct.sum(axis=1).values
+    else:
+        totals = df["study_group"].value_counts().reindex(order).values
+        ax.barh(ylabels, totals, color=COL["Clinical"])
+    for i, t in enumerate(totals):
+        ax.text(t + totals.max() * 0.015, i, f"{int(t)} ({t / totals.sum() * 100:.0f}%)", va="center", fontsize=7.6)
+    ax.set_xlim(0, totals.max() * 1.28)
+    ax.invert_yaxis(); ax.set_xlabel("Participants"); panel_label(ax, "a", x=-0.55)
+
+    # (b) train/val/test composition per group
+    ax = axes[1]
+    sp = pd.crosstab(df["study_group"], df["recommended_split"]).reindex(order)
+    sp = sp[[c for c in ["train", "val", "test"] if c in sp.columns]]
+    spp = sp.div(sp.sum(axis=0), axis=1) * 100                       # % of each split in each group
+    left = np.zeros(len(spp.columns))
+    gcol = ["#999999", "#56B4E9", "#E69F00", "#D55E00"]
+    for g, c in zip(order, gcol):
+        vals = spp.loc[g].values
+        ax.barh(range(len(spp.columns)), vals, left=left, color=c, edgecolor="white", lw=0.5,
+                label=GROUP_LABEL.get(g, g).replace("\n", " "))
+        for j, (v, l) in enumerate(zip(vals, left)):
+            if v > 6:
+                ax.text(l + v / 2, j, f"{v:.0f}", ha="center", va="center", fontsize=7.4, color="white",
+                        fontweight="bold")
+        left += vals
+    ax.set_yticks(range(len(spp.columns)))
+    ax.set_yticklabels([f"{c}\n(n={int(sp[c].sum())})" for c in spp.columns])
+    ax.invert_yaxis(); ax.set_xlim(0, 100); ax.set_xlabel("Study-group composition (%)")
+    ax.legend(frameon=False, fontsize=6.8, loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2,
+              handlelength=1, columnspacing=0.8)
+    panel_label(ax, "b", x=-0.32)
+    fig.tight_layout(w_pad=1.2)
+    save(fig, "fig2_cohort_overview")
+
+
+# %% ------------------------------------------------------------------ FIG 3  modality availability
+def fig3_availability(df, groups, **_):
+    av = availability(df, groups)
+    names = list(av.columns)
+    n = len(df)
+
+    fig = plt.figure(figsize=(TEXT_W, 3.2))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1, 1.5], height_ratios=[2.3, 1.25], wspace=0.75, hspace=0.05)
+
+    # (a) coverage
+    nice = {k: k.replace(" / ", "\n/ ") for k in names}
+    ax = fig.add_subplot(gs[:, 0])
+    cnt = av.sum().values
+    ax.barh([nice[k] for k in names], cnt, color=[COL[k] for k in names], height=0.62)
+    for i, c in enumerate(cnt):
+        ax.text(c + n * 0.02, i, f"{c / n * 100:.1f}%", va="center", fontsize=7.6)
+    ax.set_xlim(0, n * 1.25)
+    ax.invert_yaxis(); ax.set_xlabel(f"Participants with \u22651 observed feature\n(N = {n})")
+    panel_label(ax, "a", x=-0.42, y=1.02)
+
+    # (b) UpSet-style combinations
+    combo = av.apply(lambda r: tuple(r.values), axis=1).value_counts().head(8)
+    ax_b = fig.add_subplot(gs[0, 1]); ax_m = fig.add_subplot(gs[1, 1], sharex=ax_b)
+    x = np.arange(len(combo))
+    ax_b.bar(x, combo.values, color="#4D4D4D", width=0.6)
+    for xi, v in zip(x, combo.values):
+        ax_b.text(xi, v + combo.max() * 0.02, str(v), ha="center", va="bottom", fontsize=7.4)
+    ax_b.set_ylabel("Participants"); ax_b.set_ylim(0, combo.max() * 1.15)
+    ax_b.tick_params(axis="x", labelbottom=False, length=0); ax_b.spines["bottom"].set_visible(False)
+    for yi, nm in enumerate(names):
+        ax_m.scatter(x, [yi] * len(x), s=16, color="#E3E3E3", zorder=1)
+    for xi, key in zip(x, combo.index):
+        ys = [i for i, v in enumerate(key) if v]
+        if ys:
+            ax_m.plot([xi] * len(ys), ys, color=DARK, lw=1.2, zorder=2)
+            ax_m.scatter([xi] * len(ys), ys, s=20, color=[COL[names[i]] for i in ys], zorder=3,
+                         edgecolor=DARK, lw=0.4)
+    ax_m.set_yticks(range(len(names))); ax_m.set_yticklabels([nice[k].replace("\n", " ") for k in names], fontsize=6.8)
+    ax_m.set_ylim(len(names) - 0.4, -0.6); ax_m.set_xticks([])
+    for s in ("left", "bottom"):
+        ax_m.spines[s].set_visible(False)
+    ax_m.tick_params(length=0)
+    panel_label(ax_b, "b", x=-0.16, y=1.02)
+    save(fig, "fig3_modality_availability")
+
+
+# %% ------------------------------------------------------------------ FIG 4  missingness
+def fig4_missingness(df, groups, **_):
+    feat_missing = {k: df[v].isna().mean() * 100 for k, v in groups.items() if v}
+    fig, axes = plt.subplots(1, 2, figsize=(TEXT_W, 3.1), gridspec_kw={"width_ratios": [1.05, 1.3]})
+
+    # (a) distribution of feature-level missingness per modality
+    ax = axes[0]
+    names = list(feat_missing)
+    rng = np.random.default_rng(RANDOM_STATE)
+    bp = ax.boxplot([feat_missing[k].values for k in names], widths=0.55, showfliers=False, patch_artist=True,
+                    medianprops=dict(color=DARK, lw=1.2), whiskerprops=dict(lw=0.8), capprops=dict(lw=0.8))
+    for patch, k in zip(bp["boxes"], names):
+        patch.set_facecolor(COL[k]); patch.set_alpha(0.35); patch.set_edgecolor(COL[k])
+    for i, k in enumerate(names, start=1):
+        v = feat_missing[k].values
+        ax.scatter(i + rng.uniform(-0.2, 0.2, len(v)), v, s=5, color=COL[k], alpha=0.65, lw=0)
+    ax.set_xticks(range(1, len(names) + 1))
+    tick_txt = [f"{k} ({len(feat_missing[k])})" for k in names]
+    ax.set_xticklabels(tick_txt, fontsize=6.8, rotation=35, ha="right")
+    ax.set_ylabel("Missing values per feature (%)"); ax.set_ylim(-2, 102)
+    panel_label(ax, "a", x=-0.2)
+
+    # (b) most-missing features
+    ax = axes[1]
+    allm = pd.concat([feat_missing[k] for k in names]).sort_values(ascending=False).head(12)
+    owner = {c: k for k, v in groups.items() for c in v}
+    ax.barh([clean_label(c, 50) for c in allm.index], allm.values,
+            color=[COL[owner.get(c, "Other")] for c in allm.index], height=0.7)
+    ax.invert_yaxis(); ax.set_xlabel("Missing values (%)"); ax.set_xlim(0, 105)
+    for i, v in enumerate(allm.values):
+        ax.text(v + 1, i, f"{v:.0f}", va="center", fontsize=7.2)
+    ax.tick_params(axis="y", labelsize=6.4)
+    panel_label(ax, "b", x=-0.9)
+    fig.tight_layout(w_pad=1.0)
+    save(fig, "fig4_missingness")
+
+
+# %% ------------------------------------------------------------------ FIG 5  distributions by group
+def fig5_distributions(df, **_):
+    if "study_group" not in df.columns:
+        return print("  [skip] fig5: study_group missing")
+    cgm_col = next((c for c in ["cgm_mean", "cgm_mean_of_daily_means"] if c in df.columns), None)
+    wanted = [("hba1c_pct", "HbA1c (%)"), ("bmi", "BMI (kg/m²)"), (cgm_col, "Mean CGM glucose (mg/dL)")]
+    wanted = [(c, l) for c, l in wanted if c and c in df.columns]
+    if not wanted:
+        return print("  [skip] fig5: none of hba1c_pct / bmi / cgm_mean found")
+    order = [g for g in GROUP_ORDER if g in df["study_group"].unique()]
+    gcol = ["#999999", "#56B4E9", "#E69F00", "#D55E00"]
+    fig, axes = plt.subplots(1, len(wanted), figsize=(TEXT_W, 2.9), sharey=False)
+    axes = np.atleast_1d(axes)
+    rng = np.random.default_rng(RANDOM_STATE)
+    for k, (ax, (col, lab)) in enumerate(zip(axes, wanted)):
+        data = [df.loc[df["study_group"] == g, col].dropna().values for g in order]
+        bp = ax.boxplot(data, widths=0.55, showfliers=False, patch_artist=True,
+                        medianprops=dict(color=DARK, lw=1.3), whiskerprops=dict(lw=0.8), capprops=dict(lw=0.8))
+        for i, (patch, c) in enumerate(zip(bp["boxes"], gcol), start=1):
+            patch.set_facecolor(c); patch.set_alpha(0.35); patch.set_edgecolor(c)
+            ax.scatter(i + rng.uniform(-0.2, 0.2, len(data[i - 1])), data[i - 1], s=3, color=c, alpha=0.4, lw=0)
+        ax.set_xticks(range(1, len(order) + 1))
+        ax.set_xticklabels([GROUP_LABEL.get(g, g) for g in order], fontsize=6.6, rotation=35, ha="right")
+        ax.set_ylabel(lab)
+        panel_label(ax, "abc"[k], x=-0.1 if k == 0 else -0.14)
+    fig.tight_layout(w_pad=1.0)
+    save(fig, "fig5_distributions_by_group")
+
+
+# %% ------------------------------------------------------------------ modelling helpers (figs 6-8)
+def _need(pkg):
+    try:
+        return __import__(pkg)
+    except ImportError:
+        print(f"  [skip] '{pkg}' not installed -> pip install {pkg}")
+        return None
+
+
+def macro_f1_fast(y, p, k):
+    cm = np.bincount(y * k + p, minlength=k * k).reshape(k, k)
+    tp = np.diag(cm).astype(float); fp = cm.sum(0) - tp; fn = cm.sum(1) - tp
+    d = 2 * tp + fp + fn
+    return np.where(d > 0, 2 * tp / np.maximum(d, 1), 0.0).mean()
+
+
+def prepare_target(df):
+    from sklearn.preprocessing import LabelEncoder
+    le = LabelEncoder()
+    y = le.fit_transform(df["study_group"])
+    masks = {s: (df["recommended_split"] == s).to_numpy() for s in ("train", "val", "test")}
+    return le, y, masks
+
+
+def fit_xgb(X, y, masks, xgb):
+    """Same hyper-parameters as run_xgboost_experiment() in merge.ipynb."""
+    m = xgb.XGBClassifier(n_estimators=300, max_depth=4, learning_rate=0.05, eval_metric="mlogloss",
+                          tree_method="hist", early_stopping_rounds=20, random_state=RANDOM_STATE)
+    m.fit(X.loc[masks["train"]], y[masks["train"]],
+          eval_set=[(X.loc[masks["val"]], y[masks["val"]])], verbose=False)
+    return m
+
+
+_EXP_CACHE: dict = {}
+
+
+def run_experiments(df, model_groups, xgb):
+    key = (EVAL_SPLIT, tuple(CLINICAL_DROP))
+    if key in _EXP_CACHE:
+        return _EXP_CACHE[key]
+    """The 14 modality combinations of Appendix C (Questionnaire is deliberately NOT included: it holds
+    the treatment / diagnosis-status items that leak the label)."""
+    le, y, masks = prepare_target(df)
+    g = {"Clinical": model_groups["Clinical"], "Environment": model_groups["Environmental"],
+         "Wearable": model_groups["Wearable"], "CGM": model_groups["CGM"]}
+    combos = [("Clinical only", ["Clinical"]), ("Environment only", ["Environment"]),
+              ("Wearable only", ["Wearable"]), ("CGM only", ["CGM"]),
+              ("Clinical + Environment", ["Clinical", "Environment"]),
+              ("Clinical + Wearable", ["Clinical", "Wearable"]), ("Clinical + CGM", ["Clinical", "CGM"]),
+              ("Environment + Wearable", ["Environment", "Wearable"]),
+              ("Environment + CGM", ["Environment", "CGM"]), ("Wearable + CGM", ["Wearable", "CGM"]),
+              ("Clinical + Environment + Wearable", ["Clinical", "Environment", "Wearable"]),
+              ("Clinical + Environment + CGM", ["Clinical", "Environment", "CGM"]),
+              ("Clinical + Wearable + CGM", ["Clinical", "Wearable", "CGM"]),
+              ("Clinical + Environment + Wearable + CGM", ["Clinical", "Environment", "Wearable", "CGM"])]
+    ev = masks[EVAL_SPLIT]
+    out = []
+    for name, parts in combos:
+        feats = list(dict.fromkeys(c for p in parts for c in g[p]))
+        if not feats:
+            print(f"  [warn] {name}: no features, skipped"); continue
+        X = df[feats]
+        m = fit_xgb(X, y, masks, xgb)
+        pred = m.predict(X.loc[ev]).astype(int)
+        out.append(dict(name=name, parts=parts, features=feats, model=m, y_eval=y[ev], pred=pred,
+                        macro_f1=macro_f1_fast(y[ev], pred, len(le.classes_))))
+        print(f"  {name:42s} n_feat={len(feats):4d}  macro-F1({EVAL_SPLIT})={out[-1]['macro_f1']:.3f}")
+    _EXP_CACHE[key] = (out, le, y, masks)
+    return _EXP_CACHE[key]
+
+
+# %% ------------------------------------------------------------------ FIG 6  leakage audit
+def fig6_leakage(df, groups, model_groups, **_):
+    xgb = _need("xgboost")
+    if xgb is None:
+        return
+    le, y, masks = prepare_target(df)
+    feats = [c for c in df.columns if c not in NON_PREDICTORS and pd.api.types.is_numeric_dtype(df[c])]
+    m_un = fit_xgb(df[feats], y, masks, xgb)
+    ev = masks[EVAL_SPLIT]
+    f1_un = macro_f1_fast(y[ev], m_un.predict(df.loc[ev, feats]).astype(int), len(le.classes_))
+
+    safe = list(dict.fromkeys(c for k in ("Clinical", "Environmental", "Wearable", "CGM") for c in model_groups[k]))
+    m_sf = fit_xgb(df[safe], y, masks, xgb)
+    f1_sf = macro_f1_fast(y[ev], m_sf.predict(df.loc[ev, safe]).astype(int), len(le.classes_))
+    print(f"  unrestricted ({len(feats)} features) macro-F1 = {f1_un:.3f};  leakage-free ({len(safe)}) = {f1_sf:.3f}")
+
+    owner = {c: k for k, v in groups.items() for c in v}
+    imp = pd.Series(m_un.feature_importances_, index=feats).sort_values(ascending=False).head(12)
+
+    fig, axes = plt.subplots(1, 2, figsize=(TEXT_W, 3.0), gridspec_kw={"width_ratios": [1.9, 1]})
+    ax = axes[0]
+    ax.barh([textwrap.fill(clean_label(c, 60), 40) for c in imp.index], imp.values,
+            color=[COL[owner.get(c, "Other")] for c in imp.index], height=0.72)
+    ax.invert_yaxis(); ax.set_xlabel("XGBoost feature importance (gain)"); ax.tick_params(axis="y", labelsize=6.8)
+    present = [k for k in COL if k in {owner.get(c, "Other") for c in imp.index}]
+    ax.legend(handles=[Patch(color=COL[k], label=k) for k in present], frameon=False, fontsize=7.2,
+              loc="lower right")
+    panel_label(ax, "a", x=-0.62)
+
+    ax = axes[1]
+    bars = ax.bar(["Unrestricted\nfeatures", "Leakage-free\nfeatures"], [f1_un, f1_sf],
+                  color=["#B22222", COL["Clinical"]], width=0.6)
+    for b, v in zip(bars, [f1_un, f1_sf]):
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", fontsize=8.5, fontweight="bold")
+    ax.set_ylim(0, 1.1); ax.set_ylabel(f"Macro-F1 ({'validation' if EVAL_SPLIT == 'val' else 'test'})")
+    panel_label(ax, "b", x=-0.3)
+    fig.tight_layout(w_pad=1.0)
+    save(fig, "fig6_leakage_audit")
+
+
+# %% ------------------------------------------------------------------ FIG 7  modality ablation
+def fig7_ablation(df, groups, model_groups, **_):
+    xgb = _need("xgboost")
+    if xgb is None:
+        return
+    exps, le, y, masks = run_experiments(df, model_groups, xgb)
+    k = len(le.classes_)
+    base = next(e for e in exps if e["name"] == "Clinical only")
+    n = len(base["y_eval"])
+    rng = np.random.default_rng(RANDOM_STATE)
+    idx = rng.integers(0, n, size=(N_BOOT, n))                      # paired resamples (same rows for all models)
+    for e in exps:
+        e["boot"] = np.array([macro_f1_fast(e["y_eval"][i], e["pred"][i], k) for i in idx])
+    for e in exps:
+        d = e["boot"] - base["boot"]
+        e["delta"] = e["macro_f1"] - base["macro_f1"]
+        e["d_lo"], e["d_hi"] = np.percentile(d, [2.5, 97.5])
+        e["lo"], e["hi"] = np.percentile(e["boot"], [2.5, 97.5])
+
+    res = pd.DataFrame([{kk: e[kk] for kk in ("name", "macro_f1", "lo", "hi", "delta", "d_lo", "d_hi")}
+                        | {"n_features": len(e["features"])} for e in exps]).sort_values("macro_f1")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    res.sort_values("macro_f1", ascending=False).to_csv(OUT_DIR / "ablation_results.csv", index=False)
+
+    def colour(nm):
+        return COL["Clinical"] if nm.startswith("Clinical") else COL["Other"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(TEXT_W, 4.0), sharey=True, gridspec_kw={"width_ratios": [1.1, 1]})
+    ylab = [f"{r.name_} ({r.n_features})" for r in res.rename(columns={"name": "name_"}).itertuples()]
+    y_pos = np.arange(len(res))
+    cols = [colour(nm) for nm in res["name"]]
+
+    ax = axes[0]
+    ax.barh(y_pos, res["macro_f1"], color=cols, height=0.7, alpha=0.9)
+    ax.errorbar(res["macro_f1"], y_pos, xerr=[res["macro_f1"] - res["lo"], res["hi"] - res["macro_f1"]],
+                fmt="none", ecolor=DARK, elinewidth=0.9, capsize=2)
+    ax.axvline(base["macro_f1"], color="#B22222", lw=0.9, ls="--")
+    ax.set_yticks(y_pos); ax.set_yticklabels(ylab, fontsize=7); ax.set_xlabel(
+        f"Macro-F1 ({'validation' if EVAL_SPLIT == 'val' else 'test'}), 95% bootstrap CI")
+    ax.legend(handles=[Patch(color=COL["Clinical"], label="includes clinical"),
+                       Patch(color=COL["Other"], label="no clinical")], frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.45, -0.17), ncol=2)
+    panel_label(ax, "a", x=-0.78)
+
+    ax = axes[1]
+    sig = (res["d_lo"] > 0) | (res["d_hi"] < 0)
+    ax.axvline(0, color="#B22222", lw=0.9, ls="--")
+    ax.errorbar(res["delta"], y_pos, xerr=[res["delta"] - res["d_lo"], res["d_hi"] - res["delta"]], fmt="none",
+                ecolor=GREY, elinewidth=1.2, capsize=2, zorder=1)
+    ax.scatter(res["delta"], y_pos, s=22, zorder=3, color=[DARK if s else "white" for s in sig], edgecolor=DARK, lw=0.9)
+    ax.set_xlabel("Δ macro-F1 vs clinical only\n(paired bootstrap, 95% CI)")
+    ax.text(0.98, 0.02, "● CI excludes 0\n○ CI includes 0", transform=ax.transAxes, ha="right", va="bottom",
+            fontsize=7, color="#333333")
+    panel_label(ax, "b", x=-0.05)
+    fig.tight_layout(w_pad=0.8)
+    save(fig, "fig7_modality_ablation")
+    print(f"  table saved: {OUT_DIR / 'ablation_results.csv'}")
+    return exps
+
+
+# %% ------------------------------------------------------------------ FIG 8  SHAP
+def fig8_shap(df, groups, model_groups, **_):
+    xgb, shap = _need("xgboost"), _need("shap")
+    if xgb is None or shap is None:
+        return
+    exps, le, y, masks = run_experiments(df, model_groups, xgb)
+    exp = next((e for e in exps if e["name"] == SHAP_EXPERIMENT), max(exps, key=lambda e: e["macro_f1"]))
+    print(f"  explaining: {exp['name']}")
+    feats = exp["features"]
+    Xv = df.loc[masks[EVAL_SPLIT], feats]
+    sv = shap.TreeExplainer(exp["model"])(Xv).values
+    sv = np.abs(sv).mean(axis=(0, 2)) if sv.ndim == 3 else np.abs(sv).mean(axis=0)   # mean |SHAP| over people & classes
+    s = pd.Series(sv, index=feats).sort_values(ascending=False)
+    owner = {c: k for k, v in groups.items() for c in v}
+    share = s.groupby(lambda c: owner.get(c, "Other")).sum()
+    share = (share / share.sum() * 100).sort_values()
+
+    fig, axes = plt.subplots(1, 2, figsize=(TEXT_W, 3.2), gridspec_kw={"width_ratios": [1.9, 1]})
+    top = s.head(15)
+    ax = axes[0]
+    ax.barh([clean_label(c, 38) for c in top.index], top.values,
+            color=[COL[owner.get(c, "Other")] for c in top.index], height=0.72)
+    ax.invert_yaxis(); ax.set_xlabel("Mean |SHAP value| (all classes)"); ax.tick_params(axis="y", labelsize=7)
+    panel_label(ax, "a", x=-0.5)
+
+    ax = axes[1]
+    ax.barh(share.index, share.values, color=[COL[k] for k in share.index], height=0.6)
+    for i, v in enumerate(share.values):
+        ax.text(v + 1, i, f"{v:.0f}%", va="center", fontsize=7.6)
+    ax.set_xlim(0, share.max() * 1.25); ax.set_xlabel("Share of total attribution (%)")
+    panel_label(ax, "b", x=-0.2)
+    fig.tight_layout(w_pad=1.0)
+    save(fig, "fig8_shap_modality_share")
+    s.rename("mean_abs_shap").to_csv(OUT_DIR / "shap_global.csv")
+
+
+# %% ------------------------------------------------------------------ FIG 9  Gantt (PLACEHOLDER)
+# EDIT the numbers: months counted from the start of your PhD (month 1 = first month).
+GANTT_TASKS = [   # (label, start_month, end_month, kind)       <-- placeholder values, NOT confirmed dates
+    ("Literature review and confirmation report", 1, 14, "done"),
+    ("Data preparation (all five modalities)", 6, 17, "done"),
+    ("Clinical baseline and outcome definition (RQ1)", 14, 18, "plan"),
+    ("Modality ablation experiments (RQ2-RQ3)", 17, 24, "plan"),
+    ("Reliability evaluation (RQ4)", 22, 29, "plan"),
+    ("Clinical utility and external validation (RQ5-RQ6)", 27, 36, "plan"),
+    ("NILAB placement (3+ months)", 30, 33, "plan"),
+    ("Papers / dissemination", 18, 44, "plan"),
+    ("Thesis writing and submission", 38, 48, "plan"),
+]
+CONFIRMATION_MONTH = 14        # EDIT: month of the confirmation assessment
+
+
+def fig9_gantt(**_):
+    fig, ax = plt.subplots(figsize=(TEXT_W, 3.1))
+    for i, (lab, s, e, kind) in enumerate(GANTT_TASKS):
+        ax.barh(i, e - s + 1, left=s - 1, height=0.55, color=COL["Clinical"] if kind == "done" else "#9ECAE1",
+                edgecolor=COL["Clinical"], lw=0.8)
+    ax.set_yticks(range(len(GANTT_TASKS))); ax.set_yticklabels([t[0] for t in GANTT_TASKS], fontsize=7.6)
+    ax.invert_yaxis(); ax.set_xlim(0, 48); ax.set_xticks(range(0, 49, 6))
+    ax.set_xlabel("Month of PhD programme")
+    ax.axvline(CONFIRMATION_MONTH, color="#B22222", lw=1, ls="--")
+    ax.text(CONFIRMATION_MONTH + 0.3, len(GANTT_TASKS) - 0.45, "Confirmation", color="#B22222", fontsize=7.4, va="bottom")
+    ax.grid(axis="x", color="#E6E6E6", lw=0.6); ax.set_axisbelow(True)
+    ax.legend(handles=[Patch(fc=COL["Clinical"], ec=COL["Clinical"], label="Completed / in progress"),
+                       Patch(fc="#9ECAE1", ec=COL["Clinical"], label="Planned")],
+              frameon=False, fontsize=7.4, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2)
+    save(fig, "fig9_timeline_PLACEHOLDER")
+
+
+# %% ------------------------------------------------------------------ captions + driver
+CAPTIONS = {
+    "fig1_study_design": ("Section 4.3",
+        "Figure 1. Overview of the proposed study design. Clinical, CGM, wearable, environmental and questionnaire "
+        "data from AI-READI are preprocessed with a leakage audit and a participant-level split, then evaluated "
+        "through a staged modality-ablation programme (M0-M6) against a clinical-only baseline, followed by "
+        "reliability and utility checks."),
+    "fig2_cohort_overview": ("Section 2.6 / 4.3",
+        "Figure 2. AI-READI cohort. (a) Participants per diabetes study group, by clinical site. (b) Composition of the "
+        "recommended train/validation/test partitions by study group (% of each partition)."),
+    "fig3_modality_availability": ("Section 2.4 / 4.3",
+        "Figure 3. Modality availability. (a) Participants with at least one observed feature per modality. "
+        "(b) Most common combinations of available modalities (dots = modality present)."),
+    "fig4_missingness": ("Section 2.4 / 4.4",
+        "Figure 4. Missing data. (a) Distribution of per-feature missingness within each modality (box: IQR; each dot "
+        "is one feature; number of features in brackets). (b) The twelve features with the highest missingness."),
+    "fig5_distributions_by_group": ("Section 4.3",
+        "Figure 5. Distribution of HbA1c, BMI and mean CGM glucose across the four AI-READI study groups. Boxes show "
+        "the interquartile range and median; dots are individual participants."),
+    "fig6_leakage_audit": ("Section 4.4 / Appendix C",
+        "Figure 6. Target-leakage audit. (a) Most important features of a model given unrestricted access to all "
+        "numeric variables, coloured by modality. (b) Macro-F1 with unrestricted versus leakage-free features; the "
+        "near-perfect score of the unrestricted model reflects label-encoding variables, not predictive signal."),
+    "fig7_modality_ablation": ("Section 4.4 / Appendix C",
+        "Figure 7. Modality ablation (XGBoost, preliminary). (a) Macro-F1 for each modality combination with 95% "
+        "bootstrap confidence intervals (number of features in brackets); dashed line = clinical-only baseline. "
+        "(b) Paired bootstrap difference in macro-F1 versus clinical only. Preliminary results; to be regenerated "
+        "once environmental preprocessing is complete."),
+    "fig8_shap_modality_share": ("Section 4.4 / Appendix C",
+        "Figure 8. SHAP explainability for the clinical + wearable + CGM model (preliminary). (a) Top features by mean "
+        "absolute SHAP value across participants and classes. (b) Share of total attribution contributed by each modality."),
+    "fig9_timeline_PLACEHOLDER": ("Appendix B",
+        "Figure 9. Indicative project timeline (PLACEHOLDER durations; to be confirmed with supervisors)."),
+}
+
+FIGS = {
+    1: ("fig1_design", fig1_design), 2: ("fig2_cohort", fig2_cohort), 3: ("fig3_availability", fig3_availability),
+    4: ("fig4_missingness", fig4_missingness), 5: ("fig5_distributions", fig5_distributions),
+    6: ("fig6_leakage", fig6_leakage), 7: ("fig7_ablation", fig7_ablation), 8: ("fig8_shap", fig8_shap),
+    9: ("fig9_gantt", fig9_gantt),
+}
+NO_DATA = {1, 9}
+
+
+def main(which=None):
+    set_style()
+    which = sorted(which or FIGS)
+    df = groups = model_groups = None
+    if any(i not in NO_DATA for i in which):
+        print("Loading data ...")
+        df, groups, model_groups = load_data()
+    for i in which:
+        print(f"\nFigure {i}")
+        try:
+            FIGS[i][1](df=df, groups=groups, model_groups=model_groups)
+        except Exception as exc:                       # keep going so one failure doesn't block the rest
+            print(f"  [ERROR] figure {i}: {type(exc).__name__}: {exc}")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    with open(OUT_DIR / "captions.md", "w", encoding="utf-8") as f:
+        f.write(f"# Figure captions (generated {datetime.now():%Y-%m-%d %H:%M})\n\n")
+        for stem, (where, cap) in CAPTIONS.items():
+            f.write(f"**{stem}**  (suggested location: {where})\n\n{cap}\n\n")
+    print(f"\nDone. Files in: {OUT_DIR.resolve()}")
+
+
+# %% ------------------------------------------------------------------ RUN
+if __name__ == "__main__":
+    args = [int(a) for a in sys.argv[1:] if a.isdigit()]
+    main(args or None)
+
+--- merge.ipynb | Cell 40 ---
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import classification_report
+
+# --------------------------------------------------
+# 1. Clinical measurement baseline
+# --------------------------------------------------
+
+clinical_features = [
+    # Demographics / anthropometrics
+    "age",
+    "bmi",
+    "height_cm",
+    "weight_kg",
+    "waist_cm",
+    "hip_cm",
+    "waist_hip_ratio",
+
+    # Blood pressure / heart rate
+    "sbp_mean",
+    "dbp_mean",
+    "heart_rate_mean",
+    "pulse_pressure",
+
+    # Glycaemic markers
+    "glucose_mgdl",
+    "hba1c_pct",
+    "insulin_uL",
+    "c_peptide_ngL",
+
+    # Kidney function
+    "creatinine_mgdl",
+    "egfr_estimated",
+    "acr",
+    "bun_mgdl",
+
+    # Lipids
+    "hdl_mgdl",
+    "ldl_mgdl",
+    "total_cholesterol_mgdl",
+    "triglycerides_mgdl",
+
+    # Other blood markers
+    "crp_hs_mgL",
+    "albumin_gdl",
+    "protein_total_gdl",
+    "alt_IUL",
+    "ast_IUL",
+    "alp_IUL",
+
+    # Electrolytes
+    "sodium_meqL",
+    "potassium_meqL",
+    "calcium_meqL",
+    "chloride_meqL"
+]
+
+# Only keep columns that actually exist
+feature_cols = [
+    c for c in clinical_features
+    if c in merged.columns
+]
+
+missing_requested = [
+    c for c in clinical_features
+    if c not in merged.columns
+]
+
+print("Features found:", len(feature_cols))
+print("Features not found:", missing_requested)
+
+X = merged[feature_cols].copy()
+
+# Replace infinity with missing
+X = X.replace([np.inf, -np.inf], np.nan)
+
+print("\nNumber of features:", X.shape[1])
+print("Infinite values:", np.isinf(X).sum().sum())
+print("Missing values:", X.isna().sum().sum())
+print(
+    "Non-numeric columns:",
+    X.select_dtypes(exclude=["number", "bool"]).columns.tolist()
+)
+
+# --------------------------------------------------
+# 2. Target
+# --------------------------------------------------
+
+le = LabelEncoder()
+y = le.fit_transform(merged["study_group"])
+
+print("\nTarget classes:")
+print(le.classes_)
+
+# --------------------------------------------------
+# 3. Official AI-READI split
+# --------------------------------------------------
+
+train_mask = merged["recommended_split"] == "train"
+val_mask   = merged["recommended_split"] == "val"
+test_mask  = merged["recommended_split"] == "test"
+
+X_train = X.loc[train_mask]
+X_val   = X.loc[val_mask]
+X_test  = X.loc[test_mask]
+
+y_train = y[train_mask]
+y_val   = y[val_mask]
+y_test  = y[test_mask]
+
+print("\nSplit sizes:")
+print("Train:", len(X_train))
+print("Validation:", len(X_val))
+print("Test:", len(X_test))
+
+# --------------------------------------------------
+# 4. XGBoost model
+# --------------------------------------------------
+
+model_clinical = xgb.XGBClassifier(
+    n_estimators=300,
+    max_depth=4,
+    learning_rate=0.05,
+    eval_metric="mlogloss",
+    tree_method="hist",
+    early_stopping_rounds=20,
+    random_state=42
+)
+
+model_clinical.fit(
+    X_train,
+    y_train,
+    eval_set=[(X_val, y_val)],
+    verbose=False
+)
+
+# --------------------------------------------------
+# 5. Evaluate on test set
+# --------------------------------------------------
+
+y_pred = model_clinical.predict(X_test)
+
+print(
+    classification_report(
+        y_test,
+        y_pred,
+        labels=np.arange(len(le.classes_)),
+        target_names=le.classes_,
+        zero_division=0
+    )
+)
+
+# --------------------------------------------------
+# 6. Feature importance
+# --------------------------------------------------
+
+importance_clinical = (
+    pd.DataFrame({
+        "feature": X.columns,
+        "importance": model_clinical.feature_importances_
+    })
+    .sort_values("importance", ascending=False)
+)
+
+print("\nTop features:")
+print(importance_clinical.head(20).to_string(index=False))
+
+--- merge.ipynb | Cell 47 ---
+clinical_features = [
+    "age",
+    "bmi",
+    "height_cm",
+    "weight_kg",
+    "waist_cm",
+    "hip_cm",
+    "waist_hip_ratio",
+
+    "sbp_mean",
+    "dbp_mean",
+    "heart_rate_mean",
+    "pulse_pressure",
+
+    "glucose_mgdl",
+    "hba1c_pct",
+    "insulin_uL",
+    "c_peptide_ngL",
+
+    "creatinine_mgdl",
+    "egfr_estimated",
+    "acr",
+    "bun_mgdl",
+
+    "hdl_mgdl",
+    "ldl_mgdl",
+    "total_cholesterol_mgdl",
+    "triglycerides_mgdl",
+
+    "crp_hs_mgL",
+    "albumin_gdl",
+    "protein_total_gdl",
+    "alt_IUL",
+    "ast_IUL",
+    "alp_IUL",
+
+    "sodium_meqL",
+    "potassium_meqL",
+    "calcium_meqL",
+    "chloride_meqL"
+]
+
+clinical_features = [
+    c for c in clinical_features
+    if c in merged.columns
+]
+
+print("Clinical features:", len(clinical_features))
+
+--- merge_No.ipynb | Cell 39 ---
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import classification_report
+
+# --------------------------------------------------
+# 1. Clinical measurement baseline
+# --------------------------------------------------
+
+clinical_features = [
+    # Demographics / anthropometrics
+    "age",
+    "bmi",
+    "height_cm",
+    "weight_kg",
+    "waist_cm",
+    "hip_cm",
+    "waist_hip_ratio",
+
+    # Blood pressure / heart rate
+    "sbp_mean",
+    "dbp_mean",
+    "heart_rate_mean",
+    "pulse_pressure",
+
+    # Glycaemic markers
+    "glucose_mgdl",
+    "hba1c_pct",
+    "insulin_uL",
+    "c_peptide_ngL",
+
+    # Kidney function
+    "creatinine_mgdl",
+    "egfr_estimated",
+    "acr",
+    "bun_mgdl",
+
+    # Lipids
+    "hdl_mgdl",
+    "ldl_mgdl",
+    "total_cholesterol_mgdl",
+    "triglycerides_mgdl",
+
+    # Other blood markers
+    "crp_hs_mgL",
+    "albumin_gdl",
+    "protein_total_gdl",
+    "alt_IUL",
+    "ast_IUL",
+    "alp_IUL",
+
+    # Electrolytes
+    "sodium_meqL",
+    "potassium_meqL",
+    "calcium_meqL",
+    "chloride_meqL"
+]
+
+# Only keep columns that actually exist
+feature_cols = [
+    c for c in clinical_features
+    if c in merged.columns
+]
+
+missing_requested = [
+    c for c in clinical_features
+    if c not in merged.columns
+]
+
+print("Features found:", len(feature_cols))
+print("Features not found:", missing_requested)
+
+X = merged[feature_cols].copy()
+
+# Replace infinity with missing
+X = X.replace([np.inf, -np.inf], np.nan)
+
+print("\nNumber of features:", X.shape[1])
+print("Infinite values:", np.isinf(X).sum().sum())
+print("Missing values:", X.isna().sum().sum())
+print(
+    "Non-numeric columns:",
+    X.select_dtypes(exclude=["number", "bool"]).columns.tolist()
+)
+
+# --------------------------------------------------
+# 2. Target
+# --------------------------------------------------
+
+le = LabelEncoder()
+y = le.fit_transform(merged["study_group"])
+
+print("\nTarget classes:")
+print(le.classes_)
+
+# --------------------------------------------------
+# 3. Official AI-READI split
+# --------------------------------------------------
+
+train_mask = merged["recommended_split"] == "train"
+val_mask   = merged["recommended_split"] == "val"
+test_mask  = merged["recommended_split"] == "test"
+
+X_train = X.loc[train_mask]
+X_val   = X.loc[val_mask]
+X_test  = X.loc[test_mask]
+
+y_train = y[train_mask]
+y_val   = y[val_mask]
+y_test  = y[test_mask]
+
+print("\nSplit sizes:")
+print("Train:", len(X_train))
+print("Validation:", len(X_val))
+print("Test:", len(X_test))
+
+# --------------------------------------------------
+# 4. XGBoost model
+# --------------------------------------------------
+
+model_clinical = xgb.XGBClassifier(
+    n_estimators=300,
+    max_depth=4,
+    learning_rate=0.05,
+    eval_metric="mlogloss",
+    tree_method="hist",
+    early_stopping_rounds=20,
+    random_state=42
+)
+
+model_clinical.fit(
+    X_train,
+    y_train,
+    eval_set=[(X_val, y_val)],
+    verbose=False
+)
+
+# --------------------------------------------------
+# 5. Evaluate on test set
+# --------------------------------------------------
+
+y_pred = model_clinical.predict(X_test)
+
+print(
+    classification_report(
+        y_test,
+        y_pred,
+        labels=np.arange(len(le.classes_)),
+        target_names=le.classes_,
+        zero_division=0
+    )
+)
+
+# --------------------------------------------------
+# 6. Feature importance
+# --------------------------------------------------
+
+importance_clinical = (
+    pd.DataFrame({
+        "feature": X.columns,
+        "importance": model_clinical.feature_importances_
+    })
+    .sort_values("importance", ascending=False)
+)
+
+print("\nTop features:")
+print(importance_clinical.head(20).to_string(index=False))
+
+--- merge_No.ipynb | Cell 46 ---
+clinical_features = [
+    "age",
+    "bmi",
+    "height_cm",
+    "weight_kg",
+    "waist_cm",
+    "hip_cm",
+    "waist_hip_ratio",
+
+    "sbp_mean",
+    "dbp_mean",
+    "heart_rate_mean",
+    "pulse_pressure",
+
+    "glucose_mgdl",
+    "hba1c_pct",
+    "insulin_uL",
+    "c_peptide_ngL",
+
+    "creatinine_mgdl",
+    "egfr_estimated",
+    "acr",
+    "bun_mgdl",
+
+    "hdl_mgdl",
+    "ldl_mgdl",
+    "total_cholesterol_mgdl",
+    "triglycerides_mgdl",
+
+    "crp_hs_mgL",
+    "albumin_gdl",
+    "protein_total_gdl",
+    "alt_IUL",
+    "ast_IUL",
+    "alp_IUL",
+
+    "sodium_meqL",
+    "potassium_meqL",
+    "calcium_meqL",
+    "chloride_meqL"
+]
+
+clinical_features = [
+    c for c in clinical_features
+    if c in merged.columns
+]
+
+print("Clinical features:", len(clinical_features))
+
+--- preprocess.ipynb | Cell 25 ---
+# ==================================================
+# 4. REMOVE REDUNDANT / ENGINEERED KIDNEY FEATURES
+# ==================================================
+def remove_redundant_kidney_features(processed):
+        
+    kidney_features_to_remove = [
+        "egfr_estimated",          # approximate derived value
+        "bun_creatinine_ratio",    # derived from BUN and creatinine
+        "urine_albumin_mgdl",      # component of ACR
+        "urine_creatinine_mgdl"    # component of ACR
+    ]
+
+    kidney_found = [
+        c for c in kidney_features_to_remove
+        if c in processed.columns
+    ]
+
+    print("Kidney features to remove:")
+    for c in kidney_found:
+        print(c)
+
+    processed = processed.drop(
+        columns=kidney_found
+    )
+
+    print("\nKidney features retained:")
+    for c in [
+        "creatinine_mgdl",
+        "bun_mgdl",
+        "acr"
+    ]:
+        print(c, "->", c in processed.columns)
+
+    print(
+        "\nShape after kidney preprocessing:",
+        processed.shape
+    )
+
+    return processed
+
+--- report_figures.ipynb | Cell 3 ---
+from __future__ import annotations
+
+import os
+import textwrap
+from datetime import datetime
+from pathlib import Path
+
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
+
+# ---- paths (edit if your layout differs) -------------------------------------------------------
+# Set BASE_OVERRIDE to an absolute project path if automatic discovery fails.
+BASE_OVERRIDE = None  # e.g. Path(r"D:\your_project")
+MAIN_FILE = "multimodal_after_cgm_preprocessing.csv"
+cwd = Path.cwd().resolve()
+BASE_DIR = Path(BASE_OVERRIDE).expanduser().resolve() if BASE_OVERRIDE else next(
+    (p for p in (cwd, *cwd.parents) if (p / "dataset" / "processed").is_dir()), cwd)
+DATA_DIR = Path(os.environ.get("AIREADI_DATA_DIR", str(BASE_DIR / "dataset" / "processed"))).expanduser().resolve()
+OUT_DIR = BASE_DIR / "output"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+SHOW_FIGURES = True
+print(f"Project root: {BASE_DIR}")
+print(f"Input: {DATA_DIR / MAIN_FILE} (exists: {(DATA_DIR / MAIN_FILE).is_file()})")
+print(f"Output: {OUT_DIR}")
+
+# ---- analysis settings -------------------------------------------------------------------------
+RANDOM_STATE = 42               # same as your notebooks
+EVAL_SPLIT = "val"              # "val" reproduces Appendix C. Use "test" for FINAL reported numbers
+                                # (early stopping always uses the validation split, as in merge.ipynb)
+N_BOOT = 2000                   # bootstrap resamples for CIs (fig 7)
+CLINICAL_DROP: list[str] = []   # e.g. ["hba1c_pct", "glucose_mgdl", "insulin_uL", "c_peptide_ngL"]
+                                # -> sensitivity run without label-defining variables (see note in chat)
+SHAP_EXPERIMENT = "Clinical + Wearable + CGM"   # model explained in fig 8 (same as merge.ipynb)
+
+# ---- column definitions (copied from merge.ipynb) ----------------------------------------------
+META_COLS = ["person_id", "clinical_site", "study_group", "age", "study_visit_date", "recommended_split"]
+NON_PREDICTORS = META_COLS + [
+    "cl_maristat, Marital Status",
+    "dvamwstdat, Date device given to participant",
+    "dvenvstdat, Date device given to participant",
+    "sensor_location",
+]
+CLINICAL_FEATURES = [
+    "age", "bmi", "height_cm", "weight_kg", "waist_cm", "hip_cm", "waist_hip_ratio",
+    "sbp_mean", "dbp_mean", "heart_rate_mean", "pulse_pressure",
+    "glucose_mgdl", "hba1c_pct", "insulin_uL", "c_peptide_ngL",
+    "creatinine_mgdl", "egfr_estimated", "acr", "bun_mgdl",
+    "hdl_mgdl", "ldl_mgdl", "total_cholesterol_mgdl", "triglycerides_mgdl",
+    "crp_hs_mgL", "albumin_gdl", "protein_total_gdl", "alt_IUL", "ast_IUL", "alp_IUL",
+    "sodium_meqL", "potassium_meqL", "calcium_meqL", "chloride_meqL",
+]
+ENV_PREFIXES = ("lch", "pm1_", "pm2.5_", "pm4_", "pm10_", "hum_", "temp_", "voc_", "nox_",
+                "screen_", "ff_", "inttemp_")
+
+GROUP_ORDER = ["healthy", "pre_diabetes_lifestyle_controlled",
+               "oral_medication_and_or_non_insulin_injectable_medication_controlled",
+               "insulin_dependent"]
+GROUP_LABEL = {
+    "healthy": "No diabetes",
+    "pre_diabetes_lifestyle_controlled": "Prediabetes /\nlifestyle-controlled",
+    "oral_medication_and_or_non_insulin_injectable_medication_controlled": "Oral / non-insulin\ninjectable",
+    "insulin_dependent": "Insulin-dependent",
+}
+
+# Okabe-Ito colour-blind-safe palette, one fixed colour per modality across ALL figures
+COL = {
+    "Clinical": "#0072B2", "CGM": "#D55E00", "Wearable": "#009E73",
+    "Environmental": "#CC79A7", "Questionnaire / other": "#E69F00", "Other": "#7F7F7F",
+}
+GREY, DARK = "#B8B8B8", "#222222"
+
+TEXT_W = 6.27   # inches: A4 width minus 2 x 2.54 cm margins
+
+
+def set_style() -> None:
+    mpl.rcParams.update({
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Calibri", "Carlito", "Arial", "DejaVu Sans"],
+        "font.size": 8.5, "axes.labelsize": 8.5, "axes.titlesize": 9,
+        "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8,
+        "axes.spines.top": False, "axes.spines.right": False,
+        "axes.linewidth": 0.7, "xtick.major.width": 0.7, "ytick.major.width": 0.7,
+        "axes.unicode_minus": False, "figure.dpi": 120, "savefig.dpi": 300,
+        "savefig.bbox": "tight", "savefig.pad_inches": 0.04,
+        "pdf.fonttype": 42, "ps.fonttype": 42,          # editable text in the PDF
+        "axes.grid": False,
+    })
+
+
+def panel_label(ax, letter: str, x: float = -0.02, y: float = 1.04) -> None:
+    ax.text(x, y, f"({letter})", transform=ax.transAxes, fontsize=9.5, fontweight="bold",
+            va="bottom", ha="right")
+
+
+def save(fig, name: str) -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT_DIR / f"{name}.png")
+    fig.savefig(OUT_DIR / f"{name}.pdf")
+    if SHOW_FIGURES:
+        plt.show()
+    plt.close(fig)
+    print(f"  saved {OUT_DIR / (name + '.png')}")
+
+
+def clean_label(col: str, width: int = 44) -> str:
+    """'mh_dm_age, Age at diabetes diagnosis' -> 'Age at diabetes diagnosis'; snake_case -> words."""
+    s = col.split(",", 1)[1].strip() if "," in col else col.replace("_", " ")
+    return s if len(s) <= width else s[: width - 1] + "…"
+
+set_style()
+
+=== FLAGGED PARTICIPANT CLINICAL PROFILES ===
+person_id                                                                                          1096               1095        4537                                                                 7167               7222                                                                 4234
+bmi                                                                                           37.974306           74.53125   95.236584                                                            40.735724          32.433425                                                            38.093705
+dbp1_mmhg                                                                                          90.0               83.0        79.0                                                                 71.0               96.0                                                                 70.0
+sbp1_mmhg                                                                                         142.0              167.0       147.0                                                                111.0              142.0                                                                121.0
+dbp2_mmhg                                                                                          85.0               82.0        73.0                                                                 72.0               91.0                                                                 72.0
+sbp2_mmhg                                                                                         128.0              145.0       142.0                                                                116.0              140.0                                                                128.0
+moca_clock                                                                                          3.0                1.0         2.0                                                                  1.0                3.0                                                                  2.0
+clock_visuospatial_executive_time                                                                  48.0               30.0        76.0                                                                 35.0               64.0                                                                 55.0
+moca_cube                                                                                           1.0                0.0         1.0                                                                  0.0                1.0                                                                  1.0
+cube_visuospatial_executive_time                                                                   20.0               47.0        41.0                                                                 16.0               48.0                                                                 26.0
+moca_delayed_recall                                                                                 5.0                4.0         1.0                                                                  4.0                5.0                                                                  1.0
+delayed_recall_with_no_clue_time                                                                   14.0               32.0        61.0                                                                 21.0               17.0                                                                 86.0
+moca_digitspan                                                                                      2.0                2.0         1.0                                                                  2.0                2.0                                                                  2.0
+digitspan_time                                                                                     34.0               44.0        31.0                                                                 30.0               77.0                                                                 28.0
+moca_fluency                                                                                        0.0                1.0         0.0                                                                  1.0                1.0                                                                  0.0
+fluency_language_time                                                                              60.0               60.0        60.0                                                                 60.0               60.0                                                                 60.0
+height_cm                                                                                         158.5              160.0       100.4                                                                155.5              165.0                                                                168.3
+hip_cm                                                                                            129.2              180.2       133.0                                                                116.0              117.6                                                                117.5
+ag_ratio                                                                                       1.344828                1.0     1.34375                                                             1.305556           1.055556                                                             1.869565
+albumin_gdl                                                                                         3.9                3.8         4.3                                                                  4.7                3.8                                                                  4.3
+alp_IUL                                                                                            60.0               85.0       102.0                                                                  2.0               85.0                                                                 66.0
+alt_IUL                                                                                            37.0               14.0        20.0                                                                 22.0               28.0                                                                 16.0
+ast_IUL                                                                                            19.0               16.0        17.0                                                                 19.0               37.0                                                                 18.0
+bilirubin_total                                                                                     0.3                0.3         0.3                                                                  0.6                0.5                                                                  2.9
+bun_mgdl                                                                                           10.0               19.0        19.0                                                                 12.0               24.0                                                                 16.0
+bun_creatinine_ratio                                                                              0.051           0.044737    0.044211                                                               0.0625            0.04375                                                             0.061875
+c_peptide_ngL                                                                                      8.18               0.27        1.31                                                                 3.23                0.0                                                                 8.54
+calcium_meqL                                                                                        8.9                9.3        10.3                                                                  0.0                9.5                                                                  8.8
+co2_total_meqL                                                                                     26.0               26.0        25.0                                                                 23.0               19.0                                                                 27.0
+chloride_meqL                                                                                     103.0              104.0       100.0                                                                 91.0               94.0                                                                102.0
+creatinine_mgdl                                                                                    0.51               0.85        0.84                                                                 0.75               1.05                                                                 0.99
+crp_hs_mgL                                                                                          3.1               18.0         3.0                                                                  4.9                8.2                                                                  0.6
+globulin_gdl                                                                                        2.9                3.8         3.2                                                                  3.6                3.6                                                                  2.3
+glucose_mgdl                                                                                      133.0               48.0       108.0                                                                 95.0                NaN                                                                165.0
+hba1c_pct                                                                                           6.2                9.2         5.4                                                                  6.0                9.3                                                                  6.2
+hdl_mgdl                                                                                           47.0               52.0        54.0                                                                 37.0               61.0                                                                 40.0
+insulin_uL                                                                                         1.58               2.01        0.29                                                                  0.5               0.19                                                                 2.88
+ldl_mgdl                                                                                      79.453255          37.986518  109.277471                                                            56.569834          96.739003                                                             0.072749
+nt_probnp_pgmL                                                                                    36.94              147.9       164.4                                                                 36.0              145.3                                                                 36.0
+potassium_meqL                                                                                      4.1                4.2         3.7                                                                 10.0                6.0                                                                  4.3
+protein_total_gdl                                                                                   6.8                7.6         7.5                                                                  8.3                7.4                                                                  6.6
+sodium_meqL                                                                                       138.0              141.0       140.0                                                                136.0              125.0                                                                141.0
+total_cholesterol_mgdl                                                                            155.0              106.0       194.0                                                                126.0              175.0                                                                 73.0
+triglycerides_mgdl                                                                                167.0               79.0       177.0                                                                197.0               95.0                                                                222.0
+troponin_t_ngL                                                                                    49.16              12.32        6.73                                                                 6.51              28.43                                                                 9.76
+urine_albumin_mgdl                                                                                 0.08             136.25        0.43                                                                 0.11               2.35                                                                 1.54
+urine_creatinine_mgdl                                                                               0.0              195.8       127.4                                                                 34.1               37.0                                                                105.5
+hba1c_local_gdl                                                                                    13.8               11.4        14.3                                                                 14.3               12.3                                                                 12.2
+hematocrit_pct                                                                                     43.0               37.0        45.2                                                                 43.2               40.2                                                                 37.2
+mch_pg                                                                                             28.2               31.6        31.1                                                                 29.8               27.7                                                                 30.0
+mchc_gdl                                                                                           32.0               30.8        31.6                                                                 33.1               30.6                                                                 32.8
+mcv_fL                                                                                             88.0              103.0        98.3                                                                 90.0               91.0                                                                 91.4
+platelets_x10e3                                                                                   379.0              337.0       203.0                                                                326.0              186.0                                                                 92.0
+rbc_x10e6                                                                                          4.89               3.61         4.6                                                                  4.8               4.44                                                                 4.07
+rdw_pct                                                                                            13.3               14.8        14.6                                                                 12.2               13.5                                                                 14.8
+wbc_x10e3                                                                                           6.5              10.02        10.7                                                                 10.5                6.0                                                                  3.5
+lettera                                                                                             1.0                1.0         1.0                                                                  1.0                1.0                                                                  0.0
+lettera_time                                                                                       50.0               53.0        41.0                                                                 41.0               48.0                                                                 35.0
+moca_memory_trial1                                                                                  5.0                4.0         4.0                                                                  5.0                4.0                                                                  3.0
+memory_trial1_time                                                                                 30.0               45.0        67.0                                                                 28.0               66.0                                                                 46.0
+moca_memory_trial2                                                                                  5.0                5.0         5.0                                                                  5.0                5.0                                                                  4.0
+memory_trial2_time                                                                                 25.0               34.0        23.0                                                                 24.0               20.0                                                                 32.0
+mlcsodfcl                                                                                           1.4                1.6        0.96                                                                 1.08               0.96                                                                 1.44
+mlcsodlog                                                                                          1.36               1.56        0.96                                                                 1.08               0.96                                                                 1.28
+mlcsodmiss                                                                                          1.0                1.0         0.0                                                                  0.0                0.0                                                                  4.0
+mlcsosfcl                                                                                          1.32               1.28        1.04                                                                 0.96               0.96                                                                 1.44
+mlcsoslog                                                                                          1.32               1.24        1.04                                                                 0.96               0.96                                                                 1.44
+mlcsosmiss                                                                                          0.0                1.0         0.0                                                                  0.0                0.0                                                                  0.0
+moca_abstraction                                                                                    2.0                1.0         2.0                                                                  2.0                1.0                                                                  2.0
+moca_abstraction_time                                                                              33.0               91.0        22.0                                                                 28.0               65.0                                                                 51.0
+moca_combined_mis                                                                                  15.0               14.0        10.0                                                                 14.0               15.0                                                                  9.0
+moca_orientation                                                                                    6.0                6.0         6.0                                                                  6.0                6.0                                                                  6.0
+moca_orientation_time                                                                              17.0               31.0        49.0                                                                 17.0               23.0                                                                 35.0
+moca_total                                                                                         28.0               24.0        23.0                                                                 26.0               27.0                                                                 23.0
+monofilament_left_foot                                                                             10.0               10.0        10.0                                                                 10.0                8.0                                                                 10.0
+monofilament_right_foot                                                                            10.0               10.0        10.0                                                                  9.0                8.0                                                                  8.0
+moca_naming                                                                                         3.0                3.0         3.0                                                                  3.0                3.0                                                                  3.0
+naming_time                                                                                        19.0               26.0        16.0                                                                 15.0               30.0                                                                 17.0
+plcsodfcl                                                                                          1.44               1.84        1.48                                                                 1.44               1.44                                                                 1.64
+plcsodlog                                                                                          1.44               1.76        1.48                                                                 1.44               1.44                                                                  1.6
+plcsodmiss                                                                                          0.0                2.0         0.0                                                                  0.0                0.0                                                                  1.0
+plcsosfcl                                                                                          1.56               1.76        1.52                                                                 1.48               1.44                                                                 1.68
+plcsoslog                                                                                          1.56               1.72        1.44                                                                 1.48               1.44                                                                 1.68
+plcsosmiss                                                                                          0.0                1.0         2.0                                                                  0.0                0.0                                                                  0.0
+heart_rate1_bpm                                                                                    73.0               73.0        76.0                                                                 79.0               92.0                                                                 63.0
+heart_rate2_bpm                                                                                    75.0               75.0        73.0                                                                 78.0               90.0                                                                 65.0
+moca_repetition                                                                                     1.0                1.0         2.0                                                                  2.0                0.0                                                                  2.0
+repetition_time                                                                                    38.0               42.0        43.0                                                                 36.0               43.0                                                                 32.0
+moca_subtraction                                                                                    3.0                3.0         3.0                                                                  3.0                2.0                                                                  3.0
+subtraction_time                                                                                   37.0               43.0        35.0                                                                 24.0               96.0                                                                 42.0
+moca_trails                                                                                         1.0                0.0         1.0                                                                  1.0                1.0                                                                  0.0
+trails_visuospatial_executive_time                                                                 35.0               61.0        31.0                                                                 32.0               28.0                                                                 34.0
+viaodaxi                                                                                           89.0              145.0         3.0                                                                105.0              176.0                                                                 65.0
+viaodcyl                                                                                           0.25                0.5         1.0                                                                 2.75               0.75                                                                  1.0
+viaodmlog                                                                                          78.0               73.0        71.0                                                                 73.0               57.0                                                                 70.0
+viaodmscore                                                                                        0.14               0.24        0.28                                                                 0.24               0.56                                                                  0.3
+viaodplog                                                                                          90.0               91.0        80.0                                                                 83.0               68.0                                                                 78.0
+viaodpscore                                                                                        -0.1              -0.12         0.1                                                                 0.04               0.34                                                                 0.14
+viaodsph                                                                                           3.25                1.5        0.25                                                                 6.25               1.75                                                                  1.0
+viaosaxi                                                                                           82.0               43.0       176.0                                                                 53.0              169.0                                                                 97.0
+viaoscyl                                                                                            1.0               0.25         1.0                                                                  3.0                1.0                                                                 1.25
+viaosmlog                                                                                          76.0               68.0        52.0                                                                 68.0               64.0                                                                 73.0
+viaosmscore                                                                                        0.18               0.34        0.66                                                                 0.34               0.42                                                                 0.24
+viaosplog                                                                                          87.0               86.0        57.0                                                                 79.0               70.0                                                                 81.0
+viaospscore                                                                                       -0.04              -0.02        0.56                                                                 0.12                0.3                                                                 0.08
+viaossph                                                                                           3.75               1.25        0.25                                                                  7.0               1.75                                                                  1.0
+waist_cm                                                                                          113.4              168.8       118.0                                                                112.0              106.5                                                                120.3
+weight_kg                                                                                          95.4              190.8        96.0                                                                 98.5               88.3                                                                107.9
+waist_hip_ratio                                                                                0.877709           0.936737    0.887218                                                             0.965517           0.905612                                                              1.02383
+acr                                                                                                 inf         695.863126    3.375196                                                             3.225806          63.513514                                                            14.597156
+egfr_estimated                                                                               176.202578          97.723452   99.067213                                                           112.908735          76.576549                                                            81.956844
+sbp_mean                                                                                          135.0              156.0       144.5                                                                113.5              141.0                                                                124.5
+dbp_mean                                                                                           87.5               82.5        76.0                                                                 71.5               93.5                                                                 71.0
+heart_rate_mean                                                                                    74.0               74.0        74.5                                                                 78.5               91.0                                                                 64.0
+pulse_pressure                                                                                     47.5               73.5        68.5                                                                 42.0               47.5                                                                 53.5
+age                                                                                                  48                 53          78                                                                   44                 43                                                                   69
+study_group                         oral_medication_and_or_non_insulin_injectable_medication_controlled  insulin_dependent     healthy  oral_medication_and_or_non_insulin_injectable_medication_controlled  insulin_dependent  oral_medication_and_or_non_insulin_injectable_medication_controlled
+clinical_site                                                                                        UW                 UW        UCSD                                                                  UAB                UAB                                                                 UCSD
+recommended_split                                                                                   val              train       train                                                                train                val                                                                 test
+
+=== NOTES ===
+No clinical values modified.
+No participants removed.
+No existing datasets overwritten.
+Raw measurement units and extraction logic require verification before renaming or conversion.

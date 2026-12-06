@@ -1,0 +1,615 @@
+=== CLINICAL CELL 2 ===
+TARGETED CLINICAL CORRECTION CHECK
+
+=== NON-FINITE CLINICAL VALUES ===
+person_id feature  value
+     1096     acr    inf
+
+=== ACR INVESTIGATION ===
+participants                         2.280000e+03
+albumin_missing                      5.400000e+01
+creatinine_missing                   5.400000e+01
+albumin_zero                         2.540000e+02
+creatinine_zero                      1.000000e+00
+acr_zero                             2.540000e+02
+acr_infinite                         1.000000e+00
+acr_zero_with_albumin_zero           2.540000e+02
+acr_zero_with_nonzero_albumin        0.000000e+00
+valid_formula_comparisons            2.225000e+03
+formula_matches                      1.466000e+03
+formula_mismatches                   7.590000e+02
+maximum_finite_formula_difference    4.088561e-07
+
+=== ACR PROBLEM RECORDS ===
+           urine_albumin_mgdl  urine_creatinine_mgdl  acr  current_acr  albumin_zero  creatinine_zero  acr_zero  acr_infinite  recalculated_acr  absolute_difference
+person_id                                                                                                                                                           
+1096                     0.08                    0.0  inf          inf         False             True     False          True               NaN                  NaN
+
+=== LOWEST NONZERO URINE ALBUMIN VALUES ===
+urine_albumin_mgdl
+0.01    13
+0.02    13
+0.03    22
+0.04    20
+0.05    20
+0.06    24
+0.07    13
+0.08    17
+0.09    15
+0.10    27
+0.11    22
+0.12    17
+0.13    19
+0.14    10
+0.15    16
+
+=== LOWEST NONZERO URINE CREATININE VALUES ===
+urine_creatinine_mgdl
+5.6    1
+6.2    1
+6.6    1
+6.9    1
+7.4    3
+7.7    1
+7.8    2
+8.5    1
+8.6    1
+8.7    1
+9.0    1
+9.2    1
+9.3    1
+9.5    1
+9.6    1
+
+=== TARGETED EXTREME VALUES ===
+person_id        feature  current_value  source_value clinical_site                                                         study_group
+     1095            bmi      74.531250     74.531250            UW                                                   insulin_dependent
+     4537            bmi      95.236584     95.236584          UCSD                                                             healthy
+     7167   calcium_meqL       0.000000      0.000000           UAB oral_medication_and_or_non_insulin_injectable_medication_controlled
+     7222  c_peptide_ngL       0.000000      0.000000           UAB                                                   insulin_dependent
+     7167 potassium_meqL      10.000000     10.000000           UAB oral_medication_and_or_non_insulin_injectable_medication_controlled
+     4234       ldl_mgdl       0.072749      0.072749          UCSD oral_medication_and_or_non_insulin_injectable_medication_controlled
+     7167        alp_IUL       2.000000      2.000000           UAB oral_medication_and_or_non_insulin_injectable_medication_controlled
+
+=== EXTREME VALUE COUNTS ===
+feature
+bmi               2
+calcium_meqL      1
+c_peptide_ngL     1
+potassium_meqL    1
+ldl_mgdl          1
+alp_IUL           1
+
+=== EXTREME BMI SOURCE VERIFICATION ===
+                 bmi  height_cm  weight_kg  waist_cm  hip_cm  recalculated_bmi  absolute_difference
+person_id                                                                                          
+1095       74.531250      160.0      190.8     168.8   180.2         74.531250                  0.0
+4537       95.236584      100.4       96.0     118.0   133.0         95.236584                  0.0
+
+=== TARGETED LABORATORY SITE SUMMARY ===
+              feature clinical_site  participants  finite  missing  zero_count   minimum       p01    median         p99     maximum  most_frequent_value  most_frequent_pct
+         calcium_meqL           UAB           800     792        8           1  0.000000  8.491000  9.400000   10.500000   11.500000             9.200000          11.363636
+         calcium_meqL          UCSD           682     644       38           0  8.000000  8.500000  9.500000   10.657000   11.300000             9.500000          11.801242
+         calcium_meqL            UW           798     796        2           0  6.500000  8.600000  9.400000   10.600000   11.100000             9.200000          12.437186
+        c_peptide_ngL           UAB           800     790       10           1  0.000000  0.477800  2.870000   11.362200   15.820000             1.160000           0.886076
+        c_peptide_ngL          UCSD           682     643       39           0  0.080000  0.480000  2.500000   11.904800   17.270000             2.880000           0.933126
+        c_peptide_ngL            UW           798     795        3           0  0.080000  0.550000  2.410000   10.036800   16.790000             2.240000           0.754717
+           insulin_uL           UAB           800     790       10           0  0.010000  0.108900  0.660000    6.072000  171.240000             0.450000           1.645570
+           insulin_uL          UCSD           682     643       39           0  0.030000  0.110000  0.580000    4.551400   13.090000             0.330000           1.866252
+           insulin_uL            UW           798     795        3           0  0.020000  0.070000  0.540000    5.959600    8.030000             0.170000           2.012579
+       potassium_meqL           UAB           800     792        8           0  3.000000  3.300000  4.200000    5.300000   10.000000             4.100000          12.878788
+       potassium_meqL          UCSD           682     644       38           0  3.100000  3.600000  4.300000    5.500000    5.900000             4.200000          11.490683
+       potassium_meqL            UW           798     796        2           0  3.200000  3.500000  4.200000    5.000000    5.700000             4.200000          16.457286
+             ldl_mgdl           UAB           800     792        8           0 12.418191 21.754360 85.208645  182.675104  256.869926            92.727957           0.252525
+             ldl_mgdl          UCSD           682     643       39           0  0.072749 22.926668 88.922568  181.918224  278.563478           138.209027           0.155521
+             ldl_mgdl            UW           798     796        2           0  7.466766 22.944216 92.959862  193.180443  225.268045            95.359242           0.251256
+              alp_IUL           UAB           800     792        8           0  2.000000 36.000000 75.000000  164.450000  215.000000            65.000000           2.272727
+              alp_IUL          UCSD           682     644       38           0 17.000000 34.000000 70.000000  151.570000  207.000000            64.000000           2.950311
+              alp_IUL            UW           798     796        2           0 21.000000 33.000000 66.000000  140.150000  213.000000            65.000000           3.266332
+       nt_probnp_pgmL           UAB           800     791        9           0 36.000000 36.000000 42.550000 1103.000000 4879.000000            36.000000          43.868521
+       nt_probnp_pgmL          UCSD           682     641       41           0  6.000000 36.000000 50.500000 1053.000000 2666.000000            36.000000          39.937598
+       nt_probnp_pgmL            UW           798     796        2           0 36.000000 36.000000 37.995000  993.530000 4317.000000            36.000000          47.864322
+       troponin_t_ngL           UAB           800     792        8           0  1.770000  6.000000  8.140000   55.683800  407.200000             6.000000          32.196970
+       troponin_t_ngL          UCSD           682     644       38           0  6.000000  6.000000  8.575000   49.656900  128.000000             6.000000          28.571429
+       troponin_t_ngL            UW           798     797        1           0  6.000000  6.000000  7.660000   55.269600  184.700000             6.000000          34.378921
+           crp_hs_mgL           UAB           800     792        8           0  0.100000  0.200000  2.200000   39.261000  112.300000             0.500000           3.914141
+           crp_hs_mgL          UCSD           682     644       38           0  0.100000  0.100000  1.100000   25.411000   69.800000             0.600000           6.987578
+           crp_hs_mgL            UW           798     796        2           0  0.100000  0.100000  1.100000   25.505000   85.100000             0.300000           7.035176
+   urine_albumin_mgdl           UAB           800     788       12          84  0.000000  0.000000  0.540000   70.638800  324.650000             0.000000          10.659898
+   urine_albumin_mgdl          UCSD           682     640       42          63  0.000000  0.000000  0.490000  118.643400  362.410000             0.000000           9.843750
+   urine_albumin_mgdl            UW           798     798        0         107  0.000000  0.000000  0.410000   50.130200  581.400000             0.000000          13.408521
+urine_creatinine_mgdl           UAB           800     788       12           0  6.200000 10.061000 76.400000  353.166000  754.300000             9.800000           0.507614
+urine_creatinine_mgdl          UCSD           682     640       42           0  5.600000  8.441000 62.150000  262.628000  361.100000            43.600000           0.781250
+urine_creatinine_mgdl            UW           798     798        0           1  0.000000 10.388000 58.700000  259.916000  373.600000            26.100000           0.626566
+
+=== TARGETED LABORATORY VALUE FREQUENCIES ===
+              feature clinical_site      value  count  percentage
+         calcium_meqL           UAB   9.200000     90   11.363636
+         calcium_meqL           UAB   9.400000     89   11.237374
+         calcium_meqL           UAB   9.600000     80   10.101010
+         calcium_meqL           UAB   9.500000     78    9.848485
+         calcium_meqL           UAB   9.300000     76    9.595960
+         calcium_meqL           UAB   9.700000     66    8.333333
+         calcium_meqL           UAB   9.100000     56    7.070707
+         calcium_meqL           UAB   9.000000     47    5.934343
+         calcium_meqL           UAB   9.800000     44    5.555556
+         calcium_meqL           UAB  10.000000     27    3.409091
+         calcium_meqL          UCSD   9.500000     76   11.801242
+         calcium_meqL          UCSD   9.400000     74   11.490683
+         calcium_meqL          UCSD   9.300000     70   10.869565
+         calcium_meqL          UCSD   9.600000     58    9.006211
+         calcium_meqL          UCSD   9.700000     56    8.695652
+         calcium_meqL          UCSD   9.900000     40    6.211180
+         calcium_meqL          UCSD   9.800000     38    5.900621
+         calcium_meqL          UCSD   9.200000     35    5.434783
+         calcium_meqL          UCSD   9.000000     33    5.124224
+         calcium_meqL          UCSD   9.100000     31    4.813665
+         calcium_meqL            UW   9.200000     99   12.437186
+         calcium_meqL            UW   9.500000     88   11.055276
+         calcium_meqL            UW   9.400000     81   10.175879
+         calcium_meqL            UW   9.600000     70    8.793970
+         calcium_meqL            UW   9.300000     66    8.291457
+         calcium_meqL            UW   9.800000     58    7.286432
+         calcium_meqL            UW   9.000000     56    7.035176
+         calcium_meqL            UW   9.100000     50    6.281407
+         calcium_meqL            UW   9.700000     44    5.527638
+         calcium_meqL            UW   8.900000     36    4.522613
+        c_peptide_ngL           UAB   1.160000      7    0.886076
+        c_peptide_ngL           UAB   2.010000      6    0.759494
+        c_peptide_ngL           UAB   2.460000      6    0.759494
+        c_peptide_ngL           UAB   3.050000      6    0.759494
+        c_peptide_ngL           UAB   3.370000      5    0.632911
+        c_peptide_ngL           UAB   3.160000      5    0.632911
+        c_peptide_ngL           UAB   3.400000      5    0.632911
+        c_peptide_ngL           UAB   1.510000      5    0.632911
+        c_peptide_ngL           UAB   2.370000      5    0.632911
+        c_peptide_ngL           UAB   5.040000      5    0.632911
+        c_peptide_ngL          UCSD   2.880000      6    0.933126
+        c_peptide_ngL          UCSD   1.500000      5    0.777605
+        c_peptide_ngL          UCSD   1.740000      5    0.777605
+        c_peptide_ngL          UCSD   1.610000      5    0.777605
+        c_peptide_ngL          UCSD   2.300000      5    0.777605
+        c_peptide_ngL          UCSD   3.080000      5    0.777605
+        c_peptide_ngL          UCSD   1.730000      4    0.622084
+        c_peptide_ngL          UCSD   0.810000      4    0.622084
+        c_peptide_ngL          UCSD   0.820000      4    0.622084
+        c_peptide_ngL          UCSD   1.310000      4    0.622084
+        c_peptide_ngL            UW   2.240000      6    0.754717
+        c_peptide_ngL            UW   1.680000      6    0.754717
+        c_peptide_ngL            UW   2.370000      6    0.754717
+        c_peptide_ngL            UW   1.720000      6    0.754717
+        c_peptide_ngL            UW   1.700000      5    0.628931
+        c_peptide_ngL            UW   4.340000      5    0.628931
+        c_peptide_ngL            UW   1.640000      5    0.628931
+        c_peptide_ngL            UW   2.430000      5    0.628931
+        c_peptide_ngL            UW   2.720000      5    0.628931
+        c_peptide_ngL            UW   0.990000      5    0.628931
+           insulin_uL           UAB   0.450000     13    1.645570
+           insulin_uL           UAB   0.330000     12    1.518987
+           insulin_uL           UAB   0.150000     12    1.518987
+           insulin_uL           UAB   0.710000     12    1.518987
+           insulin_uL           UAB   0.470000     11    1.392405
+           insulin_uL           UAB   0.290000     10    1.265823
+           insulin_uL           UAB   0.190000     10    1.265823
+           insulin_uL           UAB   0.500000     10    1.265823
+           insulin_uL           UAB   0.400000      9    1.139241
+           insulin_uL           UAB   0.460000      9    1.139241
+           insulin_uL          UCSD   0.330000     12    1.866252
+           insulin_uL          UCSD   0.170000     10    1.555210
+           insulin_uL          UCSD   0.200000     10    1.555210
+           insulin_uL          UCSD   0.190000     10    1.555210
+           insulin_uL          UCSD   0.310000     10    1.555210
+           insulin_uL          UCSD   0.290000     10    1.555210
+           insulin_uL          UCSD   0.320000     10    1.555210
+           insulin_uL          UCSD   0.480000      9    1.399689
+           insulin_uL          UCSD   0.220000      9    1.399689
+           insulin_uL          UCSD   0.230000      9    1.399689
+           insulin_uL            UW   0.170000     16    2.012579
+           insulin_uL            UW   0.200000     16    2.012579
+           insulin_uL            UW   0.320000     15    1.886792
+           insulin_uL            UW   0.330000     14    1.761006
+           insulin_uL            UW   0.130000     14    1.761006
+           insulin_uL            UW   0.250000     13    1.635220
+           insulin_uL            UW   0.190000     12    1.509434
+           insulin_uL            UW   0.520000     11    1.383648
+           insulin_uL            UW   0.390000     11    1.383648
+           insulin_uL            UW   0.400000     10    1.257862
+       potassium_meqL           UAB   4.100000    102   12.878788
+       potassium_meqL           UAB   4.200000     95   11.994949
+       potassium_meqL           UAB   4.000000     82   10.353535
+       potassium_meqL           UAB   4.300000     82   10.353535
+       potassium_meqL           UAB   4.400000     74    9.343434
+       potassium_meqL           UAB   3.900000     66    8.333333
+       potassium_meqL           UAB   4.500000     51    6.439394
+       potassium_meqL           UAB   4.600000     31    3.914141
+       potassium_meqL           UAB   3.800000     31    3.914141
+       potassium_meqL           UAB   3.700000     31    3.914141
+       potassium_meqL          UCSD   4.200000     74   11.490683
+       potassium_meqL          UCSD   4.100000     70   10.869565
+       potassium_meqL          UCSD   4.300000     67   10.403727
+       potassium_meqL          UCSD   4.400000     60    9.316770
+       potassium_meqL          UCSD   4.000000     50    7.763975
+       potassium_meqL          UCSD   4.600000     48    7.453416
+       potassium_meqL          UCSD   4.500000     43    6.677019
+       potassium_meqL          UCSD   3.900000     35    5.434783
+       potassium_meqL          UCSD   4.700000     30    4.658385
+       potassium_meqL          UCSD   3.800000     30    4.658385
+       potassium_meqL            UW   4.200000    131   16.457286
+       potassium_meqL            UW   4.100000    113   14.195980
+       potassium_meqL            UW   4.300000    103   12.939698
+       potassium_meqL            UW   4.000000     74    9.296482
+       potassium_meqL            UW   4.400000     71    8.919598
+       potassium_meqL            UW   3.900000     63    7.914573
+       potassium_meqL            UW   4.500000     56    7.035176
+       potassium_meqL            UW   3.800000     36    4.522613
+       potassium_meqL            UW   4.600000     33    4.145729
+       potassium_meqL            UW   3.700000     27    3.391960
+             ldl_mgdl           UAB  92.727957      2    0.252525
+             ldl_mgdl           UAB 104.094505      1    0.126263
+             ldl_mgdl           UAB  75.153529      1    0.126263
+             ldl_mgdl           UAB  68.566582      1    0.126263
+             ldl_mgdl           UAB 104.927618      1    0.126263
+             ldl_mgdl           UAB 123.563381      1    0.126263
+             ldl_mgdl           UAB 145.039332      1    0.126263
+             ldl_mgdl           UAB  44.843919      1    0.126263
+             ldl_mgdl           UAB  45.846010      1    0.126263
+             ldl_mgdl           UAB  85.048782      1    0.126263
+             ldl_mgdl          UCSD 138.209027      1    0.155521
+             ldl_mgdl          UCSD  76.547423      1    0.155521
+             ldl_mgdl          UCSD 163.171123      1    0.155521
+             ldl_mgdl          UCSD  77.601881      1    0.155521
+             ldl_mgdl          UCSD  60.559897      1    0.155521
+             ldl_mgdl          UCSD 123.158771      1    0.155521
+             ldl_mgdl          UCSD  72.202741      1    0.155521
+             ldl_mgdl          UCSD 114.580219      1    0.155521
+             ldl_mgdl          UCSD  39.064123      1    0.155521
+             ldl_mgdl          UCSD  26.842252      1    0.155521
+             ldl_mgdl            UW  95.359242      2    0.251256
+             ldl_mgdl            UW  94.341690      1    0.125628
+             ldl_mgdl            UW 133.485054      1    0.125628
+             ldl_mgdl            UW 105.112772      1    0.125628
+             ldl_mgdl            UW  59.674544      1    0.125628
+             ldl_mgdl            UW  74.956702      1    0.125628
+             ldl_mgdl            UW 113.416657      1    0.125628
+             ldl_mgdl            UW  92.278412      1    0.125628
+             ldl_mgdl            UW 130.140412      1    0.125628
+             ldl_mgdl            UW  52.584445      1    0.125628
+              alp_IUL           UAB  65.000000     18    2.272727
+              alp_IUL           UAB  68.000000     17    2.146465
+              alp_IUL           UAB  73.000000     17    2.146465
+              alp_IUL           UAB  62.000000     16    2.020202
+              alp_IUL           UAB  79.000000     16    2.020202
+              alp_IUL           UAB  78.000000     16    2.020202
+              alp_IUL           UAB  71.000000     15    1.893939
+              alp_IUL           UAB  87.000000     14    1.767677
+              alp_IUL           UAB  61.000000     14    1.767677
+              alp_IUL           UAB  63.000000     14    1.767677
+              alp_IUL          UCSD  64.000000     19    2.950311
+              alp_IUL          UCSD  72.000000     18    2.795031
+              alp_IUL          UCSD  66.000000     18    2.795031
+              alp_IUL          UCSD  62.000000     17    2.639752
+              alp_IUL          UCSD  54.000000     17    2.639752
+              alp_IUL          UCSD  70.000000     17    2.639752
+              alp_IUL          UCSD  59.000000     16    2.484472
+              alp_IUL          UCSD  75.000000     16    2.484472
+              alp_IUL          UCSD  65.000000     15    2.329193
+              alp_IUL          UCSD  81.000000     15    2.329193
+              alp_IUL            UW  65.000000     26    3.266332
+              alp_IUL            UW  71.000000     25    3.140704
+              alp_IUL            UW  59.000000     25    3.140704
+              alp_IUL            UW  68.000000     22    2.763819
+              alp_IUL            UW  60.000000     21    2.638191
+              alp_IUL            UW  48.000000     20    2.512563
+              alp_IUL            UW  62.000000     20    2.512563
+              alp_IUL            UW  63.000000     19    2.386935
+              alp_IUL            UW  72.000000     18    2.261307
+              alp_IUL            UW  61.000000     18    2.261307
+       nt_probnp_pgmL           UAB  36.000000    347   43.868521
+       nt_probnp_pgmL           UAB 187.900000      2    0.252845
+       nt_probnp_pgmL           UAB 153.000000      2    0.252845
+       nt_probnp_pgmL           UAB  59.770000      2    0.252845
+       nt_probnp_pgmL           UAB 128.600000      2    0.252845
+       nt_probnp_pgmL           UAB 139.400000      2    0.252845
+       nt_probnp_pgmL           UAB  37.100000      2    0.252845
+       nt_probnp_pgmL           UAB 111.800000      2    0.252845
+       nt_probnp_pgmL           UAB 116.900000      2    0.252845
+       nt_probnp_pgmL           UAB  38.560000      1    0.126422
+       nt_probnp_pgmL          UCSD  36.000000    256   39.937598
+       nt_probnp_pgmL          UCSD  50.620000      2    0.312012
+       nt_probnp_pgmL          UCSD  59.050000      2    0.312012
+       nt_probnp_pgmL          UCSD  91.830000      2    0.312012
+       nt_probnp_pgmL          UCSD  72.300000      2    0.312012
+       nt_probnp_pgmL          UCSD  39.400000      2    0.312012
+       nt_probnp_pgmL          UCSD 122.400000      2    0.312012
+       nt_probnp_pgmL          UCSD 106.700000      2    0.312012
+       nt_probnp_pgmL          UCSD  74.150000      2    0.312012
+       nt_probnp_pgmL          UCSD  83.940000      1    0.156006
+       nt_probnp_pgmL            UW  36.000000    381   47.864322
+       nt_probnp_pgmL            UW 209.800000      2    0.251256
+       nt_probnp_pgmL            UW  36.940000      2    0.251256
+       nt_probnp_pgmL            UW  72.730000      2    0.251256
+       nt_probnp_pgmL            UW  50.070000      2    0.251256
+       nt_probnp_pgmL            UW 129.400000      2    0.251256
+       nt_probnp_pgmL            UW  60.510000      2    0.251256
+       nt_probnp_pgmL            UW 104.600000      2    0.251256
+       nt_probnp_pgmL            UW  38.220000      2    0.251256
+       nt_probnp_pgmL            UW  43.130000      2    0.251256
+       troponin_t_ngL           UAB   6.000000    255   32.196970
+       troponin_t_ngL           UAB   6.220000      4    0.505051
+       troponin_t_ngL           UAB   9.170000      3    0.378788
+       troponin_t_ngL           UAB   6.580000      3    0.378788
+       troponin_t_ngL           UAB   6.520000      3    0.378788
+       troponin_t_ngL           UAB   6.370000      3    0.378788
+       troponin_t_ngL           UAB   8.750000      3    0.378788
+       troponin_t_ngL           UAB   6.560000      3    0.378788
+       troponin_t_ngL           UAB   8.540000      3    0.378788
+       troponin_t_ngL           UAB   7.090000      3    0.378788
+       troponin_t_ngL          UCSD   6.000000    184   28.571429
+       troponin_t_ngL          UCSD   6.240000      4    0.621118
+       troponin_t_ngL          UCSD   7.570000      4    0.621118
+       troponin_t_ngL          UCSD   7.940000      3    0.465839
+       troponin_t_ngL          UCSD   8.810000      3    0.465839
+       troponin_t_ngL          UCSD   7.990000      3    0.465839
+       troponin_t_ngL          UCSD  10.110000      3    0.465839
+       troponin_t_ngL          UCSD   7.670000      3    0.465839
+       troponin_t_ngL          UCSD  10.460000      3    0.465839
+       troponin_t_ngL          UCSD   6.780000      3    0.465839
+       troponin_t_ngL            UW   6.000000    274   34.378921
+       troponin_t_ngL            UW   7.770000      4    0.501882
+       troponin_t_ngL            UW   8.880000      4    0.501882
+       troponin_t_ngL            UW   6.070000      3    0.376412
+       troponin_t_ngL            UW   9.180000      3    0.376412
+       troponin_t_ngL            UW   8.420000      3    0.376412
+       troponin_t_ngL            UW   9.700000      3    0.376412
+       troponin_t_ngL            UW   8.810000      3    0.376412
+       troponin_t_ngL            UW   8.220000      3    0.376412
+       troponin_t_ngL            UW   7.710000      3    0.376412
+           crp_hs_mgL           UAB   0.500000     31    3.914141
+           crp_hs_mgL           UAB   0.400000     29    3.661616
+           crp_hs_mgL           UAB   0.600000     29    3.661616
+           crp_hs_mgL           UAB   0.700000     26    3.282828
+           crp_hs_mgL           UAB   1.100000     26    3.282828
+           crp_hs_mgL           UAB   1.600000     25    3.156566
+           crp_hs_mgL           UAB   1.000000     25    3.156566
+           crp_hs_mgL           UAB   0.300000     22    2.777778
+           crp_hs_mgL           UAB   0.800000     22    2.777778
+           crp_hs_mgL           UAB   1.200000     21    2.651515
+           crp_hs_mgL          UCSD   0.600000     45    6.987578
+           crp_hs_mgL          UCSD   0.200000     42    6.521739
+           crp_hs_mgL          UCSD   0.300000     42    6.521739
+           crp_hs_mgL          UCSD   0.500000     31    4.813665
+           crp_hs_mgL          UCSD   0.400000     30    4.658385
+           crp_hs_mgL          UCSD   0.900000     29    4.503106
+           crp_hs_mgL          UCSD   1.100000     27    4.192547
+           crp_hs_mgL          UCSD   0.800000     24    3.726708
+           crp_hs_mgL          UCSD   1.000000     22    3.416149
+           crp_hs_mgL          UCSD   0.700000     22    3.416149
+           crp_hs_mgL            UW   0.300000     56    7.035176
+           crp_hs_mgL            UW   0.500000     55    6.909548
+           crp_hs_mgL            UW   0.200000     47    5.904523
+           crp_hs_mgL            UW   0.400000     45    5.653266
+           crp_hs_mgL            UW   0.800000     36    4.522613
+           crp_hs_mgL            UW   0.600000     35    4.396985
+           crp_hs_mgL            UW   0.900000     32    4.020101
+           crp_hs_mgL            UW   0.700000     31    3.894472
+           crp_hs_mgL            UW   1.000000     30    3.768844
+           crp_hs_mgL            UW   1.300000     21    2.638191
+   urine_albumin_mgdl           UAB   0.000000     84   10.659898
+   urine_albumin_mgdl           UAB   0.280000     12    1.522843
+   urine_albumin_mgdl           UAB   0.100000     10    1.269036
+   urine_albumin_mgdl           UAB   0.250000     10    1.269036
+   urine_albumin_mgdl           UAB   0.300000      9    1.142132
+   urine_albumin_mgdl           UAB   0.470000      9    1.142132
+   urine_albumin_mgdl           UAB   0.330000      9    1.142132
+   urine_albumin_mgdl           UAB   0.200000      9    1.142132
+   urine_albumin_mgdl           UAB   0.030000      8    1.015228
+   urine_albumin_mgdl           UAB   0.050000      8    1.015228
+   urine_albumin_mgdl          UCSD   0.000000     63    9.843750
+   urine_albumin_mgdl          UCSD   0.350000     15    2.343750
+   urine_albumin_mgdl          UCSD   0.060000     10    1.562500
+   urine_albumin_mgdl          UCSD   0.510000     10    1.562500
+   urine_albumin_mgdl          UCSD   0.100000     10    1.562500
+   urine_albumin_mgdl          UCSD   0.320000     10    1.562500
+   urine_albumin_mgdl          UCSD   0.490000     10    1.562500
+   urine_albumin_mgdl          UCSD   0.050000      9    1.406250
+   urine_albumin_mgdl          UCSD   0.290000      9    1.406250
+   urine_albumin_mgdl          UCSD   0.300000      8    1.250000
+   urine_albumin_mgdl            UW   0.000000    107   13.408521
+   urine_albumin_mgdl            UW   0.290000     15    1.879699
+   urine_albumin_mgdl            UW   0.080000     13    1.629073
+   urine_albumin_mgdl            UW   0.160000     12    1.503759
+   urine_albumin_mgdl            UW   0.210000     11    1.378446
+   urine_albumin_mgdl            UW   0.260000     11    1.378446
+   urine_albumin_mgdl            UW   0.110000     11    1.378446
+   urine_albumin_mgdl            UW   0.560000     11    1.378446
+   urine_albumin_mgdl            UW   0.280000     11    1.378446
+   urine_albumin_mgdl            UW   0.330000     10    1.253133
+urine_creatinine_mgdl           UAB   9.800000      4    0.507614
+urine_creatinine_mgdl           UAB  15.100000      3    0.380711
+urine_creatinine_mgdl           UAB  92.200000      3    0.380711
+urine_creatinine_mgdl           UAB  19.900000      3    0.380711
+urine_creatinine_mgdl           UAB 139.900000      3    0.380711
+urine_creatinine_mgdl           UAB  50.900000      3    0.380711
+urine_creatinine_mgdl           UAB  27.800000      3    0.380711
+urine_creatinine_mgdl           UAB  74.500000      3    0.380711
+urine_creatinine_mgdl           UAB  13.100000      3    0.380711
+urine_creatinine_mgdl           UAB  18.500000      3    0.380711
+urine_creatinine_mgdl          UCSD  43.600000      5    0.781250
+urine_creatinine_mgdl          UCSD  17.200000      4    0.625000
+urine_creatinine_mgdl          UCSD  79.200000      4    0.625000
+urine_creatinine_mgdl          UCSD  46.100000      3    0.468750
+urine_creatinine_mgdl          UCSD  31.500000      3    0.468750
+urine_creatinine_mgdl          UCSD  32.800000      3    0.468750
+urine_creatinine_mgdl          UCSD  23.500000      3    0.468750
+urine_creatinine_mgdl          UCSD   7.400000      3    0.468750
+urine_creatinine_mgdl          UCSD  33.800000      3    0.468750
+urine_creatinine_mgdl          UCSD  41.300000      3    0.468750
+urine_creatinine_mgdl            UW  26.100000      5    0.626566
+urine_creatinine_mgdl            UW  35.400000      4    0.501253
+urine_creatinine_mgdl            UW  20.300000      4    0.501253
+urine_creatinine_mgdl            UW  25.700000      4    0.501253
+urine_creatinine_mgdl            UW  27.000000      4    0.501253
+urine_creatinine_mgdl            UW  58.900000      3    0.375940
+urine_creatinine_mgdl            UW  98.200000      3    0.375940
+urine_creatinine_mgdl            UW  72.400000      3    0.375940
+urine_creatinine_mgdl            UW  13.500000      3    0.375940
+urine_creatinine_mgdl            UW  40.500000      3    0.375940
+
+=== KIDNEY FEATURE SUMMARY ===
+              feature  currently_retained  nonmissing  missing_pct  minimum     median     maximum
+      creatinine_mgdl                True        2232     2.105263 0.310000   0.830000    9.450000
+             bun_mgdl                True        2232     2.105263 5.000000  15.000000   83.000000
+       egfr_estimated               False        2232     2.105263 6.065965 100.445879  312.980187
+                  acr                True        2225     2.412281 0.000000   6.995885 6010.928962
+ bun_creatinine_ratio               False        2232     2.105263 0.019756   0.054000    0.242308
+   urine_albumin_mgdl               False        2226     2.368421 0.000000   0.480000  581.400000
+urine_creatinine_mgdl               False        2226     2.368421 0.000000  65.800000  754.300000
+
+=== KIDNEY PEARSON CORRELATIONS ===
+                       creatinine_mgdl  bun_mgdl  egfr_estimated     acr  bun_creatinine_ratio  urine_albumin_mgdl  urine_creatinine_mgdl
+creatinine_mgdl                 1.0000    0.6112         -0.6707  0.3889                0.4059              0.4294                 0.1303
+bun_mgdl                        0.6112    1.0000         -0.4785  0.3053               -0.3659              0.2873                 0.0126
+egfr_estimated                 -0.6707   -0.4785          1.0000 -0.2140               -0.3975             -0.2161                -0.2191
+acr                             0.3889    0.3053         -0.2140  1.0000                0.0665              0.8933                -0.0190
+bun_creatinine_ratio            0.4059   -0.3659         -0.3975  0.0665                1.0000              0.1032                 0.1777
+urine_albumin_mgdl              0.4294    0.2873         -0.2161  0.8933                0.1032              1.0000                 0.0628
+urine_creatinine_mgdl           0.1303    0.0126         -0.2191 -0.0190                0.1777              0.0628                 1.0000
+
+=== KIDNEY SPEARMAN CORRELATIONS ===
+                       creatinine_mgdl  bun_mgdl  egfr_estimated     acr  bun_creatinine_ratio  urine_albumin_mgdl  urine_creatinine_mgdl
+creatinine_mgdl                 1.0000    0.4188         -0.9999  0.0910                0.4045              0.2276                 0.2660
+bun_mgdl                        0.4188    1.0000         -0.4189  0.1630               -0.6004              0.1908                 0.0856
+egfr_estimated                 -0.9999   -0.4189          1.0000 -0.0911               -0.4043             -0.2278                -0.2660
+acr                             0.0910    0.1630         -0.0911  1.0000               -0.0633              0.8094                -0.0058
+bun_creatinine_ratio            0.4045   -0.6004         -0.4043 -0.0633                1.0000              0.0187                 0.1386
+urine_albumin_mgdl              0.2276    0.1908         -0.2278  0.8094                0.0187              1.0000                 0.5119
+urine_creatinine_mgdl           0.2660    0.0856         -0.2660 -0.0058                0.1386              0.5119                 1.0000
+
+=== OMOP SEARCH: acr ===
+Candidate matches: 0
+Empty DataFrame
+Columns: [FORM_NAME, FIELD_TYPE, FIELD_ID, SRC_CODE, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, Protected_or_open-source]
+Index: []
+
+=== OMOP SEARCH: urine_albumin ===
+Candidate matches: 0
+Empty DataFrame
+Columns: [FORM_NAME, FIELD_TYPE, FIELD_ID, SRC_CODE, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, Protected_or_open-source]
+Index: []
+
+=== OMOP SEARCH: urine_creatinine ===
+Candidate matches: 0
+Empty DataFrame
+Columns: [FORM_NAME, FIELD_TYPE, FIELD_ID, SRC_CODE, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, Protected_or_open-source]
+Index: []
+
+=== OMOP SEARCH: egfr ===
+Candidate matches: 0
+Empty DataFrame
+Columns: [FORM_NAME, FIELD_TYPE, FIELD_ID, SRC_CODE, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, Protected_or_open-source]
+Index: []
+
+=== OMOP SEARCH: calcium ===
+Candidate matches: 0
+Empty DataFrame
+Columns: [FORM_NAME, FIELD_TYPE, FIELD_ID, SRC_CODE, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, Protected_or_open-source]
+Index: []
+
+=== OMOP SEARCH: c_peptide ===
+Candidate matches: 0
+Empty DataFrame
+Columns: [FORM_NAME, FIELD_TYPE, FIELD_ID, SRC_CODE, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, Protected_or_open-source]
+Index: []
+
+=== OMOP SEARCH: insulin ===
+Candidate matches: 3
+       FORM_NAME FIELD_TYPE    FIELD_ID    SRC_CODE                                         SRC_CD_ DESCRIPTION  Choices, Calculations, OR Slider Labels From REDCap CODEBOOK  TARGET_ CONCEPT_ID                                        TARGET_ CONCEPT_NAME TARGET_ DOMAIN_ID Protected_or_open-source
+screening_survey      yesno         NaN cmtrt_insln Do you inject insulin to control your blood glucose levels?                                                           NaN        2005200549.0 Do you inject insulin to control your blood glucose levels?       Observation              open-source
+screening_survey      yesno cmtrt_insln           1                                                         Yes                                                           NaN            440922.0                                         Diabetic on insulin       Observation              open-source
+screening_survey      yesno  cmtrt_glcs           1                                                         Yes                                                           NaN          36714369.0               Diabetic on non-insulin injectable medication       Observation              open-source
+
+=== OMOP SEARCH: potassium ===
+Candidate matches: 0
+Empty DataFrame
+Columns: [FORM_NAME, FIELD_TYPE, FIELD_ID, SRC_CODE, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, Protected_or_open-source]
+Index: []
+
+=== OMOP SEARCH: ldl ===
+Candidate matches: 0
+Empty DataFrame
+Columns: [FORM_NAME, FIELD_TYPE, FIELD_ID, SRC_CODE, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, Protected_or_open-source]
+Index: []
+
+=== OMOP SEARCH: alp ===
+Candidate matches: 0
+Empty DataFrame
+Columns: [FORM_NAME, FIELD_TYPE, FIELD_ID, SRC_CODE, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, Protected_or_open-source]
+Index: []
+
+=== OMOP SEARCH: nt_probnp ===
+Candidate matches: 0
+Empty DataFrame
+Columns: [FORM_NAME, FIELD_TYPE, FIELD_ID, SRC_CODE, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, Protected_or_open-source]
+Index: []
+
+=== OMOP SEARCH: troponin ===
+Candidate matches: 0
+Empty DataFrame
+Columns: [FORM_NAME, FIELD_TYPE, FIELD_ID, SRC_CODE, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, Protected_or_open-source]
+Index: []
+
+=== OMOP SEARCH: crp ===
+Candidate matches: 0
+Empty DataFrame
+Columns: [FORM_NAME, FIELD_TYPE, FIELD_ID, SRC_CODE, SRC_CD_ DESCRIPTION, Choices, Calculations, OR Slider Labels From REDCap CODEBOOK, TARGET_ CONCEPT_ID, TARGET_ CONCEPT_NAME, TARGET_ DOMAIN_ID, Protected_or_open-source]
+Index: []
+
+=== RELEVANT ORIGINAL PREPROCESSING FUNCTIONS ===
+
+--- remove_redundant_kidney_features ---
+def remove_redundant_kidney_features(processed):
+        
+    kidney_features_to_remove = [
+        "egfr_estimated",          # approximate derived value
+        "bun_creatinine_ratio",    # derived from BUN and creatinine
+        "urine_albumin_mgdl",      # component of ACR
+        "urine_creatinine_mgdl"    # component of ACR
+    ]
+
+    kidney_found = [
+        c for c in kidney_features_to_remove
+        if c in processed.columns
+    ]
+
+    print("Kidney features to remove:")
+    for c in kidney_found:
+        print(c)
+
+    processed = processed.drop(
+        columns=kidney_found
+    )
+
+    print("\nKidney features retained:")
+    for c in [
+        "creatinine_mgdl",
+        "bun_mgdl",
+        "acr"
+    ]:
+        print(c, "->", c in processed.columns)
+
+    print(
+        "\nShape after kidney preprocessing:",
+        processed.shape
+    )
+
+    return processed
+
+=== METHODOLOGICAL NOTES ===
+Previously completed clinical preprocessing has not been repeated.
+Extreme-value thresholds are diagnostic triggers only.
+No clinical measurements have been removed, capped or replaced.
+Laboratory detection limits require source documentation verification.
+Candidate OMOP matches require semantic verification.
+ACR recalculation assumes source albumin and creatinine are both expressed in mg/dL.
+No feature selection decisions have been made using the kidney correlations.
+No existing multimodal datasets modified.

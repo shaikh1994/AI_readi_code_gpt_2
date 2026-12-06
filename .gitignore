@@ -1,0 +1,34 @@
+# Ignore everything in the main directory
+/*
+
+# Include Git configuration
+!/.gitignore
+
+# Include selected folders
+!/code/
+!/output/
+!/graphs_output/
+
+# Allow access to dataset directory
+!/dataset/
+
+# Ignore everything inside dataset
+/dataset/*
+
+# Include preprocessing reports only
+!/dataset/preprocessing_reports/
+
+# Exclude Python and Jupyter cache
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Exclude virtual environments
+.venv/
+venv/
+
+# Exclude credentials
+.env
+.env.*
+*.pem
+*.key

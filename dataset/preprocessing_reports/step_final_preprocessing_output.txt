@@ -1,0 +1,98 @@
+=== FINAL STEP PREPROCESSING ===
+
+=== LONG INTERVAL CORRECTIONS ===
+Participants: 49
+Intervals removed: 49
+Steps removed: 1594.0
+
+=== DAILY ELIGIBILITY ===
+Candidate days: 35598
+Valid days: 20121
+Excluded days: 15477
+Accepted zero-step days: 137
+
+=== EXCLUSION REASONS ===
+exclusion_reason
+accepted                                                                    20121
+insufficient_hr_hours;insufficient_hr_minutes                               10821
+insufficient_step_coverage;insufficient_hr_hours;insufficient_hr_minutes     2299
+insufficient_step_coverage                                                   1469
+insufficient_step_coverage;missing_hr_support                                 292
+insufficient_hr_hours                                                         221
+insufficient_step_coverage;insufficient_hr_hours                              193
+missing_hr_support                                                            116
+insufficient_hr_minutes                                                        60
+insufficient_step_coverage;insufficient_hr_minutes                              6
+
+=== FINAL FEATURE DISTRIBUTIONS ===
+       wear_total_steps  wear_steps_mean_daily  wear_steps_sd_daily  wear_steps_n_valid_days
+count          1964.000               1964.000             1964.000                 2280.000
+mean          98870.358               9720.019             5002.751                    8.825
+std           48942.030               4504.013             2649.750                    3.984
+min            8937.000               1170.900              492.024                    0.000
+1%            20849.820               2346.405              958.633                    0.000
+5%            38816.250               4121.757             1650.422                    0.000
+25%           66323.598               6662.977             3094.624                    9.000
+50%           89988.500               8940.950             4527.592                   10.000
+75%          121271.000              11824.727             6401.709                   11.000
+95%          191007.300              18323.914             9801.057                   12.000
+99%          272104.167              25199.777            13965.961                   16.000
+max          440184.000              32783.593            20923.347                   39.000
+
+=== FEATURE MISSINGNESS ===
+person_id                    0
+wear_total_steps           316
+wear_steps_mean_daily      316
+wear_steps_sd_daily        316
+wear_steps_n_valid_days      0
+
+=== VALID DAY COUNTS ===
+count    2280.000
+mean        8.825
+std         3.984
+min         0.000
+25%         9.000
+50%        10.000
+75%        11.000
+max        39.000
+
+=== FINAL SENSITIVITY ANALYSIS ===
+                         criterion  retained_days  zero_step_days  eligible_participants  missing_participants  mean_daily_steps  median_daily_steps
+    Primary: >=3 days, HR >=300min          20121             137                   1964                   316          9720.019            8940.950
+    Primary: >=5 days, HR >=300min          20121             137                   1938                   342          9702.694            8935.700
+Stricter HR: >=3 days, HR >=600min          19010              56                   1955                   325         10052.975            9201.700
+Stricter HR: >=5 days, HR >=600min          19010              56                   1917                   363         10029.283            9180.800
+     Relaxed HR: >=3 days, HR >=8h          20329             160                   1964                   316          9643.960            8857.273
+    Original >=500 steps, >=3 days          22320               0                   1981                   299          9294.236            8523.500
+
+=== PAIRED COMPARISON WITH ORIGINAL FEATURES ===
+Paired participants: 1964
+       wear_steps_mean_daily_original  wear_steps_mean_daily_corrected  difference
+count                        1964.000                         1964.000    1964.000
+mean                         9294.858                         9720.019     425.160
+std                          4159.456                         4504.013     884.005
+min                          1357.375                         1170.900   -7612.917
+25%                          6505.790                         6662.977       0.000
+50%                          8528.965                         8940.950     357.482
+75%                         11309.777                        11824.727     722.753
+max                         31488.273                        32783.593    9347.447
+
+=== SAMPLE PARTICIPANTS ===
+person_id  wear_total_steps  wear_steps_mean_daily  wear_steps_sd_daily  wear_steps_n_valid_days
+     1023          136361.0              12396.455             4120.579                       11
+     1024          121211.0              11019.182             7483.276                       11
+     1123           53680.0              17893.333             7819.439                        3
+     1366           98960.0               9896.000             6876.205                       10
+
+=== GENERATED FILES ===
+step_daily_clean.csv: (35598, 21)
+step_summary.csv: (2280, 5)
+step_qc_final.csv: (2280, 42)
+step_sensitivity_final.csv: (6, 7)
+
+=== FINAL VALIDATION ===
+Total participants: 2280
+Unique participants: 2280
+All validation checks passed.
+Original wearable summary remains unchanged.
+Merged dataset remains unchanged.

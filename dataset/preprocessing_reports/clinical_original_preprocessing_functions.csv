@@ -1,0 +1,492 @@
+cell,function,docstring,source
+13,remove_moca_features,,"def remove_moca_features(processed):
+    moca_features = [
+        # Visuospatial / executive
+        ""moca_trails"",
+        ""trails_visuospatial_executive_time"",
+        ""moca_cube"",
+        ""cube_visuospatial_executive_time"",
+        ""moca_clock"",
+        ""clock_visuospatial_executive_time"",
+
+        # Naming
+        ""moca_naming"",
+        ""naming_time"",
+
+        # Memory
+        ""moca_memory_trial1"",
+        ""memory_trial1_time"",
+        ""moca_memory_trial2"",
+        ""memory_trial2_time"",
+        ""moca_delayed_recall"",
+        ""delayed_recall_with_no_clue_time"",
+        ""moca_combined_mis"",
+
+        # Attention / working memory
+        ""moca_digitspan"",
+        ""digitspan_time"",
+        ""lettera"",
+        ""lettera_time"",
+        ""moca_subtraction"",
+        ""subtraction_time"",
+
+        # Language
+        ""moca_repetition"",
+        ""repetition_time"",
+        ""moca_fluency"",
+        ""fluency_language_time"",
+
+        # Abstraction
+        ""moca_abstraction"",
+        ""moca_abstraction_time"",
+
+        # Orientation
+        ""moca_orientation"",
+        ""moca_orientation_time"",
+
+        # Overall score / time
+        ""moca_total"",
+        ""moca_total_score_time""
+    ]
+
+    # Check which of these actually exist
+    moca_found = [
+        c for c in moca_features
+        if c in processed.columns
+    ]
+
+    print(""MoCA features found:"", len(moca_found))
+
+    processed = processed.drop(
+        columns=moca_found
+    )
+
+    print(""Shape after MoCA removal:"", processed.shape)
+
+    return processed"
+16,remove_redundant_vitals,,"def remove_redundant_vitals(processed):
+    redundant_vital_features = [
+        ""sbp1_mmhg"",
+        ""sbp2_mmhg"",
+        ""dbp1_mmhg"",
+        ""dbp2_mmhg"",
+        ""heart_rate1_bpm"",
+        ""heart_rate2_bpm""
+    ]
+
+    # Check which columns exist
+    vitals_found = [
+        c for c in redundant_vital_features
+        if c in processed.columns
+    ]
+
+    print(""Redundant vital features found:"", len(vitals_found))
+    for c in vitals_found:
+        print(c)
+
+    # Remove individual readings
+    processed = processed.drop(
+        columns=vitals_found
+    )
+
+    print(""\nShape after redundant vital removal:"", processed.shape)
+
+    # Confirm summary features are still present
+    summary_vitals = [
+        ""sbp_mean"",
+        ""dbp_mean"",
+        ""heart_rate_mean""
+    ]
+
+    print(""\nSummary vital features retained:"")
+    for c in summary_vitals:
+        print(c, ""->"", c in processed.columns)
+
+    return processed"
+20,remove_redundant_anthropometrics,,"def remove_redundant_anthropometrics(processed):
+        
+    redundant_anthropometric_features = [
+        ""height_cm"",
+        ""weight_kg"",
+        ""hip_cm"",
+        ""waist_hip_ratio""
+    ]
+
+    anthropometric_found = [
+        c for c in redundant_anthropometric_features
+        if c in processed.columns
+    ]
+
+    print(""Anthropometric features to remove:"")
+    for c in anthropometric_found:
+        print(c)
+
+    processed = processed.drop(
+        columns=anthropometric_found
+    )
+
+    print(""\nRetained:"")
+    print(""bmi ->"", ""bmi"" in processed.columns)
+    print(""waist_cm ->"", ""waist_cm"" in processed.columns)
+
+    print(""\nShape after anthropometric preprocessing:"",
+        processed.shape)
+    
+    return processed"
+25,remove_redundant_kidney_features,,"def remove_redundant_kidney_features(processed):
+        
+    kidney_features_to_remove = [
+        ""egfr_estimated"",          # approximate derived value
+        ""bun_creatinine_ratio"",    # derived from BUN and creatinine
+        ""urine_albumin_mgdl"",      # component of ACR
+        ""urine_creatinine_mgdl""    # component of ACR
+    ]
+
+    kidney_found = [
+        c for c in kidney_features_to_remove
+        if c in processed.columns
+    ]
+
+    print(""Kidney features to remove:"")
+    for c in kidney_found:
+        print(c)
+
+    processed = processed.drop(
+        columns=kidney_found
+    )
+
+    print(""\nKidney features retained:"")
+    for c in [
+        ""creatinine_mgdl"",
+        ""bun_mgdl"",
+        ""acr""
+    ]:
+        print(c, ""->"", c in processed.columns)
+
+    print(
+        ""\nShape after kidney preprocessing:"",
+        processed.shape
+    )
+
+    return processed"
+29,remove_eye_features,,"def remove_eye_features(processed):
+
+    eye_prefixes = (
+        # Visual / ophthalmic measurements
+        ""mlcs"",
+        ""plcs"",
+        ""viaod"",
+        ""viaos"",
+
+        # Retinal / ophthalmic imaging fields
+        ""rtci_"",
+        ""rtei_"",
+        ""rtfl_"",
+        ""rtma_"",
+        ""rtop_"",
+        ""rtsm_"",
+        ""rtso_"",
+        ""rttr_""
+    )
+
+    # Additional vision questionnaire / assessment fields
+    eye_specific_features = [
+        ""via1"",
+        ""via2"",
+        ""via3"",
+        ""via4"",
+        ""via5"",
+        ""via6"",
+        ""viaomthd""
+    ]
+
+    eye_features_found = [
+        c for c in processed.columns
+        if c.startswith(eye_prefixes)
+        or c.split("","")[0].strip() in eye_specific_features
+    ]
+
+    print(""Eye / ophthalmic features found:"",
+          len(eye_features_found))
+
+    for c in eye_features_found:
+        print(c)
+
+    processed = processed.drop(
+        columns=eye_features_found
+    )
+
+    print(
+        ""\nShape after eye feature removal:"",
+        processed.shape
+    )
+
+    return processed"
+31,remove_pulse_pressure,,"def remove_pulse_pressure(df):
+
+    feature = ""pulse_pressure""
+
+    if feature in df.columns:
+        print(""Removing:"", feature)
+        df = df.drop(columns=[feature])
+    else:
+        print(""pulse_pressure not found"")
+
+    print(""Shape after pulse pressure removal:"", df.shape)
+
+    return df"
+36,remove_survey_target_leakage,,"def remove_survey_target_leakage(df):
+
+    leakage_features = [
+        'cmtrt_a1c, Do you take pills to control your A1C ',
+        'cmtrt_glcs, Do you use other injections to contro',
+        'cmtrt_insln, Do you inject insulin to control you',
+        'cmtrt_lfst, Do you use lifestyle changes to contr',
+        'mh_a1c, Elevated A1C levels (elevated blood sugar',
+        'mh_dm_age, If yes, at what age were you first dia',
+        'mhterm_dm1, Type I Diabetes',
+        'mhterm_dm2, Type II Diabetes',
+        'mhterm_predm, Pre-diabetes' 
+    ]
+
+    found = [
+        c for c in leakage_features
+        if c in df.columns
+    ]
+
+    print(f""Survey leakage features found: {len(found)}"")
+
+    for c in found:
+        print(""Removing:"", c)
+
+    df = df.drop(
+        columns=found,
+        errors=""ignore""
+    )
+
+    print(""Shape after leakage removal:"", df.shape)
+
+    return df"
+38,remove_cesd_individual_items,"Remove the 10 individual CES-D questionnaire items,
+retaining the original CES-D-10 total score (cestl).","def remove_cesd_individual_items(df):
+    """"""
+    Remove the 10 individual CES-D questionnaire items,
+    retaining the original CES-D-10 total score (cestl).
+    """"""
+    df = df.copy()
+
+    ces_item_names = {f""ces{i}"" for i in range(1, 11)}
+
+    cols_to_drop = [
+        col for col in df.columns
+        if col.split("","")[0].strip() in ces_item_names
+    ]
+
+    df = df.drop(columns=cols_to_drop)
+
+    print(f""Removed {len(cols_to_drop)} CES-D individual items."")
+    print(""Retained CES-D total score (cestl)."")
+
+    return df"
+41,remove_paid_features,Remove PAID-5 items and total score for diabetes-status prediction.,"def remove_paid_features(df):
+    """"""Remove PAID-5 items and total score for diabetes-status prediction.""""""
+    df = df.copy()
+
+    paid_names = {
+        ""paid_cml"",
+        ""paid_dpr"",
+        ""paid_eng"",
+        ""paid_scrd"",
+        ""paid_wr"",
+        ""paidscore"",
+    }
+
+    cols_to_drop = [
+        col for col in df.columns
+        if col.split("","")[0].strip() in paid_names
+    ]
+
+    return df.drop(columns=cols_to_drop)"
+44,preprocess_dml_features,,"def preprocess_dml_features(df):
+    df = df.copy()
+
+    dml_codes = {
+        ""dmlvex"", ""dmlact"", ""dmlhex"",
+        ""dmlsugar"", ""dmlgrain"", ""dmlpor"",
+        ""dmlfrveg"", ""dmledu"", ""dmlfeet"", ""dmlmd""
+    }
+
+    dml_cols = [
+        col for col in df.columns
+        if col.split("","")[0].strip() in dml_codes
+    ]
+
+    count_777 = df[dml_cols].eq(777).sum().sum()
+
+    df[dml_cols] = df[dml_cols].replace(777, np.nan)
+
+    print(""DML features processed:"", len(dml_cols))
+    print(""Prefer-not-to-say responses converted to NaN:"", count_777)
+
+    return df"
+46,preprocess_diet_features,,"def preprocess_diet_features(df):
+    df = df.copy()
+
+    diet_codes = {f""diet{i}"" for i in range(1, 10)}
+
+    diet_cols = [
+        col for col in df.columns
+        if col.split("","")[0].strip() in diet_codes
+    ]
+
+    refusal_count = df[diet_cols].eq(777).sum().sum()
+
+    df[diet_cols] = df[diet_cols].replace(777, np.nan)
+
+    print(""Diet features processed:"", len(diet_cols))
+    print(""777 responses converted to NaN:"", refusal_count)
+
+    return df"
+50,preprocess_cgm_features,,"def preprocess_cgm_features(df):
+
+    cgm_remove = [
+        ""cgm_n_readings"",
+        ""cgm_n_days"",
+        ""cgm_mean_manifest"",
+        ""cgm_mean_match"",
+        ""cgm_gmi"",
+        ""cgm_mean_of_daily_means"",
+        ""cgm_t_gt180"",
+        ""cgm_t_140_180""
+    ]
+
+    found = [
+        c for c in cgm_remove
+        if c in df.columns
+    ]
+
+    print(
+        f""CGM features removed: {len(found)}""
+    )
+
+    for c in found:
+        print(""Removing:"", c)
+
+    df = df.drop(
+        columns=found,
+        errors=""ignore""
+    )
+
+    remaining_cgm = [
+        c for c in df.columns
+        if c.startswith(""cgm_"")
+    ]
+
+    print(
+        f""\nCGM features retained: ""
+        f""{len(remaining_cgm)}""
+    )
+
+    for c in remaining_cgm:
+        print(""Keeping:"", c)
+
+    return df"
+52,preprocess_wearable_features,"Remove wearable variables that mainly reflect
+recording duration or data coverage.","def preprocess_wearable_features(df):
+    """"""
+    Remove wearable variables that mainly reflect
+    recording duration or data coverage.
+    """"""
+
+    wearable_remove = [
+        ""wear_n_wear_days"",
+        ""wear_total_steps"",
+        ""wear_sleep_total_min""
+    ]
+
+    found = [
+        c for c in wearable_remove
+        if c in df.columns
+    ]
+
+    print(
+        ""Wearable features removed:"",
+        len(found)
+    )
+
+    for c in found:
+        print(""Removing:"", c)
+
+    df = df.drop(
+        columns=found,
+        errors=""ignore""
+    )
+
+    remaining_wearable = [
+        c for c in df.columns
+        if c.startswith(""wear_"")
+    ]
+
+    print(
+        ""\nWearable features retained:"",
+        len(remaining_wearable)
+    )
+
+    for c in remaining_wearable:
+        print(""Keeping:"", c)
+
+    print(
+        ""\nShape after wearable preprocessing:"",
+        df.shape
+    )
+
+    return df"
+54,run_preprocessing_pipeline,Apply all preprocessing decisions in sequence.,"def run_preprocessing_pipeline(df):
+    """"""
+    Apply all preprocessing decisions in sequence.
+    """"""
+
+    processed = df.copy()
+
+    print(""Starting shape:"", processed.shape)
+
+    # -------------------------------
+    # Clinical preprocessing
+    # -------------------------------
+    processed = remove_moca_features(processed)
+    processed = remove_redundant_vitals(processed)
+    processed = remove_redundant_anthropometrics(processed)
+    processed = remove_redundant_kidney_features(processed)
+    processed = remove_eye_features(processed)
+    processed = remove_pulse_pressure(processed)
+
+    # -------------------------------
+    # Survey / questionnaire
+    # -------------------------------
+    processed = remove_survey_target_leakage(processed)
+    processed = remove_cesd_individual_items(processed)
+    processed = preprocess_dml_features(processed)
+    processed = preprocess_diet_features(processed)
+    
+
+
+    # ----PAID-5 as conditionally retained — task-dependent
+    # diabetes_status_df = remove_paid_features(processed) 
+
+    # -------------------------------
+    # CGM features
+    # -------------------------------
+    processed = preprocess_cgm_features(processed)
+
+    # -------------------------------
+    # Wearable
+    # -------------------------------
+    processed = preprocess_wearable_features(processed)
+
+    print(""\nFinal shape:"", processed.shape)
+    print(
+        ""Total columns removed:"",
+        df.shape[1] - processed.shape[1]
+    )
+
+    return processed"

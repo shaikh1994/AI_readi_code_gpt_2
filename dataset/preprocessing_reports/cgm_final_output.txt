@@ -1,0 +1,70 @@
+=== FINAL CGM FEATURE CONSOLIDATION ===
+Full corrected shape: (2280, 19)
+Reduced final shape: (2280, 14)
+Final feature count: 13
+Participants with any CGM: 2163
+Participants with complete CGM: 2163
+Participants without CGM: 117
+
+=== FEATURE SELECTION DECISIONS ===
+                feature decision                                       reason
+               cgm_mean retained    Retained clinically interpretable feature
+                cgm_std retained    Retained clinically interpretable feature
+                 cgm_cv retained    Retained clinically interpretable feature
+                cgm_min retained    Retained clinically interpretable feature
+                cgm_max retained    Retained clinically interpretable feature
+                cgm_gmi  removed Deterministic transformation of mean glucose
+           cgm_tbr_lt54 retained    Retained clinically interpretable feature
+          cgm_tbr_54_69 retained    Retained clinically interpretable feature
+         cgm_tir_70_180 retained    Retained clinically interpretable feature
+        cgm_tar_181_250 retained    Retained clinically interpretable feature
+          cgm_tar_gt250 retained    Retained clinically interpretable feature
+        cgm_titr_70_140 retained    Retained clinically interpretable feature
+          cgm_t_140_180  removed              Difference between TIR and TITR
+            cgm_t_gt180  removed                Sum of the two TAR components
+cgm_mean_of_daily_means  removed     Near-redundant with overall mean glucose
+  cgm_sd_of_daily_means retained    Retained clinically interpretable feature
+  cgm_mean_of_daily_sds  removed    Highly correlated with overall glucose SD
+  cgm_day_mean_abs_diff retained    Retained clinically interpretable feature
+
+=== FINAL FEATURE MISSINGNESS (%) ===
+cgm_mean                 5.1316
+cgm_std                  5.1316
+cgm_cv                   5.1316
+cgm_min                  5.1316
+cgm_max                  5.1316
+cgm_tbr_lt54             5.1316
+cgm_tbr_54_69            5.1316
+cgm_tir_70_180           5.1316
+cgm_tar_181_250          5.1316
+cgm_tar_gt250            5.1316
+cgm_titr_70_140          5.1316
+cgm_sd_of_daily_means    5.1316
+cgm_day_mean_abs_diff    5.1316
+
+=== REMAINING HIGH CORRELATIONS ===
+      feature_1       feature_2  pearson  spearman  n_paired
+       cgm_mean  cgm_tir_70_180  -0.9324   -0.7618      2163
+       cgm_mean cgm_titr_70_140  -0.8645   -0.9482      2163
+        cgm_std  cgm_tir_70_180  -0.8170   -0.9069      2163
+        cgm_std cgm_tar_181_250   0.7314    0.9002      2163
+        cgm_max cgm_tar_181_250   0.7707    0.9111      2163
+cgm_tar_181_250 cgm_titr_70_140  -0.8715   -0.9165      2163
+
+=== METHODOLOGICAL NOTES ===
+Coverage: minimum seven days with >=70% daily coverage.
+Overall summaries use all valid observations.
+Daily variability uses qualifying days only.
+High/Low boundary substitution is an approximation.
+Range percentages are observation-based.
+QC variables are excluded from modelling features.
+Five primary glucose ranges sum to 100%.
+High correlations retained for clinical interpretability.
+Data-driven feature reduction requires training-only validation.
+Full corrected feature set preserved for sensitivity analysis.
+
+=== VALIDATION ===
+Participant uniqueness: PASSED
+Cohort preservation: PASSED
+Source feature values unchanged: PASSED
+Feature availability: PASSED

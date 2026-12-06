@@ -1,0 +1,14 @@
+final_feature,operator_concept_id,operator,records
+alp_IUL,4172703,equal_to,2233
+c_peptide,4172703,equal_to,2228
+calcium,4172703,equal_to,2233
+insulin,4172703,equal_to,2228
+ldl_mgdl,4172703,equal_to,2232
+nt_probnp_pgmL,4171756,less_than,985
+nt_probnp_pgmL,4172703,equal_to,1248
+potassium_meqL,4172703,equal_to,2232
+potassium_meqL,4172704,greater_than,1
+troponin_t_ngL,4171756,less_than,712
+troponin_t_ngL,4172703,equal_to,1521
+urine_albumin_mgdl,4172703,equal_to,2226
+urine_creatinine_mgdl,4172703,equal_to,2226

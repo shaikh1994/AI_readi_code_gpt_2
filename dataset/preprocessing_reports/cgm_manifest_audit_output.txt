@@ -1,0 +1,102 @@
+=== MANIFEST CALCULATION AUDIT ===
+
+=== IMPLIED HIGH SUBSTITUTION ===
+count    106.0000
+mean     199.9422
+std        0.2041
+min      198.0000
+25%      199.9492
+50%      200.0000
+75%      200.0000
+max      200.0303
+
+=== IMPLIED LOW SUBSTITUTION ===
+count    378.0000
+mean      69.7586
+std        0.3417
+min       69.0000
+25%       69.6667
+50%       69.9000
+75%       70.0000
+max       71.0000
+
+=== HIGH SUBSTITUTION: AT LEAST 10 HIGH READINGS ===
+count     81.0000
+mean     199.9886
+std        0.0338
+min      199.7500
+25%      200.0000
+50%      200.0000
+75%      200.0000
+max      200.0303
+
+=== LOW SUBSTITUTION: AT LEAST 10 LOW READINGS ===
+count    123.0000
+mean      69.9726
+std        0.0370
+min       69.8824
+25%       69.9474
+50%       69.9811
+75%       70.0000
+max       70.0833
+
+=== PARTICIPANTS WITH MOST HIGH READINGS ===
+person_id  n_records  n_high  n_low  numeric_mean  manifest_mean  implied_high  implied_low
+     4276       2568    2258      0      372.4516       220.8178      200.0000          NaN
+     4295       2856    1703      0      304.0598       242.0105      200.0006          NaN
+     1318       2856    1688      0      313.5154       246.4237      200.0000          NaN
+     4395       2856    1585      0      366.5641       274.1257      200.0000          NaN
+     1154       2849    1449      0      340.5836       269.0825      199.9993          NaN
+     7678       2856    1426      0      287.2021       243.6618      199.9993          NaN
+     7186       2855    1359      0      338.2981       272.4673      200.0000          NaN
+     1027       2856    1250      0      345.0249       281.5515      200.0008          NaN
+     4402       2856    1206      0      280.8770       246.7255      200.0008          NaN
+     7222       2852    1158      0      257.6901       234.2665      200.0009          NaN
+     1486       2856    1151      0      335.7232       281.0256      200.0009          NaN
+     1610       2851    1100      0      352.2393       293.5012      200.0009          NaN
+     7145       2826    1078      0      326.3186       278.1338      200.0009          NaN
+     7477       2841    1076      2      261.4197       238.0232           NaN          NaN
+     7558       2856     984      0      317.7682       277.1926      200.0000          NaN
+     4109       2827     926      0      303.8659       269.8440      200.0000          NaN
+     1085       2845     890      0      285.9182       259.0404      200.0000          NaN
+     7669       2275     823     14      296.4312       260.1525           NaN          NaN
+     7237       2834     796      0      310.5765       279.5183      200.0000          NaN
+     4004       1706     793      0      327.0208       267.9777      200.0000          NaN
+
+=== PARTICIPANTS WITH MOST LOW READINGS ===
+person_id  n_records  n_high  n_low  numeric_mean  manifest_mean  implied_high  implied_low
+     1002       2844       0    545      127.4567       116.4462           NaN      70.0000
+     1324       1156       0    179       99.0676        94.5666           NaN      70.0000
+     7209       2490       0    110      109.3454       107.6072           NaN      70.0000
+     1354       2785       0    106      127.0900       124.9171           NaN      70.0000
+     7715       2646       6    103      107.9886       106.7184           NaN          NaN
+     7315       2520       0     89      102.6014       101.4500           NaN      70.0000
+     4241       1649       0     83      116.1003       113.7799           NaN      70.0000
+     7188       2593       0     83      102.5442       101.5025           NaN      70.0000
+     7525       2832       0     69      122.9743       121.6836           NaN      70.0000
+     1068       2854       0     66      104.6316       103.8308           NaN      70.0000
+     7548       2780       0     65      107.4652       106.5892           NaN      70.0000
+     4522       2758       0     64      102.9417       102.1773           NaN      70.0000
+     1552       2849       0     61      113.1657       112.2415           NaN      70.0000
+     7052         75       0     58       59.2353        67.5600           NaN      70.0000
+     7332       2843       0     58       97.8011        97.2339           NaN      70.0000
+     7786       2850       0     56      102.1704       101.5382           NaN      70.0000
+     7751       2310       0     55      109.1965       108.2632           NaN      70.0000
+     7436       2856       0     53      100.7849       100.2132           NaN      69.9811
+     1313       2801       0     48      126.5670       125.5976           NaN      70.0000
+     1408       2840       0     46      110.3780       109.7239           NaN      70.0000
+
+=== ENTIRELY CENSORED PARTICIPANTS ===
+person_id  n_records  n_high  n_low  numeric_mean  manifest_mean  implied_high  implied_low
+     1111         28       0     28           NaN           70.0           NaN         70.0
+
+=== CENSORING THRESHOLD SENSITIVITY ===
+Censoring > 0%: 495 participants
+Censoring > 1%: 124 participants
+Censoring > 5%: 51 participants
+Censoring > 10%: 40 participants
+Censoring > 20%: 25 participants
+Censoring > 30%: 22 participants
+Censoring > 50%: 8 participants
+Censoring > 75%: 4 participants
+Censoring > 90%: 2 participants

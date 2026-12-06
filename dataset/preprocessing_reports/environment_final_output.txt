@@ -1,0 +1,175 @@
+=== FINAL ENVIRONMENTAL FEATURE SELECTION ===
+Master cohort: 2280
+Full corrected features: 324
+Domain-informed candidates: 33
+Final retained features: 23
+Total removed features: 301
+Feature reduction: 92.9012%
+Final dataset shape: (2280, 24)
+Candidate highly correlated pairs: 21
+Remaining highly correlated pairs: 2
+
+=== FINAL RETAINED FEATURES ===
+env_lch2_day_mean_of_daily_sds
+env_lch2_night_mean_of_daily_sds
+env_lch10_day_mean_of_daily_means
+env_lch10_day_sd_of_daily_means
+env_lch10_night_mean_of_daily_means
+env_lch10_night_sd_of_daily_means
+env_pm2_5_full_mean_of_daily_means
+env_pm2_5_full_sd_of_daily_means
+env_temp_day_mean_of_daily_means
+env_temp_day_sd_of_daily_means
+env_temp_day_mean_of_daily_sds
+env_temp_night_mean_of_daily_means
+env_temp_night_sd_of_daily_means
+env_temp_night_mean_of_daily_sds
+env_hum_day_mean_of_daily_means
+env_hum_day_sd_of_daily_means
+env_hum_day_mean_of_daily_sds
+env_hum_night_mean_of_daily_means
+env_hum_night_mean_of_daily_sds
+env_voc_full_mean_of_daily_means
+env_voc_full_sd_of_daily_means
+env_voc_full_mean_of_daily_sds
+env_nox_full_mean_of_daily_means
+
+=== CANDIDATE FEATURE SELECTION DECISIONS ===
+                            feature decision                                                                       reason                     correlated_with  pearson  spearman  paired_n
+  env_lch10_day_mean_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+env_lch10_night_mean_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+ env_pm2_5_full_mean_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+   env_temp_day_mean_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+ env_temp_night_mean_of_daily_means retained Distinct measurement or day/night mean exposure retained despite correlation    env_temp_day_mean_of_daily_means 0.946526  0.942520    2033.0
+    env_hum_day_mean_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+  env_hum_night_mean_of_daily_means retained Distinct measurement or day/night mean exposure retained despite correlation     env_hum_day_mean_of_daily_means 0.976032  0.976656    2033.0
+   env_voc_full_mean_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+   env_nox_full_mean_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+   env_lch2_day_mean_of_daily_means  removed                    Highly correlated with a higher-priority retained feature   env_lch10_day_mean_of_daily_means 0.787355  0.942868    2034.0
+ env_lch2_night_mean_of_daily_means  removed                    Highly correlated with a higher-priority retained feature env_lch10_night_mean_of_daily_means 0.660875  0.923617    2040.0
+    env_lch10_day_sd_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+  env_lch10_night_sd_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+   env_pm2_5_full_sd_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+     env_temp_day_sd_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+   env_temp_night_sd_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+      env_hum_day_sd_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+    env_hum_night_sd_of_daily_means  removed                    Highly correlated with a higher-priority retained feature       env_hum_day_sd_of_daily_means 0.912581  0.887833    2033.0
+     env_voc_full_sd_of_daily_means retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+     env_nox_full_sd_of_daily_means  removed                    Highly correlated with a higher-priority retained feature    env_nox_full_mean_of_daily_means 0.911834  0.934027    2041.0
+     env_lch2_day_sd_of_daily_means  removed                    Highly correlated with a higher-priority retained feature     env_lch10_day_sd_of_daily_means 0.603175  0.911121    2034.0
+   env_lch2_night_sd_of_daily_means  removed                    Highly correlated with a higher-priority retained feature   env_lch10_night_sd_of_daily_means 0.703455  0.929421    2040.0
+    env_lch10_day_mean_of_daily_sds  removed                    Highly correlated with a higher-priority retained feature   env_lch10_day_mean_of_daily_means 0.901069  0.956289    2034.0
+  env_lch10_night_mean_of_daily_sds  removed                    Highly correlated with a higher-priority retained feature   env_lch10_night_sd_of_daily_means 0.705169  0.912196    2040.0
+   env_pm2_5_full_mean_of_daily_sds  removed                    Highly correlated with a higher-priority retained feature    env_pm2_5_full_sd_of_daily_means 0.855895  0.901965    2041.0
+     env_temp_day_mean_of_daily_sds retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+   env_temp_night_mean_of_daily_sds retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+      env_hum_day_mean_of_daily_sds retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+    env_hum_night_mean_of_daily_sds retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+     env_voc_full_mean_of_daily_sds retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+     env_nox_full_mean_of_daily_sds  removed                    Highly correlated with a higher-priority retained feature    env_nox_full_mean_of_daily_means 0.952414  0.976881    2041.0
+     env_lch2_day_mean_of_daily_sds retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+   env_lch2_night_mean_of_daily_sds retained                                No redundant higher-priority retained feature                                          NaN       NaN       NaN
+
+=== REMOVAL REASON SUMMARY ===
+reason
+Channel not selected in domain-informed reduced representation                198
+Recording period not selected in reduced representation                        58
+Equal-day-weighted mean preferred                                              11
+Separate within-day and between-day variability prioritised over pooled SD     11
+Mean exposure and variability prioritised over median                          10
+Highly correlated with a higher-priority retained feature                      10
+Near-constant feature                                                           3
+
+=== MEASUREMENT REPRESENTATION ===
+channel         measurement  retained_features  any_available  complete  missing_pct
+   lch2   Blue-region light                  2           2041      2033      10.6579
+  lch10     Broadband light                  4           2041      2033      10.6579
+  pm2_5               PM2.5                  2           2041      2041      10.4825
+   temp Ambient temperature                  6           2041      2033      10.6579
+    hum   Relative humidity                  5           2041      2033      10.6842
+    voc           VOC index                  3           2041      2041      10.4825
+    nox           NOx index                  1           2041      2041      10.4825
+
+=== AVAILABILITY COMPARISON ===
+          dataset  participants  features  any_available  complete  partial  none_available  missing_pct
+   full_corrected          2280       324           2041      2033        8             239      10.5994
+domain_candidates          2280        33           2041      2033        8             239      10.6100
+    final_reduced          2280        23           2041      2033        8             239      10.6178
+
+=== REMAINING HIGH CORRELATIONS ===
+                       feature_a                          feature_b  paired_n  pearson  spearman                  retention_reason
+ env_hum_day_mean_of_daily_means  env_hum_night_mean_of_daily_means      2033 0.976032  0.976656 Distinct day/night mean exposures
+env_temp_day_mean_of_daily_means env_temp_night_mean_of_daily_means      2033 0.946526  0.942520 Distinct day/night mean exposures
+
+=== FINAL FEATURE REGISTRY ===
+                            feature channel         measurement period           statistic               unit                             description                        channel_selection_reason  priority  nonmissing  missing_pct  unique_values       iqr  most_frequent_pct  near_constant  channel_priority  period_priority decision                                                                       reason                  correlated_with  pearson  spearman  paired_n
+     env_lch2_day_mean_of_daily_sds    lch2   Blue-region light    day   mean_of_daily_sds Relative intensity Average within-day exposure variability   Representative short-wavelength light channel         3        2034    10.789474           2034  0.014397           0.049164          False                 7                2 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+   env_lch2_night_mean_of_daily_sds    lch2   Blue-region light  night   mean_of_daily_sds Relative intensity Average within-day exposure variability   Representative short-wavelength light channel         3        2040    10.526316           2030  0.001548           0.539216          False                 7                3 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+  env_lch10_day_mean_of_daily_means   lch10     Broadband light    day mean_of_daily_means Relative intensity        Equal-day-weighted mean exposure         Representative unfiltered light channel         1        2034    10.789474           2034  0.115393           0.049164          False                 1                2 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+    env_lch10_day_sd_of_daily_means   lch10     Broadband light    day   sd_of_daily_means Relative intensity        Between-day exposure variability         Representative unfiltered light channel         2        2034    10.789474           2034  0.044009           0.049164          False                 1                2 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+env_lch10_night_mean_of_daily_means   lch10     Broadband light  night mean_of_daily_means Relative intensity        Equal-day-weighted mean exposure         Representative unfiltered light channel         1        2040    10.526316           2040  0.006913           0.049020          False                 1                3 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+  env_lch10_night_sd_of_daily_means   lch10     Broadband light  night   sd_of_daily_means Relative intensity        Between-day exposure variability         Representative unfiltered light channel         2        2040    10.526316           2040  0.005324           0.049020          False                 1                3 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+ env_pm2_5_full_mean_of_daily_means   pm2_5               PM2.5   full mean_of_daily_means              ug/m3        Equal-day-weighted mean exposure Representative fine particulate matter exposure         1        2041    10.482456           2041  6.044341           0.048996          False                 2                1 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+   env_pm2_5_full_sd_of_daily_means   pm2_5               PM2.5   full   sd_of_daily_means              ug/m3        Between-day exposure variability Representative fine particulate matter exposure         2        2041    10.482456           2041  5.266013           0.048996          False                 2                1 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+   env_temp_day_mean_of_daily_means    temp Ambient temperature    day mean_of_daily_means    degrees Celsius        Equal-day-weighted mean exposure      Distinct thermal environmental measurement         1        2034    10.789474           2034  2.987081           0.049164          False                 3                2 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+     env_temp_day_sd_of_daily_means    temp Ambient temperature    day   sd_of_daily_means    degrees Celsius        Between-day exposure variability      Distinct thermal environmental measurement         2        2034    10.789474           2034  0.538910           0.049164          False                 3                2 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+     env_temp_day_mean_of_daily_sds    temp Ambient temperature    day   mean_of_daily_sds    degrees Celsius Average within-day exposure variability      Distinct thermal environmental measurement         3        2034    10.789474           2034  0.539094           0.049164          False                 3                2 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+ env_temp_night_mean_of_daily_means    temp Ambient temperature  night mean_of_daily_means    degrees Celsius        Equal-day-weighted mean exposure      Distinct thermal environmental measurement         1        2040    10.526316           2040  3.281883           0.049020          False                 3                3 retained Distinct measurement or day/night mean exposure retained despite correlation env_temp_day_mean_of_daily_means 0.946526  0.942520    2033.0
+   env_temp_night_sd_of_daily_means    temp Ambient temperature  night   sd_of_daily_means    degrees Celsius        Between-day exposure variability      Distinct thermal environmental measurement         2        2040    10.526316           2040  0.539191           0.049020          False                 3                3 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+   env_temp_night_mean_of_daily_sds    temp Ambient temperature  night   mean_of_daily_sds    degrees Celsius Average within-day exposure variability      Distinct thermal environmental measurement         3        2040    10.526316           2040  0.389475           0.049020          False                 3                3 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+    env_hum_day_mean_of_daily_means     hum   Relative humidity    day mean_of_daily_means                  %        Equal-day-weighted mean exposure            Distinct indoor humidity measurement         1        2034    10.789474           2034  9.505825           0.049164          False                 4                2 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+      env_hum_day_sd_of_daily_means     hum   Relative humidity    day   sd_of_daily_means                  %        Between-day exposure variability            Distinct indoor humidity measurement         2        2034    10.789474           2034  1.987472           0.049164          False                 4                2 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+      env_hum_day_mean_of_daily_sds     hum   Relative humidity    day   mean_of_daily_sds                  % Average within-day exposure variability            Distinct indoor humidity measurement         3        2034    10.789474           2034  1.177048           0.049164          False                 4                2 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+  env_hum_night_mean_of_daily_means     hum   Relative humidity  night mean_of_daily_means                  %        Equal-day-weighted mean exposure            Distinct indoor humidity measurement         1        2040    10.526316           2040  9.672792           0.049020          False                 4                3 retained Distinct measurement or day/night mean exposure retained despite correlation  env_hum_day_mean_of_daily_means 0.976032  0.976656    2033.0
+    env_hum_night_mean_of_daily_sds     hum   Relative humidity  night   mean_of_daily_sds                  % Average within-day exposure variability            Distinct indoor humidity measurement         3        2040    10.526316           2040  0.837844           0.049020          False                 4                3 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+   env_voc_full_mean_of_daily_means     voc           VOC index   full mean_of_daily_means              Index        Equal-day-weighted mean exposure          Relative gaseous pollutant measurement         1        2041    10.482456           2041 18.705587           0.048996          False                 5                1 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+     env_voc_full_sd_of_daily_means     voc           VOC index   full   sd_of_daily_means              Index        Between-day exposure variability          Relative gaseous pollutant measurement         2        2041    10.482456           2041 15.820512           0.048996          False                 5                1 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+     env_voc_full_mean_of_daily_sds     voc           VOC index   full   mean_of_daily_sds              Index Average within-day exposure variability          Relative gaseous pollutant measurement         3        2041    10.482456           2041 30.391448           0.048996          False                 5                1 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+   env_nox_full_mean_of_daily_means     nox           NOx index   full mean_of_daily_means              Index        Equal-day-weighted mean exposure       Distinct nitrogen oxide index measurement         1        2041    10.482456           1982  0.288317           2.939735          False                 6                1 retained                                No redundant higher-priority retained feature                                       NaN       NaN       NaN
+
+=== FINAL FEATURE DISTRIBUTIONS ===
+                                      count        mean        std        min          1%          5%         25%         50%         75%         95%         99%         max  missing_pct  unique_values
+env_lch2_day_mean_of_daily_sds       2034.0    0.018166   0.036371   0.000010    0.000129    0.000515    0.002312    0.006462    0.016709    0.075992    0.214425    0.335790    10.789474           2034
+env_lch2_night_mean_of_daily_sds     2040.0    0.002499   0.007458   0.000000    0.000002    0.000031    0.000185    0.000538    0.001733    0.010839    0.034598    0.142209    10.526316           2030
+env_lch10_day_mean_of_daily_means    2034.0    0.107759   0.125391   0.000322    0.001407    0.005106    0.024955    0.062714    0.140348    0.374198    0.611825    0.829504    10.789474           2034
+env_lch10_day_sd_of_daily_means      2034.0    0.036986   0.040199   0.000070    0.000417    0.001901    0.008522    0.022980    0.052531    0.120680    0.176177    0.401060    10.789474           2034
+env_lch10_night_mean_of_daily_means  2040.0    0.011697   0.033829   0.000002    0.000046    0.000232    0.001075    0.002754    0.007988    0.049039    0.159229    0.632505    10.526316           2040
+env_lch10_night_sd_of_daily_means    2040.0    0.008319   0.022524   0.000000    0.000015    0.000087    0.000522    0.001680    0.005845    0.038158    0.100672    0.367430    10.526316           2040
+env_pm2_5_full_mean_of_daily_means   2041.0   12.348472  34.390936   0.000000    0.582516    1.056674    2.584601    4.596747    8.628942   41.801888  158.958724  695.730763    10.482456           2041
+env_pm2_5_full_sd_of_daily_means     2041.0    7.407150  15.307179   0.000000    0.213945    0.434985    1.261874    2.507352    6.527887   31.258145   75.685088  220.183789    10.482456           2041
+env_temp_day_mean_of_daily_means     2034.0   24.657416   2.354390  16.261526   19.092921   20.952180   23.146865   24.575194   26.133945   28.732564   30.530829   33.218665    10.789474           2034
+env_temp_day_sd_of_daily_means       2034.0    0.771846   0.476882   0.042856    0.121409    0.227630    0.443721    0.667447    0.982631    1.656772    2.544131    4.037421    10.789474           2034
+env_temp_day_mean_of_daily_sds       2034.0    0.817451   0.479916   0.086993    0.168833    0.268836    0.489027    0.719242    1.028121    1.669015    2.444561    6.897869    10.789474           2034
+env_temp_night_mean_of_daily_means   2040.0   24.196380   2.465581  14.800382   18.250771   20.294159   22.529260   24.097651   25.811143   28.391846   30.104468   32.470527    10.526316           2040
+env_temp_night_sd_of_daily_means     2040.0    0.764231   0.496753   0.055753    0.106694    0.197131    0.425503    0.651781    0.964694    1.736943    2.414196    4.792799    10.526316           2040
+env_temp_night_mean_of_daily_sds     2040.0    0.628968   0.330963   0.065113    0.131210    0.213027    0.401412    0.576789    0.790888    1.231752    1.671263    3.206149    10.526316           2040
+env_hum_day_mean_of_daily_means      2034.0   44.614654   6.799305  21.401520   29.675150   33.287218   39.778823   44.753160   49.284648   55.977761   59.303755   66.062030    10.789474           2034
+env_hum_day_sd_of_daily_means        2034.0    2.799835   1.709369   0.225350    0.607442    0.848710    1.573466    2.365620    3.560938    6.216189    8.185796   15.351591    10.789474           2034
+env_hum_day_mean_of_daily_sds        2034.0    1.918042   1.006992   0.378510    0.534358    0.760723    1.219231    1.686264    2.396279    3.814110    4.966943   14.202069    10.789474           2034
+env_hum_night_mean_of_daily_means    2040.0   44.991949   7.069420  21.788620   29.199435   33.254893   40.076255   44.967344   49.749047   56.681981   61.653668   69.016986    10.526316           2040
+env_hum_night_mean_of_daily_sds      2040.0    1.403160   0.723186   0.187481    0.424662    0.567088    0.887930    1.241855    1.725774    2.861802    3.809291    5.707744    10.526316           2040
+env_voc_full_mean_of_daily_means     2041.0  127.213884  13.528907  87.689529  101.149198  107.211854  117.298600  125.999331  136.004188  150.628136  162.564780  190.125114    10.482456           2041
+env_voc_full_sd_of_daily_means       2041.0   34.963230  11.372195   8.097285   11.702488   17.525681   26.781476   34.340595   42.601988   54.088251   63.577385   78.643975    10.482456           2041
+env_voc_full_mean_of_daily_sds       2041.0   77.633105  21.297584  22.843289   33.289526   43.833934   62.267889   76.719837   92.659337  112.979324  126.121769  146.158587    10.482456           2041
+env_nox_full_mean_of_daily_means     2041.0    1.330985   0.673940   1.000000    1.000000    1.003241    1.059877    1.153674    1.348194    2.178166    4.220741   11.833040    10.482456           1982
+
+=== VALIDATION ===
+Master cohort size: PASSED
+Participant uniqueness: PASSED
+Participant order: PASSED
+Feature uniqueness: PASSED
+Source feature equality: PASSED
+No infinite features: PASSED
+Complete selection registry: PASSED
+Near-constant feature screening: PASSED
+Residual correlation justification: PASSED
+Environmental category representation: PASSED
+
+=== METHODOLOGICAL NOTES ===
+Feature selection is exploratory and based on full-cohort descriptive correlations.
+Data-dependent feature selection must be reassessed using training data only.
+Light measurements represent relative sensor intensity, not calibrated lux or melanopic exposure.
+VOC and NOx measurements represent sensor indices, not absolute pollutant concentrations.
+Environmental recordings represent conditions at the sensor location, not direct personal exposure.
+No missing values were imputed.
+All 324 corrected features remain preserved in the full corrected dataset.

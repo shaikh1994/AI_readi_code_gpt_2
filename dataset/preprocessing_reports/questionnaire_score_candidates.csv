@@ -1,0 +1,8 @@
+feature,field_id,question,mapping_rows,form,field_type,mapping_status,dtype,nonmissing,missing,missing_pct,unique_values,most_frequent_value,most_frequent_pct,constant,near_constant
+"cestl, CESD-10 Score",cestl,CESD-10 Score,1,cesd10_survey,calc,matched,float64,2277,3,0.13157894736842105,29,3.0,11.506368028107158,False,False
+"dietscore, Diet score",dietscore,Diet score,1,dietary_survey,calc,matched,float64,2176,104,4.56140350877193,34,-13.0,11.029411764705882,False,False
+"paidscore, PAID score",paidscore,PAID score,1,paid5_dm_survey,calc,matched,float64,2229,51,2.236842105263158,21,0.0,33.37819650067295,False,False
+"sumrjceddur, How many total years have you used m",sumrjceddur,How many total years have you used m,2,substance_use_survey,dropdown,matched,float64,629,1651,72.41228070175438,50,1.0,22.575516693163753,False,False
+"susmkstoage, How many total years have you smoked",susmkstoage,How many total years have you smoked,4,substance_use_survey,dropdown,matched,float64,693,1587,69.60526315789474,59,20.0,8.802308802308803,False,False
+"suvptoage, How many total years have you vaped or",suvptoage,How many total years have you vaped or,2,substance_use_survey,dropdown,matched,float64,127,2153,94.4298245614035,13,1.0,49.60629921259843,False,False
+"suvptoyr, How many total years have you consumed ",suvptoyr,How many total years have you consumed,4,substance_use_survey,dropdown,matched,float64,1831,449,19.69298245614035,62,20.0,6.772255598033862,False,False

@@ -1,0 +1,178 @@
+feature,modality,missing_pct,unique_values,review_reasons
+acr,clinical_measurement,2.368421052631579,1933,Infinite values
+"cm_act, Have you taken acetaminophen medicines, s",clinical_observation,2.149122807017544,7,Possible special codes: verify definition
+"cm_ant, Have you taken antihistamines, such as co",clinical_observation,2.149122807017544,7,Possible special codes: verify definition
+"cm_asp, Have you taken aspirin in the past 2 week",clinical_observation,2.149122807017544,7,Possible special codes: verify definition
+"cm_dcg, Have you taken decongestants, such as col",clinical_observation,2.1052631578947367,7,Possible special codes: verify definition
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",clinical_observation,2.1929824561403506,7,Possible special codes: verify definition
+"eos_ds, Did the subject complete the study?",clinical_observation,0.3508771929824561,2,Dominant value >= 95%
+"fh_dm2pt, Were either of your parents diagnosed w",clinical_observation,0.0,4,Possible special codes: verify definition
+"fh_dm2sb, Has a sibling been diagnosed with Type ",clinical_observation,0.0,4,Possible special codes: verify definition
+"food_insecurity_change_diet_frequency, How often ",clinical_observation,92.14912280701755,5,Missingness >= 50%; Possible special codes: verify definition
+"mhoccur_ad, Dementia (Examples: Alzheimer's Disea",clinical_observation,0.0,3,Dominant value >= 95%; Possible special codes: verify definition
+"mhoccur_amd, Age-related macular degeneration (AM",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_ca, Cancer (any type)",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_circ, Circulation problems (Examples: art",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_clsh, High blood cholesterol",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_cns, Other neurological conditions",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_cogn, Mild cognitive impairment (known as",clinical_observation,0.0,3,Dominant value >= 95%; Possible special codes: verify definition
+"mhoccur_crt, Cataracts (in one or both eyes)",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_cvdot, Other heart issues (Examples: pace",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_ded, Dry eye (in one or both eyes)",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_ear, Hearing impairment",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_fall, Have you fallen in the last 12 mont",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_fallot, If so, how many times in the last",clinical_observation,83.90350877192982,12,Missingness >= 50%
+"mhoccur_gi, Digestive problems (Examples: stomach",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_glc, Glaucoma (in one or both eyes)",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_hbp, High blood pressure",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_lbp, Low blood pressure",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_mi, Heart attack",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_ms, Multiple sclerosis",clinical_observation,0.0,3,Dominant value >= 95%; Possible special codes: verify definition
+"mhoccur_oa, Osteoporosis",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_obs, Obesity",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_pd, Parkinson's disease",clinical_observation,0.0,3,Dominant value >= 95%; Possible special codes: verify definition
+"mhoccur_pdr, Diabetic retinopathy (in one or both",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_plm, Chronic pulmonary (lung) problems (E",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_ra, Arthritis (joint pain)",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_rnl, Kidney problems",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_rvo, Retinal vascular occlusion (""stroke ",clinical_observation,0.0,3,Dominant value >= 95%; Possible special codes: verify definition
+"mhoccur_strk, Stroke",clinical_observation,0.0,3,Dominant value >= 95%; Possible special codes: verify definition
+"mhoccur_ua, Urinary problems (Examples: urinary t",clinical_observation,0.0,3,Possible special codes: verify definition
+"mhoccur_yn, Have you been diagnosed with any cond",clinical_observation,0.043859649122807015,3,Possible special codes: verify definition
+"pdrx9, On a scale of 1-6, how stressful was this ",clinical_observation,47.76315789473684,7,Possible special codes: verify definition
+"pxahc1, About how long has it been since you last",clinical_observation,9.517543859649123,6,Dominant value >= 95%; Possible special codes: verify definition
+"pxahc10, During the past 12 months, was there any",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxahc2, Was this a wellness visit, physical, or g",clinical_observation,10.043859649122808,4,Possible special codes: verify definition
+"pxahc3, About how long has it been since you last",clinical_observation,88.64035087719299,8,Missingness >= 50%
+"pxahc4, Is there a place that you USUALLY go to i",clinical_observation,20.87719298245614,5,Possible special codes: verify definition
+"pxahc5, What kind of place is it/do you go to mos",clinical_observation,10.833333333333334,8,Possible special codes: verify definition
+"pxahc7, During the past 12 months, how many times",clinical_observation,9.517543859649123,6,Possible special codes: verify definition
+"pxahc8, During the past 12 months, have you been ",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxahc9, During the past 12 months, have you DELAY",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxdhc1, You are treated with less courtesy than o",clinical_observation,9.517543859649123,6,Possible special codes: verify definition
+"pxdhc2, You are treated with less respect than ot",clinical_observation,9.517543859649123,6,Possible special codes: verify definition
+"pxdhc3, You receive poorer service than others.",clinical_observation,9.517543859649123,6,Possible special codes: verify definition
+"pxdhc4, A doctor or nurse acts as if he or she th",clinical_observation,9.517543859649123,6,Possible special codes: verify definition
+"pxdhc5, A doctor or nurse acts as if he or she is",clinical_observation,9.517543859649123,5,Possible special codes: verify definition
+"pxdhc6, A doctor or nurse acts as if he or she is",clinical_observation,9.517543859649123,6,Possible special codes: verify definition
+"pxdhc7, You feel like a doctor or nurse is not li",clinical_observation,9.517543859649123,6,Possible special codes: verify definition
+"pxed1, What is the highest grade or level of scho",clinical_observation,9.517543859649123,19,Possible special codes: verify definition
+"pxep1, Is English your first language?",clinical_observation,9.517543859649123,3,Possible special codes: verify definition
+"pxep2, Do you speak another language at home?",clinical_observation,81.1842105263158,2,Missingness >= 50%
+"pxep3, Since you speak a language other than Engl",clinical_observation,85.43859649122807,5,Missingness >= 50%
+"pxfi1, The first statement is, ""The food that (I/",clinical_observation,0.0,5,Possible special codes: verify definition
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",clinical_observation,0.0,5,Possible special codes: verify definition
+"pxfi3, In the last year, did you and/or other adu",clinical_observation,0.0,4,Possible special codes: verify definition
+"pxfi4, In the last 12 months, did you ever eat le",clinical_observation,0.0,4,Possible special codes: verify definition
+"pxfi5, In the last 12 months, were you ever hungr",clinical_observation,0.0,4,Possible special codes: verify definition
+"pxhi1, What is your living situation today?",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxhi2, Think about the place you live. Do you hav",clinical_observation,9.517543859649123,9,Possible special codes: verify definition
+"pxhic1, Insurance through a current or former emp",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxhic2, Insurance purchased directly from an insu",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxhic3, Medicare, for people 65 and older, or peo",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxhic5, TRICARE or other military health care, in",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxhic7, Any other type of health insurance covera",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxji1, Thinking about the next 12 months, how lik",clinical_observation,9.517543859649123,8,Possible special codes: verify definition
+"pxji2, About how easy would it be for you to find",clinical_observation,9.517543859649123,6,Possible special codes: verify definition
+"pxne1, What is the main type of housing in your n",clinical_observation,5.526315789473684,7,Possible special codes: verify definition
+"pxne10, There are many interesting things to look",clinical_observation,5.526315789473684,6,Possible special codes: verify definition
+"pxne11, How many motor vehicles in working order ",clinical_observation,5.526315789473684,9,Possible special codes: verify definition
+"pxne12, There are many four-way intersections in ",clinical_observation,5.526315789473684,7,Possible special codes: verify definition
+"pxne13, The sidewalks in my neighborhood are well",clinical_observation,5.526315789473684,6,Possible special codes: verify definition
+"pxne14, Places for bicycling (such as bike paths)",clinical_observation,5.526315789473684,6,Possible special codes: verify definition
+"pxne15, There is so much traffic on the streets t",clinical_observation,5.526315789473684,6,Possible special codes: verify definition
+"pxne16, The crime rate in my neighborhood makes i",clinical_observation,5.526315789473684,6,Possible special codes: verify definition
+"pxne17, There are many places to go within easy w",clinical_observation,5.526315789473684,6,Possible special codes: verify definition
+"pxne2, Many shops, stores, markets or other place",clinical_observation,5.526315789473684,6,Possible special codes: verify definition
+"pxne3, It is within a 10-15 minute walk to a tran",clinical_observation,5.526315789473684,6,Possible special codes: verify definition
+"pxne4, There are sidewalks on most of the streets",clinical_observation,5.526315789473684,7,Possible special codes: verify definition
+"pxne5, There are facilities to bicycle in or near",clinical_observation,5.526315789473684,7,Possible special codes: verify definition
+"pxne6, My neighborhood has several free or low co",clinical_observation,5.526315789473684,6,Possible special codes: verify definition
+"pxne7, The crime rate in my neighborhood makes it",clinical_observation,5.526315789473684,6,Possible special codes: verify definition
+"pxne8, There is so much traffic on the streets th",clinical_observation,5.526315789473684,7,Possible special codes: verify definition
+"pxne9, I see many people being physically active ",clinical_observation,5.526315789473684,6,Possible special codes: verify definition
+"pxpa1, In the last 12 months, have you delayed ge",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxpa2, Did any other person in your household del",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxpa3, In the last 12 months, was there any time ",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxpa4, In the last 12 months, was there any time ",clinical_observation,9.517543859649123,4,Possible special codes: verify definition
+"pxrd1, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd10, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd11, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd12, On a scale of 1-6, how stressful was this",clinical_observation,44.86842105263158,7,Possible special codes: verify definition
+"pxrd13, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd14, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd15, On a scale of 1-6, how stressful was this",clinical_observation,39.078947368421055,7,Possible special codes: verify definition
+"pxrd16, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd17, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd18, On a scale of 1-6, how stressful was this",clinical_observation,65.26315789473685,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd19, How often in the past year?",clinical_observation,0.043859649122807015,7,Possible special codes: verify definition
+"pxrd2, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd20, How often in your entire life?",clinical_observation,0.043859649122807015,7,Possible special codes: verify definition
+"pxrd21, On a scale of 1-6, how stressful was this",clinical_observation,62.58771929824562,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd22, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd23, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd24, On a scale of 1-6, how stressful was this",clinical_observation,63.7280701754386,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd25, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd26, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd27, On a scale of 1-6, how stressful was this",clinical_observation,65.35087719298247,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd28, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd29, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd3, On a scale of 1-6, how stressful was this ",clinical_observation,52.017543859649116,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd30, On a scale of 1-6, how stressful was this",clinical_observation,74.95614035087719,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd31, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd32, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd33, On a scale of 1-6, how stressful was this",clinical_observation,57.45614035087719,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd34, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd35, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd36, On a scale of 1-6, how stressful was this",clinical_observation,51.271929824561404,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd37, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd38, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd39, On a scale of 1-6, how stressful was this",clinical_observation,52.89473684210526,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd4, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd40, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd41, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd42, On a scale of 1-6, how stressful was this",clinical_observation,77.45614035087719,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd43, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd44, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd45, On a scale of 1-6, how stressful was this",clinical_observation,54.21052631578947,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd46, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd47, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd48, On a scale of 1-6, how stressful was this",clinical_observation,70.5701754385965,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd49, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd5, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd50, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd51, On a scale of 1-6, how stressful was this",clinical_observation,67.98245614035088,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd52, In the Past Year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd53, In your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd54, On a scale of 1-6, how stressful was this",clinical_observation,68.11403508771929,7,Missingness >= 50%; Possible special codes: verify definition
+"pxrd6, On a scale of 1-6, how stressful was this ",clinical_observation,48.55263157894737,7,Possible special codes: verify definition
+"pxrd7, How often in the past year?",clinical_observation,0.0,7,Possible special codes: verify definition
+"pxrd8, How often in your entire life?",clinical_observation,0.0,7,Possible special codes: verify definition
+"sualcage, At what age did you start drinking alco",clinical_observation,19.69298245614035,47,Possible special codes: verify definition
+"sualcdrv, Do you drive after having a drink, even",clinical_observation,36.35964912280702,6,Possible special codes: verify definition
+"sualckncf, Have you ever consumed alcohol?",clinical_observation,0.0,3,Possible special codes: verify definition
+"subrdosfr, During the average week, how many 12 o",clinical_observation,56.09649122807018,23,Missingness >= 50%; Possible special codes: verify definition
+"subrkncf, Have you had any beer or ale in the pas",clinical_observation,19.69298245614035,3,Possible special codes: verify definition
+"sulqdosfr, During the average week, how many 1.5 ",clinical_observation,50.0,19,Missingness >= 50%; Possible special codes: verify definition
+"sulqkncf, Have you had any liquor in the past yea",clinical_observation,19.69298245614035,3,Possible special codes: verify definition
+"sumrjcdur, Do you use marijuana now?",clinical_observation,72.41228070175438,3,Missingness >= 50%; Possible special codes: verify definition
+"sumrjceddur, How many total years have you used m",clinical_observation,72.41228070175438,50,Missingness >= 50%; Possible special codes: verify definition
+"sumrjfr, When you used marijuana, approximately h",clinical_observation,72.45614035087719,8,Missingness >= 50%; Possible special codes: verify definition
+"sumrjkncf, Have you ever used marijuana (cannabis",clinical_observation,35.04385964912281,3,Possible special codes: verify definition
+"sumrjstage, At what age did you start using marij",clinical_observation,72.41228070175438,53,Missingness >= 50%; Possible special codes: verify definition
+"sumrjtrt, In what form do you usually use marijua",clinical_observation,72.41228070175438,4,Missingness >= 50%; Possible special codes: verify definition
+"susmkcdur, Do you smoke now?",clinical_observation,69.60526315789474,3,Missingness >= 50%; Possible special codes: verify definition
+"susmkdosfr, On average how many cigarettes do/did",clinical_observation,69.56140350877193,24,Missingness >= 50%; Possible special codes: verify definition
+"susmkncf, Have you smoked at least 100 cigarettes",clinical_observation,0.0,3,Possible special codes: verify definition
+"susmkstaage, At what age did you start smoking? (",clinical_observation,69.56140350877193,37,Missingness >= 50%; Possible special codes: verify definition
+"susmkstoage, How many total years have you smoked",clinical_observation,69.60526315789474,59,Missingness >= 50%; Possible special codes: verify definition
+"suvpcdur, Do you vape or use e-cigarettes now?",clinical_observation,94.4298245614035,3,Missingness >= 50%; Possible special codes: verify definition
+"suvpdosfr, When you vaped or used e-cigarettes, a",clinical_observation,94.4298245614035,8,Missingness >= 50%; Possible special codes: verify definition
+"suvpkncf1, Have you ever vaped or used e-cigarett",clinical_observation,0.0,3,Possible special codes: verify definition
+"suvpstage, At what age did you start vaping or us",clinical_observation,94.4298245614035,37,Missingness >= 50%
+"suvptoage, How many total years have you vaped or",clinical_observation,94.4298245614035,13,Missingness >= 50%; Possible special codes: verify definition
+"suvptoyr, How many total years have you consumed ",clinical_observation,19.69298245614035,62,Possible special codes: verify definition
+"suwndosfr, During the average week, how many 5 oz",clinical_observation,47.32456140350877,20,Possible special codes: verify definition
+"suwnkncf, Have you had any wine in the past year?",clinical_observation,19.69298245614035,3,Possible special codes: verify definition
+test_upload_date,clinical_observation,0.6578947368421052,1,Constant or entirely missing

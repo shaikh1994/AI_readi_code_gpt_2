@@ -1,0 +1,230 @@
+feature,field_id,original_value,corrected_value,affected_cells,reason,evidence
+"cl_maristat, Marital Status",cl_maristat,777.0,,8,Previously verified special response,Cell 3B field-specific OMOP audit
+"cm_act, Have you taken acetaminophen medicines, s",cm_act,99.0,,11,Previously verified special response,Cell 3B field-specific OMOP audit
+"cm_act, Have you taken acetaminophen medicines, s",cm_act,777.0,,3,Previously verified special response,Cell 3B field-specific OMOP audit
+"cm_ant, Have you taken antihistamines, such as co",cm_ant,99.0,,11,Previously verified special response,Cell 3B field-specific OMOP audit
+"cm_ant, Have you taken antihistamines, such as co",cm_ant,777.0,,1,Previously verified special response,Cell 3B field-specific OMOP audit
+"cm_asp, Have you taken aspirin in the past 2 week",cm_asp,777.0,,2,Previously verified special response,Cell 3B field-specific OMOP audit
+"cm_asp, Have you taken aspirin in the past 2 week",cm_asp,99.0,,1,Previously verified special response,Cell 3B field-specific OMOP audit
+"cm_dcg, Have you taken decongestants, such as col",cm_dcg,99.0,,14,Previously verified special response,Cell 3B field-specific OMOP audit
+"cm_dcg, Have you taken decongestants, such as col",cm_dcg,777.0,,3,Previously verified special response,Cell 3B field-specific OMOP audit
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",cm_ibp,99.0,,14,Previously verified special response,Cell 3B field-specific OMOP audit
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",cm_ibp,777.0,,1,Previously verified special response,Cell 3B field-specific OMOP audit
+"cm_slp, Have you taken sleeping pills in the past",cm_slp,99.0,,3,Previously verified special response,Cell 3B field-specific OMOP audit
+"dri2, About how many miles did you personally dri",dri2,99.0,,6,Previously verified special response,Cell 3B field-specific OMOP audit
+"fh_dm2pt, Were either of your parents diagnosed w",fh_dm2pt,555.0,,214,Previously verified special response,Cell 3B field-specific OMOP audit
+"fh_dm2pt, Were either of your parents diagnosed w",fh_dm2pt,777.0,,2,Previously verified special response,Cell 3B field-specific OMOP audit
+"fh_dm2sb, Has a sibling been diagnosed with Type ",fh_dm2sb,555.0,,235,Previously verified special response,Cell 3B field-specific OMOP audit
+"fh_dm2sb, Has a sibling been diagnosed with Type ",fh_dm2sb,777.0,,2,Previously verified special response,Cell 3B field-specific OMOP audit
+"food_insecurity_change_diet_frequency, How often ",food_insecurity_change_diet_frequency,555.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"food_insecurity_change_diet_frequency, How often ",food_insecurity_change_diet_frequency,777.0,,2,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_ad, Dementia (Examples: Alzheimer's Disea",mhoccur_ad,777.0,,4,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_amd, Age-related macular degeneration (AM",mhoccur_amd,777.0,,29,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_ca, Cancer (any type)",mhoccur_ca,777.0,,8,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_circ, Circulation problems (Examples: art",mhoccur_circ,777.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_clsh, High blood cholesterol",mhoccur_clsh,777.0,,19,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_cns, Other neurological conditions",mhoccur_cns,777.0,,23,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_cogn, Mild cognitive impairment (known as",mhoccur_cogn,777.0,,15,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_crt, Cataracts (in one or both eyes)",mhoccur_crt,777.0,,18,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_cvdot, Other heart issues (Examples: pace",mhoccur_cvdot,777.0,,6,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_ded, Dry eye (in one or both eyes)",mhoccur_ded,777.0,,9,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_ear, Hearing impairment",mhoccur_ear,777.0,,9,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_fall, Have you fallen in the last 12 mont",mhoccur_fall,777.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_gi, Digestive problems (Examples: stomach",mhoccur_gi,777.0,,11,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_glc, Glaucoma (in one or both eyes)",mhoccur_glc,777.0,,18,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_hbp, High blood pressure",mhoccur_hbp,777.0,,6,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_lbp, Low blood pressure",mhoccur_lbp,777.0,,7,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_mi, Heart attack",mhoccur_mi,777.0,,4,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_ms, Multiple sclerosis",mhoccur_ms,777.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_oa, Osteoporosis",mhoccur_oa,777.0,,14,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_obs, Obesity",mhoccur_obs,777.0,,34,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_pd, Parkinson's disease",mhoccur_pd,777.0,,6,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_pdr, Diabetic retinopathy (in one or both",mhoccur_pdr,777.0,,14,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_plm, Chronic pulmonary (lung) problems (E",mhoccur_plm,777.0,,8,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_ra, Arthritis (joint pain)",mhoccur_ra,777.0,,11,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_rnl, Kidney problems",mhoccur_rnl,777.0,,11,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_rvo, Retinal vascular occlusion (""stroke ",mhoccur_rvo,777.0,,17,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_strk, Stroke",mhoccur_strk,777.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_ua, Urinary problems (Examples: urinary t",mhoccur_ua,777.0,,9,Previously verified special response,Cell 3B field-specific OMOP audit
+"mhoccur_yn, Have you been diagnosed with any cond",mhoccur_yn,777.0,,29,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc1, About how long has it been since you last",pxahc1,777.0,,2,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc10, During the past 12 months, was there any",pxahc10,777.0,,10,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc10, During the past 12 months, was there any",pxahc10,555.0,,7,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc2, Was this a wellness visit, physical, or g",pxahc2,555.0,,9,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc2, Was this a wellness visit, physical, or g",pxahc2,777.0,,3,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc3, About how long has it been since you last",pxahc3,555.0,,3,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc4, Is there a place that you USUALLY go to i",pxahc4,555.0,,11,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc4, Is there a place that you USUALLY go to i",pxahc4,777.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc5, What kind of place is it/do you go to mos",pxahc5,777.0,,6,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc5, What kind of place is it/do you go to mos",pxahc5,555.0,,1,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc7, During the past 12 months, how many times",pxahc7,777.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc7, During the past 12 months, how many times",pxahc7,555.0,,3,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc8, During the past 12 months, have you been ",pxahc8,777.0,,2,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc8, During the past 12 months, have you been ",pxahc8,555.0,,2,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc9, During the past 12 months, have you DELAY",pxahc9,777.0,,7,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxahc9, During the past 12 months, have you DELAY",pxahc9,555.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxdhc1, You are treated with less courtesy than o",pxdhc1,777.0,,13,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxdhc2, You are treated with less respect than ot",pxdhc2,777.0,,14,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxdhc3, You receive poorer service than others.",pxdhc3,777.0,,18,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxdhc4, A doctor or nurse acts as if he or she th",pxdhc4,777.0,,16,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxdhc5, A doctor or nurse acts as if he or she is",pxdhc5,777.0,,7,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxdhc6, A doctor or nurse acts as if he or she is",pxdhc6,777.0,,13,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxdhc7, You feel like a doctor or nurse is not li",pxdhc7,777.0,,7,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxed1, What is the highest grade or level of scho",pxed1,777.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxep1, Is English your first language?",pxep1,777.0,,6,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxep3, Since you speak a language other than Engl",pxep3,555.0,,1,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxfi1, The first statement is, ""The food that (I/",pxfi1,555.0,,21,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxfi1, The first statement is, ""The food that (I/",pxfi1,777.0,,17,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",pxfi2,555.0,,21,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",pxfi2,777.0,,14,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxfi3, In the last year, did you and/or other adu",pxfi3,555.0,,21,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxfi3, In the last year, did you and/or other adu",pxfi3,777.0,,16,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxfi4, In the last 12 months, did you ever eat le",pxfi4,777.0,,21,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxfi4, In the last 12 months, did you ever eat le",pxfi4,555.0,,16,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxfi5, In the last 12 months, were you ever hungr",pxfi5,777.0,,16,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxfi5, In the last 12 months, were you ever hungr",pxfi5,555.0,,10,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhi1, What is your living situation today?",pxhi1,777.0,,10,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhi2, Think about the place you live. Do you hav",pxhi2,777.0,,10,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhic1, Insurance through a current or former emp",pxhic1,999.0,,74,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhic1, Insurance through a current or former emp",pxhic1,777.0,,39,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhic2, Insurance purchased directly from an insu",pxhic2,999.0,,154,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhic2, Insurance purchased directly from an insu",pxhic2,777.0,,41,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhic3, Medicare, for people 65 and older, or peo",pxhic3,999.0,,86,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhic3, Medicare, for people 65 and older, or peo",pxhic3,777.0,,30,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",pxhic4,999.0,,109,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",pxhic4,777.0,,25,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhic5, TRICARE or other military health care, in",pxhic5,999.0,,84,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhic5, TRICARE or other military health care, in",pxhic5,777.0,,30,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhic7, Any other type of health insurance covera",pxhic7,999.0,,132,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxhic7, Any other type of health insurance covera",pxhic7,777.0,,29,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxji1, Thinking about the next 12 months, how lik",pxji1,0.0,,995,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxji1, Thinking about the next 12 months, how lik",pxji1,555.0,,109,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxji1, Thinking about the next 12 months, how lik",pxji1,777.0,,26,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxji2, About how easy would it be for you to find",pxji2,0.0,,894,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxji2, About how easy would it be for you to find",pxji2,555.0,,263,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxji2, About how easy would it be for you to find",pxji2,777.0,,22,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne1, What is the main type of housing in your n",pxne1,555.0,,18,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne1, What is the main type of housing in your n",pxne1,777.0,,9,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne10, There are many interesting things to look",pxne10,555.0,,37,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne10, There are many interesting things to look",pxne10,777.0,,6,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne11, How many motor vehicles in working order ",pxne11,555.0,,10,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne11, How many motor vehicles in working order ",pxne11,777.0,,7,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne12, There are many four-way intersections in ",pxne12,555.0,,35,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne12, There are many four-way intersections in ",pxne12,777.0,,4,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne13, The sidewalks in my neighborhood are well",pxne13,555.0,,64,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne13, The sidewalks in my neighborhood are well",pxne13,777.0,,19,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne14, Places for bicycling (such as bike paths)",pxne14,555.0,,213,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne14, Places for bicycling (such as bike paths)",pxne14,777.0,,20,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne15, There is so much traffic on the streets t",pxne15,555.0,,146,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne15, There is so much traffic on the streets t",pxne15,777.0,,10,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne16, The crime rate in my neighborhood makes i",pxne16,555.0,,55,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne16, The crime rate in my neighborhood makes i",pxne16,777.0,,10,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne17, There are many places to go within easy w",pxne17,555.0,,15,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne17, There are many places to go within easy w",pxne17,777.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne2, Many shops, stores, markets or other place",pxne2,555.0,,13,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne2, Many shops, stores, markets or other place",pxne2,777.0,,6,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne3, It is within a 10-15 minute walk to a tran",pxne3,555.0,,110,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne3, It is within a 10-15 minute walk to a tran",pxne3,777.0,,11,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne4, There are sidewalks on most of the streets",pxne4,88.0,,55,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne4, There are sidewalks on most of the streets",pxne4,555.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne4, There are sidewalks on most of the streets",pxne4,777.0,,2,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne5, There are facilities to bicycle in or near",pxne5,88.0,,61,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne5, There are facilities to bicycle in or near",pxne5,555.0,,32,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne5, There are facilities to bicycle in or near",pxne5,777.0,,3,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne6, My neighborhood has several free or low co",pxne6,555.0,,47,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne6, My neighborhood has several free or low co",pxne6,777.0,,9,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne7, The crime rate in my neighborhood makes it",pxne7,555.0,,86,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne7, The crime rate in my neighborhood makes it",pxne7,777.0,,7,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne8, There is so much traffic on the streets th",pxne8,555.0,,16,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne8, There is so much traffic on the streets th",pxne8,777.0,,4,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxpa1, In the last 12 months, have you delayed ge",pxpa1,777.0,,9,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxpa1, In the last 12 months, have you delayed ge",pxpa1,555.0,,6,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxpa2, Did any other person in your household del",pxpa2,555.0,,34,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxpa2, Did any other person in your household del",pxpa2,777.0,,10,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxpa3, In the last 12 months, was there any time ",pxpa3,777.0,,16,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxpa3, In the last 12 months, was there any time ",pxpa3,555.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxpa4, In the last 12 months, was there any time ",pxpa4,555.0,,33,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxpa4, In the last 12 months, was there any time ",pxpa4,777.0,,20,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd1, How often in the past year?",pxrd1,777.0,,64,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd10, How often in the past year?",pxrd10,777.0,,42,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd11, How often in your entire life?",pxrd11,777.0,,40,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd12, On a scale of 1-6, how stressful was this",pxrd12,777.0,,3,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd13, How often in the past year?",pxrd13,777.0,,34,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd14, How often in your entire life?",pxrd14,777.0,,37,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd15, On a scale of 1-6, how stressful was this",pxrd15,777.0,,7,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd16, How often in the past year?",pxrd16,777.0,,35,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd17, How often in your entire life?",pxrd17,777.0,,39,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd18, On a scale of 1-6, how stressful was this",pxrd18,777.0,,4,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd19, How often in the past year?",pxrd19,777.0,,35,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd2, How often in your entire life?",pxrd2,777.0,,34,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd20, How often in your entire life?",pxrd20,777.0,,39,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd21, On a scale of 1-6, how stressful was this",pxrd21,777.0,,4,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd22, How often in the past year?",pxrd22,777.0,,40,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd23, How often in your entire life?",pxrd23,777.0,,41,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd24, On a scale of 1-6, how stressful was this",pxrd24,777.0,,6,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd25, How often in the past year?",pxrd25,777.0,,39,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd26, How often in your entire life?",pxrd26,777.0,,36,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd27, On a scale of 1-6, how stressful was this",pxrd27,777.0,,4,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd28, How often in the past year?",pxrd28,777.0,,30,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd29, How often in your entire life?",pxrd29,777.0,,29,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd3, On a scale of 1-6, how stressful was this ",pxrd3,777.0,,9,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd30, On a scale of 1-6, how stressful was this",pxrd30,777.0,,2,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd31, How often in the past year?",pxrd31,777.0,,36,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd32, How often in your entire life?",pxrd32,777.0,,39,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd33, On a scale of 1-6, how stressful was this",pxrd33,777.0,,9,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd34, How often in the past year?",pxrd34,777.0,,38,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd35, How often in your entire life?",pxrd35,777.0,,44,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd36, On a scale of 1-6, how stressful was this",pxrd36,777.0,,4,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd37, How often in the past year?",pxrd37,777.0,,37,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd38, How often in your entire life?",pxrd38,777.0,,43,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd39, On a scale of 1-6, how stressful was this",pxrd39,777.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd4, How often in the past year?",pxrd4,777.0,,54,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd40, How often in the past year?",pxrd40,777.0,,33,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd41, How often in your entire life?",pxrd41,777.0,,32,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd42, On a scale of 1-6, how stressful was this",pxrd42,777.0,,4,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd43, How often in the past year?",pxrd43,777.0,,42,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd44, How often in your entire life?",pxrd44,777.0,,45,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd45, On a scale of 1-6, how stressful was this",pxrd45,777.0,,5,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd46, How often in the past year?",pxrd46,777.0,,36,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd47, How often in your entire life?",pxrd47,777.0,,39,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd48, On a scale of 1-6, how stressful was this",pxrd48,777.0,,4,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd49, How often in the past year?",pxrd49,777.0,,34,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd5, How often in your entire life?",pxrd5,777.0,,42,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd50, How often in your entire life?",pxrd50,777.0,,42,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd51, On a scale of 1-6, how stressful was this",pxrd51,777.0,,3,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd52, In the Past Year?",pxrd52,777.0,,141,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd53, In your entire life?",pxrd53,777.0,,139,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd54, On a scale of 1-6, how stressful was this",pxrd54,777.0,,9,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd6, On a scale of 1-6, how stressful was this ",pxrd6,777.0,,7,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd7, How often in the past year?",pxrd7,777.0,,50,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxrd8, How often in your entire life?",pxrd8,777.0,,42,Previously verified special response,Cell 3B field-specific OMOP audit
+"sualcage, At what age did you start drinking alco",sualcage,999.0,,3,Previously verified special response,Cell 3B field-specific OMOP audit
+"sualcdrv, Do you drive after having a drink, even",sualcdrv,777.0,,16,Previously verified special response,Cell 3B field-specific OMOP audit
+"sualckncf, Have you ever consumed alcohol?",sualckncf,777.0,,19,Previously verified special response,Cell 3B field-specific OMOP audit
+"subrdosfr, During the average week, how many 12 o",subrdosfr,999.0,,1,Previously verified special response,Cell 3B field-specific OMOP audit
+"subrkncf, Have you had any beer or ale in the pas",subrkncf,777.0,,2,Previously verified special response,Cell 3B field-specific OMOP audit
+"sulqdosfr, During the average week, how many 1.5 ",sulqdosfr,777.0,,2,Previously verified special response,Cell 3B field-specific OMOP audit
+"sulqkncf, Have you had any liquor in the past yea",sulqkncf,777.0,,3,Previously verified special response,Cell 3B field-specific OMOP audit
+"susmkcdur, Do you smoke now?",susmkcdur,777.0,,4,Previously verified special response,Cell 3B field-specific OMOP audit
+"susmkdosfr, On average how many cigarettes do/did",susmkdosfr,999.0,,4,Previously verified special response,Cell 3B field-specific OMOP audit
+"susmkncf, Have you smoked at least 100 cigarettes",susmkncf,777.0,,15,Previously verified special response,Cell 3B field-specific OMOP audit
+"susmkstaage, At what age did you start smoking? (",susmkstaage,999.0,,1,Previously verified special response,Cell 3B field-specific OMOP audit
+"susmkstoage, How many total years have you smoked",susmkstoage,999.0,,8,Previously verified special response,Cell 3B field-specific OMOP audit
+"suvpkncf1, Have you ever vaped or used e-cigarett",suvpkncf1,777.0,,3,Previously verified special response,Cell 3B field-specific OMOP audit
+"suvptoyr, How many total years have you consumed ",suvptoyr,999.0,,8,Previously verified special response,Cell 3B field-specific OMOP audit
+"suwndosfr, During the average week, how many 5 oz",suwndosfr,777.0,,1,Previously verified special response,Cell 3B field-specific OMOP audit
+"suwnkncf, Have you had any wine in the past year?",suwnkncf,777.0,,2,Previously verified special response,Cell 3B field-specific OMOP audit
+"pxne8, There is so much traffic on the streets th",pxne8,88,,9,Structural non-applicability,Exact OMOP definition
+"pxne12, There are many four-way intersections in ",pxne12,88,,12,Structural non-applicability,Exact OMOP definition
+"pxne9, I see many people being physically active ",pxne9,555,,27,Probable uncertain response,Inferred from related questionnaire coding
+"pxne9, I see many people being physically active ",pxne9,777,,5,Probable declined response,Inferred from related questionnaire coding
+"pdrx9, On a scale of 1-6, how stressful was this ",pdrx9,777,,6,Probable declined response,Outside substantive 1-6 response scale
+"sumrjkncf, Have you ever used marijuana (cannabis",sumrjkncf,777,,23,Probable declined response,Inferred substance-use coding
+"sumrjcdur, Do you use marijuana now?",sumrjcdur,777,,5,Probable declined response,Inferred substance-use coding
+"sumrjceddur, How many total years have you used m",sumrjceddur,999,,11,Probable uncertain response,Outside substantive duration codes
+"sumrjfr, When you used marijuana, approximately h",sumrjfr,777,,42,Probable declined response,Inferred substance-use coding
+"sumrjstage, At what age did you start using marij",sumrjstage,999,,1,Probable uncertain response,Outside plausible starting age
+"sumrjtrt, In what form do you usually use marijua",sumrjtrt,777,,17,Probable declined response,Inferred substance-use coding
+"suvpcdur, Do you vape or use e-cigarettes now?",suvpcdur,777,,6,Probable declined response,Outside substantive binary response codes
+"suvpdosfr, When you vaped or used e-cigarettes, a",suvpdosfr,999,,9,Probable uncertain response,Inferred substance-use coding
+"suvptoage, How many total years have you vaped or",suvptoage,999,,3,Probable uncertain response,Outside substantive duration codes

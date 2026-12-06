@@ -1,0 +1,1119 @@
+
+======================================================================
+CELL 2
+======================================================================
+# =====================================================
+# Block 1: Setup
+# =====================================================
+import json
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from pathlib import Path
+import os
+
+PATIENT_ID = 1023
+BASE = Path('dataset/wearable_activity_monitor')
+
+# Site -> timezone lookup
+participants = pd.read_csv('dataset/participants.tsv', sep='\t')
+# participants = pd.read_csv('dataset/wearable_activity_monitor/manifest.tsv', sep='\t')
+site = participants.loc[participants['person_id'] == PATIENT_ID,
+                       'clinical_site'].iloc[0]
+site_to_tz = {'UW': 'America/Los_Angeles',
+              'UCSD': 'America/Los_Angeles',
+              'UAB': 'America/Chicago'}
+local_tz = site_to_tz[site]
+print(f"Patient {PATIENT_ID}: site={site}, local_tz={local_tz}")
+
+# File paths for all seven streams
+files = {
+    'heart_rate':       BASE / f'heart_rate/garmin_vivosmart5/{PATIENT_ID}/{PATIENT_ID}_heartrate.json',
+    'oxygen_sat':       BASE / f'oxygen_saturation/garmin_vivosmart5/{PATIENT_ID}/{PATIENT_ID}_oxygensaturation.json',
+    'respiratory_rate': BASE / f'respiratory_rate/garmin_vivosmart5/{PATIENT_ID}/{PATIENT_ID}_respiratoryrate.json',
+    'stress':           BASE / f'stress/garmin_vivosmart5/{PATIENT_ID}/{PATIENT_ID}_stress.json',
+    'calorie':          BASE / f'physical_activity_calorie/garmin_vivosmart5/{PATIENT_ID}/{PATIENT_ID}_calorie.json',
+    'activity':         BASE / f'physical_activity/garmin_vivosmart5/{PATIENT_ID}/{PATIENT_ID}_activity.json',
+    'sleep':            BASE / f'sleep/garmin_vivosmart5/{PATIENT_ID}/{PATIENT_ID}_sleep.json',
+}
+
+
+======================================================================
+CELL 11
+======================================================================
+# =====================================================
+# Block 4: Heart rate — full treatment (most informative stream)
+# =====================================================
+header, body = load_omh(files['heart_rate'])
+hr = parse_point_stream(body, list_key='heart_rate', value_subkey='heart_rate')
+hr['ts'] = to_local(hr['ts'], local_tz)
+
+print(f"Records: {len(hr):,}")
+print(f"Date range: {hr['ts'].min()} -> {hr['ts'].max()}")
+print(f"Span: {(hr['ts'].max() - hr['ts'].min()).total_seconds()/86400:.1f} days")
+print(f"\nValue summary:\n{hr['value'].describe()}")
+
+n_zero = (hr['value'] == 0).sum()
+n_neg = (hr['value'] < 0).sum()
+n_nan = hr['value'].isna().sum()
+print(f"\nSentinel check:")
+print(f"  zeros:    {n_zero:>7,} ({100*n_zero/len(hr):.1f}%)")
+print(f"  negative: {n_neg:>7,}")
+print(f"  NaN:      {n_nan:>7,}")
+
+# Plot distribution (valid only) and sampling interval
+valid = hr.loc[hr['value'] > 0, 'value']
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+axes[0].hist(valid, bins=50)
+axes[0].set_title(f'HR distribution (valid only, n={len(valid):,})')
+axes[0].set_xlabel('bpm')
+
+intervals = hr['ts'].sort_values().diff().dt.total_seconds().dropna()
+axes[1].hist(intervals[intervals < 300], bins=50)
+axes[1].set_title('Sampling interval (capped at 300s)')
+axes[1].set_xlabel('seconds')
+plt.tight_layout()
+plt.show()
+print(f"Median sampling interval: {intervals.median():.0f}s")
+
+
+======================================================================
+CELL 15
+======================================================================
+# =====================================================
+# Block 8: Cross-stream temporal coverage
+# =====================================================
+all_streams = {
+    'heart_rate': hr,
+    **parsed,
+    'activity':   activity.rename(columns={'start': 'ts'}),
+    'sleep':      sleep.rename(columns={'start': 'ts'}),
+}
+
+print(f"{'Stream':18s}  {'Records':>10s}  {'Start':>12s}  {'End':>12s}  {'Span (d)':>9s}")
+print('-' * 72)
+for name, df in all_streams.items():
+    span = (df['ts'].max() - df['ts'].min()).total_seconds() / 86400
+    print(f"{name:18s}  {len(df):>10,}  "
+          f"{df['ts'].min().strftime('%Y-%m-%d'):>12s}  "
+          f"{df['ts'].max().strftime('%Y-%m-%d'):>12s}  {span:>9.1f}")
+
+
+======================================================================
+CELL 16
+======================================================================
+# =====================================================
+# Wearable extraction — all patients Mean, SD, total, and counts for all streams 
+# Run Block 1-2 first 
+# =====================================================
+from tqdm import tqdm
+    
+BASE = Path('dataset/wearable_activity_monitor')
+DEVICE = 'garmin_vivosmart5'
+
+def process_wearable(pid, local_tz):
+    out = {'person_id': pid}
+    files = {
+        'heart_rate':       BASE / f'heart_rate/{DEVICE}/{pid}/{pid}_heartrate.json',
+        'oxygen_sat':       BASE / f'oxygen_saturation/{DEVICE}/{pid}/{pid}_oxygensaturation.json',
+        'respiratory_rate': BASE / f'respiratory_rate/{DEVICE}/{pid}/{pid}_respiratoryrate.json',
+        'stress':           BASE / f'stress/{DEVICE}/{pid}/{pid}_stress.json',
+        'calorie':          BASE / f'physical_activity_calorie/{DEVICE}/{pid}/{pid}_calorie.json',
+        'activity':         BASE / f'physical_activity/{DEVICE}/{pid}/{pid}_activity.json',
+        'sleep':            BASE / f'sleep/{DEVICE}/{pid}/{pid}_sleep.json',
+    }
+
+    # point streams: HR, O2 sat, resp rate, stress
+    point_keys = {'heart_rate': ('heart_rate', 'heart_rate'),
+                  'oxygen_sat': ('breathing', 'oxygen_saturation'),
+                  'respiratory_rate': ('breathing', 'respiratory_rate'),
+                  'stress': ('stress', 'stress')}
+    for name, (list_key, val_key) in point_keys.items():
+        try:
+            _, body = load_omh(files[name])
+            df = parse_point_stream(body, list_key, val_key)
+            df = df[df['value'] > 0]  # drop offline sentinel (0 or negative)
+        except (FileNotFoundError, KeyError):
+            df = pd.DataFrame(columns=['ts', 'value'])
+        out[f'wear_{name}_mean'] = df['value'].mean() if len(df) else np.nan
+        out[f'wear_{name}_sd'] = df['value'].std() if len(df) else np.nan
+
+    # calories: sum
+    try:
+        _, body = load_omh(files['calorie'])
+        cal = parse_point_stream(body, 'activity', 'calories_value')
+        out['wear_calories_total'] = cal['value'].sum() if len(cal) else np.nan
+    except (FileNotFoundError, KeyError):
+        out['wear_calories_total'] = np.nan
+
+    # activity -> steps + wear days (>=500 steps/day, Magnani et al. 2021)
+    try:
+        _, body = load_omh(files['activity'])
+        act = pd.DataFrame([{
+            'ts': to_local(pd.Series([r['effective_time_frame']['time_interval']['start_date_time']]), local_tz).iloc[0],
+            'steps': r['base_movement_quantity']['value']
+        } for r in body['activity'] if isinstance(r['base_movement_quantity']['value'], (int, float))])
+        act['date'] = act['ts'].dt.date
+        daily = act.groupby('date')['steps'].sum()
+        wear_days = daily[daily >= 500]
+        out['wear_total_steps'] = daily.sum()
+        out['wear_n_wear_days'] = len(wear_days)
+    except (FileNotFoundError, KeyError):
+        out['wear_total_steps'] = np.nan
+        out['wear_n_wear_days'] = np.nan
+
+    # sleep -> total sleep minutes (excluding awake)
+    try:
+        _, body = load_omh(files['sleep'])
+        sl = pd.DataFrame([{
+            'stage': r.get('sleep_stage_state', ''),
+            'start': r['effective_time_frame']['time_interval']['start_date_time'],
+            'end': r['effective_time_frame']['time_interval']['end_date_time'],
+        } for r in body['sleep']])
+        sl['start'] = to_local(sl['start'], local_tz)
+        sl['end'] = to_local(sl['end'], local_tz)
+        sl['duration_min'] = (sl['end'] - sl['start']).dt.total_seconds() / 60
+        out['wear_sleep_total_min'] = sl.loc[sl['stage'] != 'awake', 'duration_min'].sum()
+    except (FileNotFoundError, KeyError):
+        out['wear_sleep_total_min'] = np.nan
+
+    return out
+
+
+# ---- loop over all patients ----
+results = []
+for _, row in tqdm(participants.iterrows(), total=len(participants), desc='Wearable extraction'):
+    pid = row['person_id']
+    tz = site_to_tz.get(row['clinical_site'], 'UTC')
+    results.append(process_wearable(pid, tz))
+
+wear_summary = pd.DataFrame(results)
+wear_summary.to_csv('dataset/clinical_data/preprocessed/wear_summary_short.csv', index=False)
+print(wear_summary.shape)
+
+
+======================================================================
+CELL 17
+======================================================================
+# =====================================================
+# Wearable extraction — day/night + per-day variability
+# =====================================================
+from tqdm import tqdm
+
+BASE = Path('dataset/wearable_activity_monitor')
+DEVICE = 'garmin_vivosmart5'
+
+def tag_period(ts_local):
+    return np.where((ts_local.dt.hour >= 7) & (ts_local.dt.hour < 22), 'day', 'night')
+
+def process_wearable(pid, local_tz):
+    out = {'person_id': pid}
+    files = {
+        'heart_rate':       BASE / f'heart_rate/{DEVICE}/{pid}/{pid}_heartrate.json',
+        'oxygen_sat':       BASE / f'oxygen_saturation/{DEVICE}/{pid}/{pid}_oxygensaturation.json',
+        'respiratory_rate': BASE / f'respiratory_rate/{DEVICE}/{pid}/{pid}_respiratoryrate.json',
+        'stress':           BASE / f'stress/{DEVICE}/{pid}/{pid}_stress.json',
+        'calorie':          BASE / f'physical_activity_calorie/{DEVICE}/{pid}/{pid}_calorie.json',
+        'activity':         BASE / f'physical_activity/{DEVICE}/{pid}/{pid}_activity.json',
+        'sleep':            BASE / f'sleep/{DEVICE}/{pid}/{pid}_sleep.json',
+    }
+
+    # ---- point streams: HR, O2 sat, resp rate, stress ----
+    point_keys = {'heart_rate': ('heart_rate', 'heart_rate'),
+                  'oxygen_sat': ('breathing', 'oxygen_saturation'),
+                  'respiratory_rate': ('breathing', 'respiratory_rate'),
+                  'stress': ('stress', 'stress')}
+    for name, (list_key, val_key) in point_keys.items():
+        try:
+            _, body = load_omh(files[name])
+            df = parse_point_stream(body, list_key, val_key)
+            df = df[df['value'] > 0]  # drop offline sentinel
+            df['ts_local'] = to_local(df['ts'], local_tz)
+            df['period'] = tag_period(df['ts_local'])
+            df['date'] = df['ts_local'].dt.date
+        except (FileNotFoundError, KeyError):
+            df = pd.DataFrame(columns=['ts', 'value', 'period', 'date'])
+
+        for period in ['day', 'night']:
+            sub = df[df['period'] == period]
+            out[f'wear_{name}_{period}_mean'] = sub['value'].mean() if len(sub) else np.nan
+            out[f'wear_{name}_{period}_sd'] = sub['value'].std() if len(sub) else np.nan
+
+        # per-day variability (mirrors CGM's mean_of_daily_means / sd_of_daily_means)
+        if len(df):
+            daily = df.groupby('date')['value'].agg(['mean', 'std'])
+            out[f'wear_{name}_mean_of_daily_means'] = daily['mean'].mean()
+            out[f'wear_{name}_sd_of_daily_means'] = daily['mean'].std()
+            out[f'wear_{name}_mean_of_daily_sds'] = daily['std'].mean()
+        else:
+            out[f'wear_{name}_mean_of_daily_means'] = np.nan
+            out[f'wear_{name}_sd_of_daily_means'] = np.nan
+            out[f'wear_{name}_mean_of_daily_sds'] = np.nan
+
+    # ---- calories: daily total, day/night split ----
+    try:
+        _, body = load_omh(files['calorie'])
+        cal = parse_point_stream(body, 'activity', 'calories_value')
+        cal['ts_local'] = to_local(cal['ts'], local_tz)
+        cal['period'] = tag_period(cal['ts_local'])
+        cal['date'] = cal['ts_local'].dt.date
+        for period in ['day', 'night']:
+            out[f'wear_calories_{period}_total'] = cal.loc[cal['period'] == period, 'value'].sum()
+        out['wear_calories_mean_daily'] = cal.groupby('date')['value'].sum().mean()
+    except (FileNotFoundError, KeyError):
+        out['wear_calories_day_total'] = np.nan
+        out['wear_calories_night_total'] = np.nan
+        out['wear_calories_mean_daily'] = np.nan
+
+    # ---- activity -> steps + wear days (>=500 steps/day) ----
+    try:
+        _, body = load_omh(files['activity'])
+        act = pd.DataFrame([{
+            'ts': r['effective_time_frame']['time_interval']['start_date_time'],
+            'steps': r['base_movement_quantity']['value']
+        } for r in body['activity'] if isinstance(r['base_movement_quantity']['value'], (int, float))])
+        act['ts_local'] = to_local(act['ts'], local_tz)
+        act['date'] = act['ts_local'].dt.date
+        daily = act.groupby('date')['steps'].sum()
+        wear_days = daily[daily >= 500]
+        out['wear_total_steps'] = daily.sum()
+        out['wear_n_wear_days'] = len(wear_days)
+        out['wear_steps_mean_daily'] = wear_days.mean() if len(wear_days) else np.nan
+    except (FileNotFoundError, KeyError):
+        out['wear_total_steps'] = np.nan
+        out['wear_n_wear_days'] = np.nan
+        out['wear_steps_mean_daily'] = np.nan
+
+    # ---- sleep -> nightly total + per-night variability ----
+    try:
+        _, body = load_omh(files['sleep'])
+        sl = pd.DataFrame([{
+            'stage': r.get('sleep_stage_state', ''),
+            'start': r['effective_time_frame']['time_interval']['start_date_time'],
+            'end': r['effective_time_frame']['time_interval']['end_date_time'],
+        } for r in body['sleep']])
+        sl['start'] = to_local(sl['start'], local_tz)
+        sl['end'] = to_local(sl['end'], local_tz)
+        sl['duration_min'] = (sl['end'] - sl['start']).dt.total_seconds() / 60
+        sl['date'] = sl['start'].dt.date
+        nightly = sl[sl['stage'] != 'awake'].groupby('date')['duration_min'].sum()
+        out['wear_sleep_total_min'] = nightly.sum()
+        out['wear_sleep_mean_nightly_min'] = nightly.mean()
+        out['wear_sleep_sd_nightly_min'] = nightly.std()
+    except (FileNotFoundError, KeyError):
+        out['wear_sleep_total_min'] = np.nan
+        out['wear_sleep_mean_nightly_min'] = np.nan
+        out['wear_sleep_sd_nightly_min'] = np.nan
+
+    return out
+
+
+# ---- loop over all patients ----
+results = []
+for _, row in tqdm(participants.iterrows(), total=len(participants), desc='Wearable'):
+    pid = row['person_id']
+    tz = site_to_tz.get(row['clinical_site'], 'UTC')
+    results.append(process_wearable(pid, tz))
+
+wear_summary = pd.DataFrame(results)
+wear_summary.to_csv('dataset/clinical_data/preprocessed/wear_summary.csv', index=False)
+print(wear_summary.shape)
+
+
+======================================================================
+CELL 18
+======================================================================
+import os
+
+def stream_id_range(stream_dir):
+    ids = sorted(int(d) for d in os.listdir(stream_dir) if d.isdigit())
+    return ids[0], ids[-1], len(ids)
+
+for stream in ['oxygen_saturation', 'sleep', 'heart_rate', 'stress', 'physical_activity', 'physical_activity_calorie']:
+    path = f'dataset/wearable_activity_monitor/{stream}/garmin_vivosmart5'
+    lo, hi, n = stream_id_range(path)
+    print(f'{stream:25s} min={lo} max={hi} n_folders={n}')
+
+
+======================================================================
+CELL 19
+======================================================================
+# 1) How many existing-folder participants still end up NaN in the summary?
+oxy_dir = 'dataset/wearable_activity_monitor/oxygen_saturation/garmin_vivosmart5'
+existing_ids = set(int(d) for d in os.listdir(oxy_dir) if d.isdigit())
+
+oxy_missing_ids = set(wear_summary.loc[wear_summary['wear_oxygen_sat_day_mean'].isna(), 'person_id'])
+unexplained = oxy_missing_ids & existing_ids
+print(len(unexplained))  # this should be ~578
+
+# 2) Inspect a handful of these — empty file? all sentinel values? parsing gap?
+sample_pid = sorted(unexplained)[0]
+fpath = f'{oxy_dir}/{sample_pid}/{sample_pid}_oxygensaturation.json'
+print(os.path.getsize(fpath))  # 0 bytes = empty file; something bigger = worth opening
+
+import json
+with open(fpath) as f:
+    body = json.load(f)['body']
+print(list(body.keys()))
+print(len(body.get('breathing', [])))
+print(body.get('breathing', [])[:2])  # eyeball a raw record
+
+
+======================================================================
+CELL 20
+======================================================================
+import os
+# does the raw breathing stream even have daytime records for a sample of patients?
+wear_summary = pd.read_csv(
+    'dataset/clinical_data/preprocessed/wear_summary.csv'
+)
+sample_ids = wear_summary.loc[wear_summary['wear_oxygen_sat_day_mean'].isna(), 'person_id'].sample(5, random_state=1)
+for pid in sample_ids:
+    fpath = f'dataset/wearable_activity_monitor/oxygen_saturation/garmin_vivosmart5/{pid}/{pid}_oxygensaturation.json'
+    if os.path.exists(fpath):
+        body = json.load(open(fpath))['body']
+        n = len(body.get('breathing', []))
+        print(pid, 'total records:', n)
+
+
+======================================================================
+CELL 21
+======================================================================
+oxy_dir = 'dataset/wearable_activity_monitor/oxygen_saturation/garmin_vivosmart5'
+unexplained_night = wear_summary.loc[
+    wear_summary['wear_oxygen_sat_night_mean'].isna() &
+    wear_summary['person_id'].isin(set(int(d) for d in os.listdir(oxy_dir) if d.isdigit()))
+]
+sample_pid = unexplained_night['person_id'].iloc[0]
+body = json.load(open(f'{oxy_dir}/{sample_pid}/{sample_pid}_oxygensaturation.json'))['body']
+print(len(body.get('breathing', [])))       # 0 = genuinely empty file
+print(body.get('breathing', [])[:3])         # if non-zero, look at actual values — all sentinel/zero?
+
+
+======================================================================
+CELL 22
+======================================================================
+oxy_dir = 'dataset/wearable_activity_monitor/oxygen_saturation/garmin_vivosmart5'
+folder_ids = set(int(d) for d in os.listdir(oxy_dir) if d.isdigit())
+
+wear_summary['wear_has_data'] = wear_summary['person_id'].isin(folder_ids)  # device deployed at all (any stream, ~2184 cohort-wide)
+wear_summary['wear_oxygen_available'] = wear_summary['person_id'].isin(folder_ids)  # folder exists
+wear_summary['wear_oxygen_night_has_reading'] = wear_summary['wear_oxygen_sat_night_mean'].notna()  # folder exists AND got a usable reading
+
+
+======================================================================
+CELL 23
+======================================================================
+check = pd.read_csv('dataset/clinical_data/preprocessed/wear_summary.csv')
+print(check['wear_oxygen_sat_night_mean'].isna().sum())  # should match what you saw before saving
+print(check.isna().sum().sum())  # total NaNs across whole table
+
+
+======================================================================
+CELL 24
+======================================================================
+manifest = pd.read_csv('dataset/wearable_activity_monitor/manifest.tsv', sep='\t')
+
+check = wear_summary.merge(
+    manifest[['person_id', 'oxygen_saturation_record_count', 'average_oxygen_saturation_pct']],
+    on='person_id', how='left'
+)
+
+# your NaN but manifest has records → real parsing/sentinel issue in your code
+mystery = check[check['wear_oxygen_sat_night_mean'].isna() & (check['oxygen_saturation_record_count'] > 0)]
+print(len(mystery))
+
+# your NaN and manifest also has 0 records → genuine no-data, not your bug
+genuine = check[check['wear_oxygen_sat_night_mean'].isna() & (check['oxygen_saturation_record_count'] == 0)]
+print(len(genuine))
+
+
+======================================================================
+CELL 26
+======================================================================
+import os
+import json
+import numpy as np
+import pandas as pd
+from pathlib import Path
+from tqdm import tqdm
+
+
+BASE = Path("dataset/wearable_activity_monitor")
+DEVICE = "garmin_vivosmart5"
+
+# Use participant metadata for clinical site / timezone
+participants = pd.read_csv(
+    "dataset/participants.tsv",
+    sep="\t"
+)
+
+site_to_tz = {
+    "UW": "America/Los_Angeles",
+    "UCSD": "America/Los_Angeles",
+    "UAB": "America/Chicago"
+}
+
+
+# ==================================================
+# HELPERS
+# ==================================================
+
+def load_omh_safe(filepath):
+    """
+    Safely load an AI-READI wearable JSON file.
+
+    Returns (header, body). If the file is missing,
+    empty or invalid, returns (None, None).
+    """
+
+    if not filepath.exists():
+        return None, None
+
+    if filepath.stat().st_size == 0:
+        return None, None
+
+    try:
+        with open(filepath, "r") as f:
+            data = json.load(f)
+
+        return data.get("header", {}), data.get("body", {})
+
+    except (json.JSONDecodeError, OSError):
+        return None, None
+
+
+def to_local(ts_series, local_tz):
+    """
+    Convert UTC timestamps to participant-local time.
+    """
+
+    return (
+        pd.to_datetime(
+            ts_series,
+            utc=True,
+            errors="coerce"
+        )
+        .dt.tz_convert(local_tz)
+    )
+
+
+def parse_point_stream(body, list_key, value_subkey):
+    """
+    Extract timestamp/value pairs from AI-READI
+    point-measurement streams.
+    """
+
+    rows = []
+
+    for r in body.get(list_key, []):
+
+        try:
+            tf = r["effective_time_frame"]
+
+            ts = (
+                tf.get("date_time")
+                or tf["time_interval"]["start_date_time"]
+            )
+
+            value = r[value_subkey]["value"]
+
+        except (KeyError, TypeError):
+            continue
+
+        try:
+            value = float(value)
+        except (TypeError, ValueError):
+            continue
+
+        rows.append({
+            "ts": ts,
+            "value": value
+        })
+
+    return pd.DataFrame(
+        rows,
+        columns=["ts", "value"]
+    )
+
+
+def tag_period(ts_local):
+    """
+    Operational day/night definition.
+
+    Day:   07:00–21:59
+    Night: 22:00–06:59
+    """
+
+    return np.where(
+        (ts_local.dt.hour >= 7)
+        & (ts_local.dt.hour < 22),
+        "day",
+        "night"
+    )
+
+
+def filter_point_values(df, stream):
+    """
+    Remove device/sentinel values while retaining
+    physiologically interpretable measurements.
+    """
+
+    if df.empty:
+        return df
+
+    df = df.copy()
+
+    if stream == "stress":
+        # AI-READI stress scale = 0–100.
+        # Negative values (-1/-2) are device/source flags.
+        df = df[
+            (df["value"] >= 0)
+            & (df["value"] <= 100)
+        ]
+
+    elif stream == "oxygen_sat":
+        df = df[
+            (df["value"] > 0)
+            & (df["value"] <= 100)
+        ]
+
+    else:
+        # HR and respiratory-rate zero/negative
+        # values are not physiological measurements.
+        df = df[df["value"] > 0]
+
+    return df
+
+
+# ==================================================
+# SINGLE PARTICIPANT
+# ==================================================
+
+def process_wearable(pid, local_tz):
+
+    out = {"person_id": pid}
+
+    files = {
+        "heart_rate":
+            BASE / f"heart_rate/{DEVICE}/{pid}/{pid}_heartrate.json",
+
+        "oxygen_sat":
+            BASE / f"oxygen_saturation/{DEVICE}/{pid}/{pid}_oxygensaturation.json",
+
+        "respiratory_rate":
+            BASE / f"respiratory_rate/{DEVICE}/{pid}/{pid}_respiratoryrate.json",
+
+        "stress":
+            BASE / f"stress/{DEVICE}/{pid}/{pid}_stress.json",
+
+        "calorie":
+            BASE / f"physical_activity_calorie/{DEVICE}/{pid}/{pid}_calorie.json",
+
+        "activity":
+            BASE / f"physical_activity/{DEVICE}/{pid}/{pid}_activity.json",
+
+        "sleep":
+            BASE / f"sleep/{DEVICE}/{pid}/{pid}_sleep.json"
+    }
+
+    # ==================================================
+    # HEART RATE / RESPIRATION / STRESS
+    # ==================================================
+
+    point_keys = {
+        "heart_rate":
+            ("heart_rate", "heart_rate"),
+
+        "respiratory_rate":
+            ("breathing", "respiratory_rate"),
+
+        "stress":
+            ("stress", "stress")
+    }
+
+    for name, (list_key, val_key) in point_keys.items():
+
+        _, body = load_omh_safe(files[name])
+
+        if body is None:
+            df = pd.DataFrame(
+                columns=["ts", "value"]
+            )
+
+        else:
+            df = parse_point_stream(
+                body,
+                list_key,
+                val_key
+            )
+
+            df = filter_point_values(
+                df,
+                name
+            )
+
+        if len(df):
+
+            df["ts_local"] = to_local(
+                df["ts"],
+                local_tz
+            )
+
+            df = df.dropna(
+                subset=["ts_local"]
+            )
+
+            df["period"] = tag_period(
+                df["ts_local"]
+            )
+
+            df["date"] = (
+                df["ts_local"].dt.date
+            )
+
+        else:
+            df["ts_local"] = pd.Series(dtype="object")
+            df["period"] = pd.Series(dtype="object")
+            df["date"] = pd.Series(dtype="object")
+
+        # Day / night summaries
+        for period in ["day", "night"]:
+
+            sub = df[
+                df["period"] == period
+            ]
+
+            out[
+                f"wear_{name}_{period}_mean"
+            ] = (
+                sub["value"].mean()
+                if len(sub)
+                else np.nan
+            )
+
+            out[
+                f"wear_{name}_{period}_sd"
+            ] = (
+                sub["value"].std()
+                if len(sub)
+                else np.nan
+            )
+
+        # Daily variability
+        if len(df):
+
+            daily = (
+                df.groupby("date")["value"]
+                .agg(["mean", "std"])
+            )
+
+            out[
+                f"wear_{name}_mean_of_daily_means"
+            ] = daily["mean"].mean()
+
+            out[
+                f"wear_{name}_sd_of_daily_means"
+            ] = daily["mean"].std()
+
+            out[
+                f"wear_{name}_mean_of_daily_sds"
+            ] = daily["std"].mean()
+
+        else:
+
+            out[
+                f"wear_{name}_mean_of_daily_means"
+            ] = np.nan
+
+            out[
+                f"wear_{name}_sd_of_daily_means"
+            ] = np.nan
+
+            out[
+                f"wear_{name}_mean_of_daily_sds"
+            ] = np.nan
+
+    # ==================================================
+    # OXYGEN SATURATION
+    # Mostly nocturnal in this dataset
+    # ==================================================
+
+    _, body = load_omh_safe(
+        files["oxygen_sat"]
+    )
+
+    if body is None:
+
+        oxy = pd.DataFrame(
+            columns=["ts", "value"]
+        )
+
+    else:
+
+        oxy = parse_point_stream(
+            body,
+            "breathing",
+            "oxygen_saturation"
+        )
+
+        oxy = filter_point_values(
+            oxy,
+            "oxygen_sat"
+        )
+
+    if len(oxy):
+
+        oxy["ts_local"] = to_local(
+            oxy["ts"],
+            local_tz
+        )
+
+        oxy = oxy.dropna(
+            subset=["ts_local"]
+        )
+
+        # Keep nighttime measurements only
+        oxy = oxy[
+            (oxy["ts_local"].dt.hour >= 22)
+            | (oxy["ts_local"].dt.hour < 7)
+        ].copy()
+
+        # Shift by 12 h so one overnight period
+        # is assigned to a single night date
+        oxy["night_date"] = (
+            oxy["ts_local"]
+            - pd.Timedelta(hours=12)
+        ).dt.date
+
+    if len(oxy):
+
+        out["wear_oxygen_sat_night_mean"] = (
+            oxy["value"].mean()
+        )
+
+        out["wear_oxygen_sat_night_sd"] = (
+            oxy["value"].std()
+        )
+
+        nightly = (
+            oxy.groupby("night_date")["value"]
+            .agg(["mean", "std"])
+        )
+
+        out[
+            "wear_oxygen_sat_mean_of_nightly_means"
+        ] = nightly["mean"].mean()
+
+        out[
+            "wear_oxygen_sat_sd_of_nightly_means"
+        ] = nightly["mean"].std()
+
+        out[
+            "wear_oxygen_sat_mean_of_nightly_sds"
+        ] = nightly["std"].mean()
+
+    else:
+
+        out["wear_oxygen_sat_night_mean"] = np.nan
+        out["wear_oxygen_sat_night_sd"] = np.nan
+
+        out[
+            "wear_oxygen_sat_mean_of_nightly_means"
+        ] = np.nan
+
+        out[
+            "wear_oxygen_sat_sd_of_nightly_means"
+        ] = np.nan
+
+        out[
+            "wear_oxygen_sat_mean_of_nightly_sds"
+        ] = np.nan
+
+    # ==================================================
+    # CALORIES
+    # ==================================================
+
+    _, body = load_omh_safe(
+        files["calorie"]
+    )
+
+    if body is not None:
+
+        cal = parse_point_stream(
+            body,
+            "activity",
+            "calories_value"
+        )
+
+        cal = cal[
+            cal["value"] >= 0
+        ]
+
+        if len(cal):
+
+            cal["ts_local"] = to_local(
+                cal["ts"],
+                local_tz
+            )
+
+            cal = cal.dropna(
+                subset=["ts_local"]
+            )
+
+            cal["date"] = (
+                cal["ts_local"].dt.date
+            )
+
+            cal["period"] = tag_period(
+                cal["ts_local"]
+            )
+
+            daily_period = (
+                cal.groupby(
+                    ["date", "period"]
+                )["value"]
+                .sum()
+                .unstack()
+            )
+
+            out[
+                "wear_calories_day_mean_daily"
+            ] = (
+                daily_period["day"].mean()
+                if "day" in daily_period
+                else np.nan
+            )
+
+            out[
+                "wear_calories_night_mean_daily"
+            ] = (
+                daily_period["night"].mean()
+                if "night" in daily_period
+                else np.nan
+            )
+
+            out[
+                "wear_calories_mean_daily"
+            ] = (
+                cal.groupby("date")["value"]
+                .sum()
+                .mean()
+            )
+
+        else:
+            out["wear_calories_day_mean_daily"] = np.nan
+            out["wear_calories_night_mean_daily"] = np.nan
+            out["wear_calories_mean_daily"] = np.nan
+
+    else:
+        out["wear_calories_day_mean_daily"] = np.nan
+        out["wear_calories_night_mean_daily"] = np.nan
+        out["wear_calories_mean_daily"] = np.nan
+
+    # ==================================================
+    # STEPS
+    # ==================================================
+
+    _, body = load_omh_safe(
+        files["activity"]
+    )
+
+    if body is not None:
+
+        rows = []
+
+        for r in body.get("activity", []):
+
+            try:
+                value = (
+                    r["base_movement_quantity"]
+                    ["value"]
+                )
+
+                ts = (
+                    r["effective_time_frame"]
+                    ["time_interval"]
+                    ["start_date_time"]
+                )
+
+                value = float(value)
+
+            except (
+                KeyError,
+                TypeError,
+                ValueError
+            ):
+                continue
+
+            if value >= 0:
+                rows.append((ts, value))
+
+        act = pd.DataFrame(
+            rows,
+            columns=["ts", "steps"]
+        )
+
+        if len(act):
+
+            act["ts_local"] = to_local(
+                act["ts"],
+                local_tz
+            )
+
+            act = act.dropna(
+                subset=["ts_local"]
+            )
+
+            act["date"] = (
+                act["ts_local"].dt.date
+            )
+
+            daily = (
+                act.groupby("date")["steps"]
+                .sum()
+            )
+
+            # Operational valid-wear-day threshold
+            wear_days = daily[
+                daily >= 500
+            ]
+
+            out["wear_total_steps"] = (
+                wear_days.sum()
+            )
+
+            out["wear_n_wear_days"] = (
+                len(wear_days)
+            )
+
+            out["wear_steps_mean_daily"] = (
+                wear_days.mean()
+                if len(wear_days)
+                else np.nan
+            )
+
+        else:
+            out["wear_total_steps"] = np.nan
+            out["wear_n_wear_days"] = np.nan
+            out["wear_steps_mean_daily"] = np.nan
+
+    else:
+        out["wear_total_steps"] = np.nan
+        out["wear_n_wear_days"] = np.nan
+        out["wear_steps_mean_daily"] = np.nan
+
+    # ==================================================
+    # SLEEP
+    # ==================================================
+
+    _, body = load_omh_safe(
+        files["sleep"]
+    )
+
+    if body is not None:
+
+        rows = []
+
+        for r in body.get("sleep", []):
+
+            # Support either AI-READI time-frame naming
+            tf = (
+                r.get("effective_time_frame")
+                or r.get("sleep_stage_time_frame")
+            )
+
+            if not tf:
+                continue
+
+            try:
+                start = (
+                    tf["time_interval"]
+                    ["start_date_time"]
+                )
+
+                end = (
+                    tf["time_interval"]
+                    ["end_date_time"]
+                )
+
+            except (KeyError, TypeError):
+                continue
+
+            rows.append({
+                "stage":
+                    r.get(
+                        "sleep_stage_state",
+                        ""
+                    ).lower(),
+
+                "start": start,
+                "end": end
+            })
+
+        sl = pd.DataFrame(rows)
+
+        if len(sl):
+
+            sl["start"] = to_local(
+                sl["start"],
+                local_tz
+            )
+
+            sl["end"] = to_local(
+                sl["end"],
+                local_tz
+            )
+
+            sl["duration_min"] = (
+                sl["end"] - sl["start"]
+            ).dt.total_seconds() / 60
+
+            sl = sl[
+                sl["duration_min"] > 0
+            ]
+
+            # Explicit sleep stages only
+            asleep = sl[
+                sl["stage"].isin(
+                    ["light", "deep", "rem"]
+                )
+            ].copy()
+
+            # Prevent one overnight sleep from
+            # being split at midnight
+            asleep["night_date"] = (
+                asleep["start"]
+                - pd.Timedelta(hours=12)
+            ).dt.date
+
+            nightly = (
+                asleep.groupby(
+                    "night_date"
+                )["duration_min"]
+                .sum()
+            )
+
+            out[
+                "wear_sleep_total_min"
+            ] = nightly.sum()
+
+            out[
+                "wear_sleep_mean_nightly_min"
+            ] = nightly.mean()
+
+            out[
+                "wear_sleep_sd_nightly_min"
+            ] = nightly.std()
+
+        else:
+            out["wear_sleep_total_min"] = np.nan
+            out["wear_sleep_mean_nightly_min"] = np.nan
+            out["wear_sleep_sd_nightly_min"] = np.nan
+
+    else:
+        out["wear_sleep_total_min"] = np.nan
+        out["wear_sleep_mean_nightly_min"] = np.nan
+        out["wear_sleep_sd_nightly_min"] = np.nan
+
+    return out

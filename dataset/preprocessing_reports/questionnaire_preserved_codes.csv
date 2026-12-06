@@ -1,0 +1,6 @@
+field_id,code,original_count,corrected_count,preserved
+cl_maristat,888,8,8,True
+studyid,7777,1,1,True
+dietscore,-9,64,64,True
+dietscore,-8,31,31,True
+dietscore,-7,8,8,True

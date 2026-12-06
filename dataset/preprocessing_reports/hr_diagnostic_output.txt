@@ -1,0 +1,210 @@
+=== ORIGINAL HEART RATE FEATURES ===
+wear_heart_rate_day_mean
+wear_heart_rate_day_sd
+wear_heart_rate_night_mean
+wear_heart_rate_night_sd
+wear_heart_rate_mean_of_daily_means
+wear_heart_rate_sd_of_daily_means
+wear_heart_rate_mean_of_daily_sds
+
+=== ORIGINAL FEATURE DISTRIBUTIONS ===
+                                      count    mean     std     min      1%      5%     25%     50%     75%     95%      99%      max
+wear_heart_rate_day_mean             1998.0  81.112   9.140  53.341  62.057  66.923  74.633  80.712  86.988  96.993  103.721  116.512
+wear_heart_rate_day_sd               1994.0  12.314   2.463   1.708   7.405   8.758  10.665  12.109  13.660  16.460   19.675   25.383
+wear_heart_rate_night_mean           1988.0  71.338  10.177  44.305  50.424  56.298  64.234  70.356  77.833  89.491   97.925  112.830
+wear_heart_rate_night_sd             1987.0   9.107   2.558   2.588   4.636   5.782   7.342   8.811  10.441  13.596   17.057   29.097
+wear_heart_rate_mean_of_daily_means  1999.0  77.409   8.710  50.992  60.159  64.324  71.251  76.740  82.815  92.229  100.694  115.915
+wear_heart_rate_sd_of_daily_means    1989.0   4.935   2.357   0.344   1.383   2.091   3.356   4.485   6.058   9.125   12.543   25.134
+wear_heart_rate_mean_of_daily_sds    1994.0  11.302   2.218   1.708   6.643   8.016   9.771  11.188  12.668  15.216   17.285   19.531
+
+=== ORIGINAL FEATURE MISSINGNESS ===
+                                     missing  available  missing_pct
+wear_heart_rate_day_mean                 282       1998       12.368
+wear_heart_rate_day_sd                   286       1994       12.544
+wear_heart_rate_night_mean               292       1988       12.807
+wear_heart_rate_night_sd                 293       1987       12.851
+wear_heart_rate_mean_of_daily_means      281       1999       12.325
+wear_heart_rate_sd_of_daily_means        291       1989       12.763
+wear_heart_rate_mean_of_daily_sds        286       1994       12.544
+
+=== ORIGINAL FEATURE CORRELATIONS ===
+                                     wear_heart_rate_day_mean  wear_heart_rate_day_sd  wear_heart_rate_night_mean  wear_heart_rate_night_sd  wear_heart_rate_mean_of_daily_means  wear_heart_rate_sd_of_daily_means  wear_heart_rate_mean_of_daily_sds
+wear_heart_rate_day_mean                                1.000                   0.068                       0.836                     0.185                                0.967                              0.367                              0.099
+wear_heart_rate_day_sd                                  0.068                   1.000                      -0.183                     0.377                               -0.028                              0.367                              0.855
+wear_heart_rate_night_mean                              0.836                  -0.183                       1.000                     0.230                                0.919                              0.273                             -0.268
+wear_heart_rate_night_sd                                0.185                   0.377                       0.230                     1.000                                0.198                              0.381                              0.381
+wear_heart_rate_mean_of_daily_means                     0.967                  -0.028                       0.919                     0.198                                1.000                              0.282                             -0.020
+wear_heart_rate_sd_of_daily_means                       0.367                   0.367                       0.273                     0.381                                0.282                              1.000                              0.152
+wear_heart_rate_mean_of_daily_sds                       0.099                   0.855                      -0.268                     0.381                               -0.020                              0.152                              1.000
+
+=== MANIFEST HEART RATE COLUMNS ===
+heartrate_filepath
+heartrate_record_count
+average_heartrate_bpm
+
+=== MANIFEST HR DISTRIBUTIONS ===
+                         count       mean       std  min      1%        50%       95%        99%       max
+heartrate_record_count  2104.0  10483.963  3346.756  2.0  308.12  11101.000  13773.95  17957.430  38287.00
+average_heartrate_bpm   2104.0     70.031    19.211  0.0    0.00     73.395     90.27     97.846    112.86
+
+=== PREVIOUS HEART RATE QC ===
+status
+processed       2104
+file_missing      96
+no_records        80
+raw_hr_records            22058258
+zero_hr_records            1214595
+missing_hr_records               0
+negative_hr_records              0
+positive_hr_records       20843663
+plausible_hr_records      20843661
+unexpected_units                 0
+invalid_timestamps               0
+duplicate_records            10846
+conflicting_timestamps        2434
+
+=== ZERO HR PERCENTAGE PER PARTICIPANT ===
+count    2104.000
+mean       10.287
+std        22.238
+min         0.000
+1%          0.087
+25%         2.240
+50%         3.661
+75%         6.490
+95%        99.943
+99%       100.000
+max       100.000
+
+Participants with exclusively zero HR:
+105
+
+=== DAILY VALID HR DISTRIBUTIONS ===
+                     count     mean      std     min      1%      5%     25%      50%       75%       95%       99%       max
+hr_valid_records   35206.0  591.658  480.348   0.000   0.000   0.000   0.000  806.000  1042.000  1140.000  1193.000  2085.000
+hr_valid_hours     35206.0   13.803   10.833   0.000   0.000   0.000   0.000   20.000    24.000    24.000    24.000    25.000
+hr_valid_minutes   35206.0  591.165  479.478   0.000   0.000   0.000   0.000  806.000  1042.000  1139.000  1192.000  1327.000
+hr_valid_mean_bpm  24621.0   77.240   10.073  41.029  56.593  62.185  70.040   76.568    83.592    94.580   104.051   162.778
+hr_valid_sd_bpm    23748.0   11.287    3.513   0.000   2.828   6.073   9.115   11.038    13.201    17.297    21.348    44.604
+
+=== HR ELIGIBILITY SENSITIVITY ===
+                    criterion  retained_days  participants_1plus  participants_3plus  participants_5plus  mean_daily_hr_3plus  median_daily_hr_3plus
+                 Any valid HR          24621                1999                1981                1965               77.412                 76.740
+                 HR >=8 hours          22265                1986                1973                1956               77.960                 77.259
+                HR >=10 hours          21656                1986                1972                1948               78.057                 77.403
+HR >=10 hours + >=300 minutes          21590                1986                1972                1948               78.077                 77.411
+HR >=10 hours + >=600 minutes          19407                1980                1957                1920               78.129                 77.541
+
+=== SAMPLE ORIGINAL HR FEATURES ===
+person_id  wear_heart_rate_day_mean  wear_heart_rate_day_sd  wear_heart_rate_night_mean  wear_heart_rate_night_sd  wear_heart_rate_mean_of_daily_means  wear_heart_rate_sd_of_daily_means  wear_heart_rate_mean_of_daily_sds
+     1023                    85.837                   9.924                      74.991                     7.936                               82.132                              3.985                              9.911
+     1024                    83.168                  16.070                      61.230                     8.994                               76.213                              6.992                             15.679
+     1123                    90.261                   8.415                      85.953                     7.534                               88.499                              1.839                              8.197
+     1366                    81.704                  12.032                      71.216                     8.317                               77.654                              4.297                             10.925
+
+=== SAMPLE MANIFEST HR VALUES ===
+person_id                                                               heartrate_filepath  heartrate_record_count  average_heartrate_bpm
+     1023 /wearable_activity_monitor/heart_rate/garmin_vivosmart5/1023/1023_heartrate.json                 12780.0                  79.36
+     1024 /wearable_activity_monitor/heart_rate/garmin_vivosmart5/1024/1024_heartrate.json                 13400.0                  69.15
+     1123 /wearable_activity_monitor/heart_rate/garmin_vivosmart5/1123/1123_heartrate.json                  4295.0                  70.53
+     1366 /wearable_activity_monitor/heart_rate/garmin_vivosmart5/1366/1366_heartrate.json                 21588.0                  70.95
+
+=== SAMPLE DAILY HR PROFILES ===
+
+Participant: 1023
+      date  hr_total_records  hr_zero_records  hr_valid_records  hr_valid_hours  hr_valid_minutes  hr_valid_mean_bpm  hr_valid_sd_bpm
+2023-08-30               630                7               623              15               623             87.607           10.554
+2023-08-31              1086                2              1084              24              1084             81.828            7.673
+2023-09-01              1038                0              1038              24              1038             78.624            9.681
+2023-09-02              1046                0              1046              24              1046             81.608           10.465
+2023-09-03              1010                0              1010              24              1010             82.988           10.788
+2023-09-04              1088                0              1088              24              1088             83.228           10.893
+2023-09-05              1023                5              1018              24              1018             84.042            9.714
+2023-09-06               918               12               906              22               906             87.429           15.422
+2023-09-07              1007                0              1007              24              1007             82.322            6.693
+2023-09-08              1008                0              1008              24              1008             82.252           12.675
+2023-09-09              1137                0              1137              24              1137             82.796            8.211
+2023-09-10              1033                1              1032              24              1032             81.515            9.312
+2023-09-11               349               59               290               9               290             71.483            6.756
+2023-09-12                90               90                 0               0                 0                NaN              NaN
+2023-09-13                90               90                 0               0                 0                NaN              NaN
+2023-09-14                90               90                 0               0                 0                NaN              NaN
+2023-09-15                90               90                 0               0                 0                NaN              NaN
+2023-09-16                47               47                 0               0                 0                NaN              NaN
+
+Participant: 1123
+      date  hr_total_records  hr_zero_records  hr_valid_records  hr_valid_hours  hr_valid_minutes  hr_valid_mean_bpm  hr_valid_sd_bpm
+2024-01-17               484                2               482              11               482             85.743            7.847
+2024-01-18               995                0               995              24               995             89.392            7.551
+2024-01-19              1060                0              1060              24              1060             89.342            9.166
+2024-01-20               872                1               871              24               871             89.520            8.224
+2024-01-21                90               90                 0               0                 0                NaN              NaN
+2024-01-22                90               90                 0               0                 0                NaN              NaN
+2024-01-23                90               90                 0               0                 0                NaN              NaN
+2024-01-24                90               90                 0               0                 0                NaN              NaN
+2024-01-25                90               90                 0               0                 0                NaN              NaN
+2024-01-26                90               90                 0               0                 0                NaN              NaN
+2024-01-27                90               90                 0               0                 0                NaN              NaN
+2024-01-28                90               90                 0               0                 0                NaN              NaN
+2024-01-29                90               90                 0               0                 0                NaN              NaN
+2024-01-30                74               74                 0               0                 0                NaN              NaN
+
+Participant: 1024
+      date  hr_total_records  hr_zero_records  hr_valid_records  hr_valid_hours  hr_valid_minutes  hr_valid_mean_bpm  hr_valid_sd_bpm
+2023-08-31               476               11               465              11               465             70.368           11.838
+2023-09-01               949               17               932              20               932             83.190           19.161
+2023-09-02              1176                0              1176              24              1176             79.813           19.417
+2023-09-03              1102                0              1102              24              1102             75.309           16.155
+2023-09-04               989                0               989              24               989             59.931            8.035
+2023-09-05              1088                0              1088              24              1088             73.146           16.761
+2023-09-06              1146                0              1146              24              1146             77.330           17.508
+2023-09-07              1041                6              1035              24              1035             69.656           12.589
+2023-09-08              1158                0              1158              24              1158             80.617           16.822
+2023-09-09              1114                0              1114              24              1114             82.809           16.265
+2023-09-10              1077                0              1077              24              1077             83.424           16.688
+2023-09-11               841               25               816              18               816             78.957           16.910
+2023-09-12                90               90                 0               0                 0                NaN              NaN
+2023-09-13                90               90                 0               0                 0                NaN              NaN
+2023-09-14                90               90                 0               0                 0                NaN              NaN
+2023-09-15                90               90                 0               0                 0                NaN              NaN
+2023-09-16                90               90                 0               0                 0                NaN              NaN
+2023-09-17                90               90                 0               0                 0                NaN              NaN
+2023-09-18                90               90                 0               0                 0                NaN              NaN
+2023-09-19                90               90                 0               0                 0                NaN              NaN
+2023-09-20                90               90                 0               0                 0                NaN              NaN
+2023-09-21                90               90                 0               0                 0                NaN              NaN
+2023-09-22                90               90                 0               0                 0                NaN              NaN
+2023-09-23                90               90                 0               0                 0                NaN              NaN
+2023-09-24                90               90                 0               0                 0                NaN              NaN
+2023-09-25                73               73                 0               0                 0                NaN              NaN
+
+Participant: 1366
+      date  hr_total_records  hr_zero_records  hr_valid_records  hr_valid_hours  hr_valid_minutes  hr_valid_mean_bpm  hr_valid_sd_bpm
+2024-07-19               451                9               442              14               442             82.964           11.732
+2024-07-20               895                0               895              24               895             76.488            8.142
+2024-07-21               833               14               819              22               819             75.709            7.242
+2024-07-22               957                0               957              24               957             82.044           14.092
+2024-07-23               805               23               782              20               782             80.733           15.566
+2024-07-24               975                0               975              24               975             78.055           10.920
+2024-07-25              1005                1              1004              24              1004             80.674           10.320
+2024-07-26               956                0               956              24               956             80.106           11.373
+2024-07-27               762               13               749              21               749             69.730            6.946
+2024-07-28               991                0               991              24               991             79.164           14.874
+2024-07-29               946                0               946              24               946             76.055           11.046
+2024-07-30               305               66               239               7               239             70.100            8.873
+2024-07-31                90               90                 0               0                 0                NaN              NaN
+2024-08-01                90               90                 0               0                 0                NaN              NaN
+2024-08-02                90               90                 0               0                 0                NaN              NaN
+2024-08-03                90               90                 0               0                 0                NaN              NaN
+2024-08-04                90               90                 0               0                 0                NaN              NaN
+2024-08-05                90               90                 0               0                 0                NaN              NaN
+2024-08-06                90               90                 0               0                 0                NaN              NaN
+2024-08-07                84               84                 0               0                 0                NaN              NaN
+2024-08-08                90               90                 0               0                 0                NaN              NaN
+2024-08-09                58               58                 0               0                 0                NaN              NaN
+
+=== VALIDATION ===
+Total participants: 2280
+Unique participants: 2280
+Original wearable summary unchanged.
+Merged dataset unchanged.

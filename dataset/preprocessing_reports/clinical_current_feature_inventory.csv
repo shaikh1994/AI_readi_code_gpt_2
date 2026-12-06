@@ -1,0 +1,637 @@
+feature,source_feature,modality,in_reduced,in_full,dtype,nonmissing,missing,missing_pct,unique_values
+person_id,person_id,identifier,True,True,str,2280,0,0.0,2280
+bmi,bmi,clinical_measurement,True,True,float64,2273,7,0.30701754385964913,2253
+ag_ratio,ag_ratio,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,274
+albumin_gdl,albumin_gdl,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,25
+alp_IUL,alp_IUL,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,145
+alt_IUL,alt_IUL,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,87
+ast_IUL,ast_IUL,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,62
+bilirubin_total,bilirubin_total,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,25
+bun_mgdl,bun_mgdl,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,53
+c_peptide_ngL,c_peptide_ngL,clinical_measurement,True,True,float64,2228,52,2.280701754385965,694
+calcium_meqL,calcium_meqL,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,37
+co2_total_meqL,co2_total_meqL,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,22
+chloride_meqL,chloride_meqL,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,23
+creatinine_mgdl,creatinine_mgdl,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,180
+crp_hs_mgL,crp_hs_mgL,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,217
+globulin_gdl,globulin_gdl,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,33
+glucose_mgdl,glucose_mgdl,clinical_measurement,True,True,float64,2228,52,2.280701754385965,217
+hba1c_pct,hba1c_pct,clinical_measurement,True,True,float64,2211,69,3.026315789473684,84
+hdl_mgdl,hdl_mgdl,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,92
+insulin_uL,insulin_uL,clinical_measurement,True,True,float64,2228,52,2.280701754385965,354
+ldl_mgdl,ldl_mgdl,clinical_measurement,True,True,float64,2231,49,2.149122807017544,2228
+nt_probnp_pgmL,nt_probnp_pgmL,clinical_measurement,True,True,float64,2228,52,2.280701754385965,1146
+potassium_meqL,potassium_meqL,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,33
+protein_total_gdl,protein_total_gdl,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,38
+sodium_meqL,sodium_meqL,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,23
+total_cholesterol_mgdl,total_cholesterol_mgdl,clinical_measurement,True,True,float64,2232,48,2.1052631578947367,228
+triglycerides_mgdl,triglycerides_mgdl,clinical_measurement,True,True,float64,2229,51,2.236842105263158,361
+troponin_t_ngL,troponin_t_ngL,clinical_measurement,True,True,float64,2233,47,2.06140350877193,949
+hemoglobin_total_gdl,hba1c_local_gdl,clinical_measurement,True,True,float64,2227,53,2.324561403508772,93
+hematocrit_pct,hematocrit_pct,clinical_measurement,True,True,float64,2227,53,2.324561403508772,218
+mch_pg,mch_pg,clinical_measurement,True,True,float64,2227,53,2.324561403508772,154
+mchc_gdl,mchc_gdl,clinical_measurement,True,True,float64,2227,53,2.324561403508772,75
+mcv_fL,mcv_fL,clinical_measurement,True,True,float64,2227,53,2.324561403508772,233
+platelets_x10e3,platelets_x10e3,clinical_measurement,True,True,float64,2226,54,2.368421052631579,344
+rbc_x10e6,rbc_x10e6,clinical_measurement,True,True,float64,2226,54,2.368421052631579,285
+rdw_pct,rdw_pct,clinical_measurement,True,True,float64,2227,53,2.324561403508772,88
+wbc_x10e3,wbc_x10e3,clinical_measurement,True,True,float64,2227,53,2.324561403508772,518
+monofilament_left_foot,monofilament_left_foot,clinical_measurement,True,True,float64,2268,12,0.5263157894736842,11
+monofilament_right_foot,monofilament_right_foot,clinical_measurement,True,True,float64,2268,12,0.5263157894736842,11
+waist_cm,waist_cm,clinical_measurement,True,True,float64,2268,12,0.5263157894736842,651
+acr,acr,clinical_measurement,True,True,float64,2226,54,2.368421052631579,1933
+sbp_mean,sbp_mean,clinical_measurement,True,True,float64,2278,2,0.08771929824561403,192
+dbp_mean,dbp_mean,clinical_measurement,True,True,float64,2278,2,0.08771929824561403,121
+heart_rate_mean,heart_rate_mean,clinical_measurement,True,True,float64,2278,2,0.08771929824561403,132
+age,age,metadata,True,True,int64,2280,0,0.0,55
+study_group,study_group,outcome,True,True,str,2280,0,0.0,4
+clinical_site,clinical_site,metadata,True,True,str,2280,0,0.0,3
+recommended_split,recommended_split,metadata,True,True,str,2280,0,0.0,3
+"cestl, CESD-10 Score","cestl, CESD-10 Score",clinical_observation,True,True,float64,2277,3,0.13157894736842105,29
+"cl_maristat, Marital Status","cl_maristat, Marital Status",clinical_observation,True,True,str,2280,0,0.0,8
+"cm_act, Have you taken acetaminophen medicines, s","cm_act, Have you taken acetaminophen medicines, s",clinical_observation,True,True,float64,2231,49,2.149122807017544,7
+"cm_ant, Have you taken antihistamines, such as co","cm_ant, Have you taken antihistamines, such as co",clinical_observation,True,True,float64,2231,49,2.149122807017544,7
+"cm_asp, Have you taken aspirin in the past 2 week","cm_asp, Have you taken aspirin in the past 2 week",clinical_observation,True,True,float64,2231,49,2.149122807017544,7
+"cm_dcg, Have you taken decongestants, such as col","cm_dcg, Have you taken decongestants, such as col",clinical_observation,True,True,float64,2232,48,2.1052631578947367,7
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con","cm_ibp, Have you taken ibuprofen or ibuprofen-con",clinical_observation,True,True,float64,2230,50,2.1929824561403506,7
+"cm_slp, Have you taken sleeping pills in the past","cm_slp, Have you taken sleeping pills in the past",clinical_observation,True,True,float64,2233,47,2.06140350877193,6
+"diet1, How many times a week did you eat fast foo","diet1, How many times a week did you eat fast foo",clinical_observation,True,True,float64,2201,79,3.4649122807017543,3
+"diet2, How many servings of fruit did you eat eac","diet2, How many servings of fruit did you eat eac",clinical_observation,True,True,float64,2168,112,4.912280701754386,3
+"diet3, How many servings of vegetables did you ea","diet3, How many servings of vegetables did you ea",clinical_observation,True,True,float64,2197,83,3.640350877192983,3
+"diet4, How many regular sodas or glasses of sweet","diet4, How many regular sodas or glasses of sweet",clinical_observation,True,True,float64,2193,87,3.8157894736842106,3
+"diet5, How many times a week did you eat beans (l","diet5, How many times a week did you eat beans (l",clinical_observation,True,True,float64,2200,80,3.508771929824561,3
+"diet6, How many times a week did you eat regular ","diet6, How many times a week did you eat regular ",clinical_observation,True,True,float64,2201,79,3.4649122807017543,3
+"diet7, How many times a week did you eat desserts","diet7, How many times a week did you eat desserts",clinical_observation,True,True,float64,2200,80,3.508771929824561,3
+"diet8, How much margarine, butter, or meat fat do","diet8, How much margarine, butter, or meat fat do",clinical_observation,True,True,float64,2200,80,3.508771929824561,3
+"diet9, How many servings of fruit juice did you d","diet9, How many servings of fruit juice did you d",clinical_observation,True,True,float64,2196,84,3.684210526315789,3
+"dietscore, Diet score","dietscore, Diet score",clinical_observation,True,True,float64,2176,104,4.56140350877193,34
+"dmlact, What would you consider your typical acti","dmlact, What would you consider your typical acti",clinical_observation,True,True,float64,2274,6,0.2631578947368421,3
+"dmledu, How often would you say that you engage i","dmledu, How often would you say that you engage i",clinical_observation,True,True,float64,2268,12,0.5263157894736842,3
+"dmlfeet, How often do you inspect your feet?","dmlfeet, How often do you inspect your feet?",clinical_observation,True,True,float64,2274,6,0.2631578947368421,3
+"dmlfrveg, In a typical day, how many servings of ","dmlfrveg, In a typical day, how many servings of ",clinical_observation,True,True,float64,2273,7,0.30701754385964913,3
+"dmlgrain, In a typical day, how often do you cons","dmlgrain, In a typical day, how often do you cons",clinical_observation,True,True,float64,2268,12,0.5263157894736842,3
+"dmlhex, How often would you say that you engage i","dmlhex, How often would you say that you engage i",clinical_observation,True,True,float64,2275,5,0.21929824561403508,3
+"dmlmd, Which of the following options best descri","dmlmd, Which of the following options best descri",clinical_observation,True,True,float64,2163,117,5.131578947368421,3
+"dmlpor, When reflecting on your typical eating ha","dmlpor, When reflecting on your typical eating ha",clinical_observation,True,True,float64,2266,14,0.6140350877192983,3
+"dmlsugar, When reflecting on your typical eating ","dmlsugar, When reflecting on your typical eating ",clinical_observation,True,True,float64,2275,5,0.21929824561403508,3
+"dmlvex, In a typical week, how often do you engag","dmlvex, In a typical week, how often do you engag",clinical_observation,True,True,float64,2274,6,0.2631578947368421,3
+"dri1, In an average week, how many days per week ","dri1, In an average week, how many days per week ",clinical_observation,True,True,float64,2221,59,2.5877192982456143,8
+"dri2, About how many miles did you personally dri","dri2, About how many miles did you personally dri",clinical_observation,True,True,float64,2221,59,2.5877192982456143,6
+"eos_ds, Did the subject complete the study?","eos_ds, Did the subject complete the study?",clinical_observation,True,True,float64,2272,8,0.3508771929824561,2
+"fh_dm2pt, Were either of your parents diagnosed w","fh_dm2pt, Were either of your parents diagnosed w",clinical_observation,True,True,float64,2280,0,0.0,4
+"fh_dm2sb, Has a sibling been diagnosed with Type ","fh_dm2sb, Has a sibling been diagnosed with Type ",clinical_observation,True,True,float64,2280,0,0.0,4
+"food_insecurity_change_diet_frequency, How often ","food_insecurity_change_diet_frequency, How often ",clinical_observation,True,True,float64,179,2101,92.14912280701755,5
+"mhoccur_ad, Dementia (Examples: Alzheimer's Disea","mhoccur_ad, Dementia (Examples: Alzheimer's Disea",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_amd, Age-related macular degeneration (AM","mhoccur_amd, Age-related macular degeneration (AM",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_ca, Cancer (any type)","mhoccur_ca, Cancer (any type)",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_circ, Circulation problems (Examples: art","mhoccur_circ, Circulation problems (Examples: art",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_clsh, High blood cholesterol","mhoccur_clsh, High blood cholesterol",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_cns, Other neurological conditions","mhoccur_cns, Other neurological conditions",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_cogn, Mild cognitive impairment (known as","mhoccur_cogn, Mild cognitive impairment (known as",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_crt, Cataracts (in one or both eyes)","mhoccur_crt, Cataracts (in one or both eyes)",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_cvdot, Other heart issues (Examples: pace","mhoccur_cvdot, Other heart issues (Examples: pace",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_ded, Dry eye (in one or both eyes)","mhoccur_ded, Dry eye (in one or both eyes)",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_ear, Hearing impairment","mhoccur_ear, Hearing impairment",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_fall, Have you fallen in the last 12 mont","mhoccur_fall, Have you fallen in the last 12 mont",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_fallot, If so, how many times in the last","mhoccur_fallot, If so, how many times in the last",clinical_observation,True,True,float64,367,1913,83.90350877192982,12
+"mhoccur_gi, Digestive problems (Examples: stomach","mhoccur_gi, Digestive problems (Examples: stomach",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_glc, Glaucoma (in one or both eyes)","mhoccur_glc, Glaucoma (in one or both eyes)",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_hbp, High blood pressure","mhoccur_hbp, High blood pressure",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_lbp, Low blood pressure","mhoccur_lbp, Low blood pressure",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_mi, Heart attack","mhoccur_mi, Heart attack",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_ms, Multiple sclerosis","mhoccur_ms, Multiple sclerosis",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_oa, Osteoporosis","mhoccur_oa, Osteoporosis",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_obs, Obesity","mhoccur_obs, Obesity",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_pd, Parkinson's disease","mhoccur_pd, Parkinson's disease",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_pdr, Diabetic retinopathy (in one or both","mhoccur_pdr, Diabetic retinopathy (in one or both",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_plm, Chronic pulmonary (lung) problems (E","mhoccur_plm, Chronic pulmonary (lung) problems (E",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_ra, Arthritis (joint pain)","mhoccur_ra, Arthritis (joint pain)",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_rnl, Kidney problems","mhoccur_rnl, Kidney problems",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_rvo, Retinal vascular occlusion (""stroke ","mhoccur_rvo, Retinal vascular occlusion (""stroke ",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_strk, Stroke","mhoccur_strk, Stroke",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_ua, Urinary problems (Examples: urinary t","mhoccur_ua, Urinary problems (Examples: urinary t",clinical_observation,True,True,float64,2280,0,0.0,3
+"mhoccur_yn, Have you been diagnosed with any cond","mhoccur_yn, Have you been diagnosed with any cond",clinical_observation,True,True,float64,2279,1,0.043859649122807015,3
+"paate, How many hours since you last ate? (number","paate, How many hours since you last ate? (number",clinical_observation,True,True,float64,2268,12,0.5263157894736842,26
+"paid_cml, Coping with complications of diabetes","paid_cml, Coping with complications of diabetes",clinical_observation,True,True,float64,2220,60,2.631578947368421,5
+"paid_dpr, Feeling depressed when you think about ","paid_dpr, Feeling depressed when you think about ",clinical_observation,True,True,float64,2223,57,2.5,5
+"paid_eng, Feeling that diabetes is taking up too ","paid_eng, Feeling that diabetes is taking up too ",clinical_observation,True,True,float64,2221,59,2.5877192982456143,5
+"paid_scrd, Feeling scared when you think about li","paid_scrd, Feeling scared when you think about li",clinical_observation,True,True,float64,2227,53,2.324561403508772,5
+"paid_wr, Worrying about the future and the possib","paid_wr, Worrying about the future and the possib",clinical_observation,True,True,float64,2225,55,2.4122807017543857,5
+"paidscore, PAID score","paidscore, PAID score",clinical_observation,True,True,float64,2229,51,2.236842105263158,21
+"pdrx9, On a scale of 1-6, how stressful was this ","pdrx9, On a scale of 1-6, how stressful was this ",clinical_observation,True,True,float64,1191,1089,47.76315789473684,7
+"pxahc1, About how long has it been since you last","pxahc1, About how long has it been since you last",clinical_observation,True,True,float64,2063,217,9.517543859649123,6
+"pxahc10, During the past 12 months, was there any","pxahc10, During the past 12 months, was there any",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxahc2, Was this a wellness visit, physical, or g","pxahc2, Was this a wellness visit, physical, or g",clinical_observation,True,True,float64,2051,229,10.043859649122808,4
+"pxahc3, About how long has it been since you last","pxahc3, About how long has it been since you last",clinical_observation,True,True,float64,259,2021,88.64035087719299,8
+"pxahc4, Is there a place that you USUALLY go to i","pxahc4, Is there a place that you USUALLY go to i",clinical_observation,True,True,float64,1804,476,20.87719298245614,5
+"pxahc5, What kind of place is it/do you go to mos","pxahc5, What kind of place is it/do you go to mos",clinical_observation,True,True,float64,2033,247,10.833333333333334,8
+"pxahc7, During the past 12 months, how many times","pxahc7, During the past 12 months, how many times",clinical_observation,True,True,float64,2063,217,9.517543859649123,6
+"pxahc8, During the past 12 months, have you been ","pxahc8, During the past 12 months, have you been ",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxahc9, During the past 12 months, have you DELAY","pxahc9, During the past 12 months, have you DELAY",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxdhc1, You are treated with less courtesy than o","pxdhc1, You are treated with less courtesy than o",clinical_observation,True,True,float64,2063,217,9.517543859649123,6
+"pxdhc2, You are treated with less respect than ot","pxdhc2, You are treated with less respect than ot",clinical_observation,True,True,float64,2063,217,9.517543859649123,6
+"pxdhc3, You receive poorer service than others.","pxdhc3, You receive poorer service than others.",clinical_observation,True,True,float64,2063,217,9.517543859649123,6
+"pxdhc4, A doctor or nurse acts as if he or she th","pxdhc4, A doctor or nurse acts as if he or she th",clinical_observation,True,True,float64,2063,217,9.517543859649123,6
+"pxdhc5, A doctor or nurse acts as if he or she is","pxdhc5, A doctor or nurse acts as if he or she is",clinical_observation,True,True,float64,2063,217,9.517543859649123,5
+"pxdhc6, A doctor or nurse acts as if he or she is","pxdhc6, A doctor or nurse acts as if he or she is",clinical_observation,True,True,float64,2063,217,9.517543859649123,6
+"pxdhc7, You feel like a doctor or nurse is not li","pxdhc7, You feel like a doctor or nurse is not li",clinical_observation,True,True,float64,2063,217,9.517543859649123,6
+"pxed1, What is the highest grade or level of scho","pxed1, What is the highest grade or level of scho",clinical_observation,True,True,float64,2063,217,9.517543859649123,19
+"pxep1, Is English your first language?","pxep1, Is English your first language?",clinical_observation,True,True,float64,2063,217,9.517543859649123,3
+"pxep2, Do you speak another language at home?","pxep2, Do you speak another language at home?",clinical_observation,True,True,float64,429,1851,81.1842105263158,2
+"pxep3, Since you speak a language other than Engl","pxep3, Since you speak a language other than Engl",clinical_observation,True,True,float64,332,1948,85.43859649122807,5
+"pxfi1, The first statement is, ""The food that (I/","pxfi1, The first statement is, ""The food that (I/",clinical_observation,True,True,float64,2280,0,0.0,5
+"pxfi2, ""(I/we) couldn't afford to eat balanced me","pxfi2, ""(I/we) couldn't afford to eat balanced me",clinical_observation,True,True,float64,2280,0,0.0,5
+"pxfi3, In the last year, did you and/or other adu","pxfi3, In the last year, did you and/or other adu",clinical_observation,True,True,float64,2280,0,0.0,4
+"pxfi4, In the last 12 months, did you ever eat le","pxfi4, In the last 12 months, did you ever eat le",clinical_observation,True,True,float64,2280,0,0.0,4
+"pxfi5, In the last 12 months, were you ever hungr","pxfi5, In the last 12 months, were you ever hungr",clinical_observation,True,True,float64,2280,0,0.0,4
+"pxhi1, What is your living situation today?","pxhi1, What is your living situation today?",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxhi2, Think about the place you live. Do you hav","pxhi2, Think about the place you live. Do you hav",clinical_observation,True,True,float64,2063,217,9.517543859649123,9
+"pxhic1, Insurance through a current or former emp","pxhic1, Insurance through a current or former emp",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxhic2, Insurance purchased directly from an insu","pxhic2, Insurance purchased directly from an insu",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxhic3, Medicare, for people 65 and older, or peo","pxhic3, Medicare, for people 65 and older, or peo",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch","pxhic4, Medicaid, Medical Assistance (MA), the Ch",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxhic5, TRICARE or other military health care, in","pxhic5, TRICARE or other military health care, in",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxhic7, Any other type of health insurance covera","pxhic7, Any other type of health insurance covera",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxji1, Thinking about the next 12 months, how lik","pxji1, Thinking about the next 12 months, how lik",clinical_observation,True,True,float64,2063,217,9.517543859649123,8
+"pxji2, About how easy would it be for you to find","pxji2, About how easy would it be for you to find",clinical_observation,True,True,float64,2063,217,9.517543859649123,6
+"pxne1, What is the main type of housing in your n","pxne1, What is the main type of housing in your n",clinical_observation,True,True,float64,2154,126,5.526315789473684,7
+"pxne10, There are many interesting things to look","pxne10, There are many interesting things to look",clinical_observation,True,True,float64,2154,126,5.526315789473684,6
+"pxne11, How many motor vehicles in working order ","pxne11, How many motor vehicles in working order ",clinical_observation,True,True,float64,2154,126,5.526315789473684,9
+"pxne12, There are many four-way intersections in ","pxne12, There are many four-way intersections in ",clinical_observation,True,True,float64,2154,126,5.526315789473684,7
+"pxne13, The sidewalks in my neighborhood are well","pxne13, The sidewalks in my neighborhood are well",clinical_observation,True,True,float64,2154,126,5.526315789473684,6
+"pxne14, Places for bicycling (such as bike paths)","pxne14, Places for bicycling (such as bike paths)",clinical_observation,True,True,float64,2154,126,5.526315789473684,6
+"pxne15, There is so much traffic on the streets t","pxne15, There is so much traffic on the streets t",clinical_observation,True,True,float64,2154,126,5.526315789473684,6
+"pxne16, The crime rate in my neighborhood makes i","pxne16, The crime rate in my neighborhood makes i",clinical_observation,True,True,float64,2154,126,5.526315789473684,6
+"pxne17, There are many places to go within easy w","pxne17, There are many places to go within easy w",clinical_observation,True,True,float64,2154,126,5.526315789473684,6
+"pxne2, Many shops, stores, markets or other place","pxne2, Many shops, stores, markets or other place",clinical_observation,True,True,float64,2154,126,5.526315789473684,6
+"pxne3, It is within a 10-15 minute walk to a tran","pxne3, It is within a 10-15 minute walk to a tran",clinical_observation,True,True,float64,2154,126,5.526315789473684,6
+"pxne4, There are sidewalks on most of the streets","pxne4, There are sidewalks on most of the streets",clinical_observation,True,True,float64,2154,126,5.526315789473684,7
+"pxne5, There are facilities to bicycle in or near","pxne5, There are facilities to bicycle in or near",clinical_observation,True,True,float64,2154,126,5.526315789473684,7
+"pxne6, My neighborhood has several free or low co","pxne6, My neighborhood has several free or low co",clinical_observation,True,True,float64,2154,126,5.526315789473684,6
+"pxne7, The crime rate in my neighborhood makes it","pxne7, The crime rate in my neighborhood makes it",clinical_observation,True,True,float64,2154,126,5.526315789473684,6
+"pxne8, There is so much traffic on the streets th","pxne8, There is so much traffic on the streets th",clinical_observation,True,True,float64,2154,126,5.526315789473684,7
+"pxne9, I see many people being physically active ","pxne9, I see many people being physically active ",clinical_observation,True,True,float64,2154,126,5.526315789473684,6
+"pxpa1, In the last 12 months, have you delayed ge","pxpa1, In the last 12 months, have you delayed ge",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxpa2, Did any other person in your household del","pxpa2, Did any other person in your household del",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxpa3, In the last 12 months, was there any time ","pxpa3, In the last 12 months, was there any time ",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxpa4, In the last 12 months, was there any time ","pxpa4, In the last 12 months, was there any time ",clinical_observation,True,True,float64,2063,217,9.517543859649123,4
+"pxrd1, How often in the past year?","pxrd1, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd10, How often in the past year?","pxrd10, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd11, How often in your entire life?","pxrd11, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd12, On a scale of 1-6, how stressful was this","pxrd12, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,1257,1023,44.86842105263158,7
+"pxrd13, How often in the past year?","pxrd13, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd14, How often in your entire life?","pxrd14, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd15, On a scale of 1-6, how stressful was this","pxrd15, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,1389,891,39.078947368421055,7
+"pxrd16, How often in the past year?","pxrd16, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd17, How often in your entire life?","pxrd17, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd18, On a scale of 1-6, how stressful was this","pxrd18, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,792,1488,65.26315789473685,7
+"pxrd19, How often in the past year?","pxrd19, How often in the past year?",clinical_observation,True,True,float64,2279,1,0.043859649122807015,7
+"pxrd2, How often in your entire life?","pxrd2, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd20, How often in your entire life?","pxrd20, How often in your entire life?",clinical_observation,True,True,float64,2279,1,0.043859649122807015,7
+"pxrd21, On a scale of 1-6, how stressful was this","pxrd21, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,853,1427,62.58771929824562,7
+"pxrd22, How often in the past year?","pxrd22, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd23, How often in your entire life?","pxrd23, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd24, On a scale of 1-6, how stressful was this","pxrd24, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,827,1453,63.7280701754386,7
+"pxrd25, How often in the past year?","pxrd25, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd26, How often in your entire life?","pxrd26, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd27, On a scale of 1-6, how stressful was this","pxrd27, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,790,1490,65.35087719298247,7
+"pxrd28, How often in the past year?","pxrd28, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd29, How often in your entire life?","pxrd29, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd3, On a scale of 1-6, how stressful was this ","pxrd3, On a scale of 1-6, how stressful was this ",clinical_observation,True,True,float64,1094,1186,52.017543859649116,7
+"pxrd30, On a scale of 1-6, how stressful was this","pxrd30, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,571,1709,74.95614035087719,7
+"pxrd31, How often in the past year?","pxrd31, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd32, How often in your entire life?","pxrd32, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd33, On a scale of 1-6, how stressful was this","pxrd33, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,970,1310,57.45614035087719,7
+"pxrd34, How often in the past year?","pxrd34, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd35, How often in your entire life?","pxrd35, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd36, On a scale of 1-6, how stressful was this","pxrd36, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,1111,1169,51.271929824561404,7
+"pxrd37, How often in the past year?","pxrd37, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd38, How often in your entire life?","pxrd38, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd39, On a scale of 1-6, how stressful was this","pxrd39, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,1074,1206,52.89473684210526,7
+"pxrd4, How often in the past year?","pxrd4, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd40, How often in the past year?","pxrd40, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd41, How often in your entire life?","pxrd41, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd42, On a scale of 1-6, how stressful was this","pxrd42, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,514,1766,77.45614035087719,7
+"pxrd43, How often in the past year?","pxrd43, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd44, How often in your entire life?","pxrd44, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd45, On a scale of 1-6, how stressful was this","pxrd45, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,1044,1236,54.21052631578947,7
+"pxrd46, How often in the past year?","pxrd46, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd47, How often in your entire life?","pxrd47, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd48, On a scale of 1-6, how stressful was this","pxrd48, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,671,1609,70.5701754385965,7
+"pxrd49, How often in the past year?","pxrd49, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd5, How often in your entire life?","pxrd5, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd50, How often in your entire life?","pxrd50, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd51, On a scale of 1-6, how stressful was this","pxrd51, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,730,1550,67.98245614035088,7
+"pxrd52, In the Past Year?","pxrd52, In the Past Year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd53, In your entire life?","pxrd53, In your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd54, On a scale of 1-6, how stressful was this","pxrd54, On a scale of 1-6, how stressful was this",clinical_observation,True,True,float64,727,1553,68.11403508771929,7
+"pxrd6, On a scale of 1-6, how stressful was this ","pxrd6, On a scale of 1-6, how stressful was this ",clinical_observation,True,True,float64,1173,1107,48.55263157894737,7
+"pxrd7, How often in the past year?","pxrd7, How often in the past year?",clinical_observation,True,True,float64,2280,0,0.0,7
+"pxrd8, How often in your entire life?","pxrd8, How often in your entire life?",clinical_observation,True,True,float64,2280,0,0.0,7
+"studyid, Participant Study ID","studyid, Participant Study ID",clinical_observation,True,True,float64,2280,0,0.0,2280
+"sualcage, At what age did you start drinking alco","sualcage, At what age did you start drinking alco",clinical_observation,True,True,float64,1831,449,19.69298245614035,47
+"sualcdrv, Do you drive after having a drink, even","sualcdrv, Do you drive after having a drink, even",clinical_observation,True,True,float64,1451,829,36.35964912280702,6
+"sualckncf, Have you ever consumed alcohol?","sualckncf, Have you ever consumed alcohol?",clinical_observation,True,True,float64,2280,0,0.0,3
+"subrdosfr, During the average week, how many 12 o","subrdosfr, During the average week, how many 12 o",clinical_observation,True,True,float64,1001,1279,56.09649122807018,23
+"subrkncf, Have you had any beer or ale in the pas","subrkncf, Have you had any beer or ale in the pas",clinical_observation,True,True,float64,1831,449,19.69298245614035,3
+"sulqdosfr, During the average week, how many 1.5 ","sulqdosfr, During the average week, how many 1.5 ",clinical_observation,True,True,float64,1140,1140,50.0,19
+"sulqkncf, Have you had any liquor in the past yea","sulqkncf, Have you had any liquor in the past yea",clinical_observation,True,True,float64,1831,449,19.69298245614035,3
+"sumrjcdur, Do you use marijuana now?","sumrjcdur, Do you use marijuana now?",clinical_observation,True,True,float64,629,1651,72.41228070175438,3
+"sumrjceddur, How many total years have you used m","sumrjceddur, How many total years have you used m",clinical_observation,True,True,float64,629,1651,72.41228070175438,50
+"sumrjfr, When you used marijuana, approximately h","sumrjfr, When you used marijuana, approximately h",clinical_observation,True,True,float64,628,1652,72.45614035087719,8
+"sumrjkncf, Have you ever used marijuana (cannabis","sumrjkncf, Have you ever used marijuana (cannabis",clinical_observation,True,True,float64,1481,799,35.04385964912281,3
+"sumrjstage, At what age did you start using marij","sumrjstage, At what age did you start using marij",clinical_observation,True,True,float64,629,1651,72.41228070175438,53
+"sumrjtrt, In what form do you usually use marijua","sumrjtrt, In what form do you usually use marijua",clinical_observation,True,True,float64,629,1651,72.41228070175438,4
+"susmkcdur, Do you smoke now?","susmkcdur, Do you smoke now?",clinical_observation,True,True,float64,693,1587,69.60526315789474,3
+"susmkdosfr, On average how many cigarettes do/did","susmkdosfr, On average how many cigarettes do/did",clinical_observation,True,True,float64,694,1586,69.56140350877193,24
+"susmkncf, Have you smoked at least 100 cigarettes","susmkncf, Have you smoked at least 100 cigarettes",clinical_observation,True,True,float64,2280,0,0.0,3
+"susmkstaage, At what age did you start smoking? (","susmkstaage, At what age did you start smoking? (",clinical_observation,True,True,float64,694,1586,69.56140350877193,37
+"susmkstoage, How many total years have you smoked","susmkstoage, How many total years have you smoked",clinical_observation,True,True,float64,693,1587,69.60526315789474,59
+"suvpcdur, Do you vape or use e-cigarettes now?","suvpcdur, Do you vape or use e-cigarettes now?",clinical_observation,True,True,float64,127,2153,94.4298245614035,3
+"suvpdosfr, When you vaped or used e-cigarettes, a","suvpdosfr, When you vaped or used e-cigarettes, a",clinical_observation,True,True,float64,127,2153,94.4298245614035,8
+"suvpkncf1, Have you ever vaped or used e-cigarett","suvpkncf1, Have you ever vaped or used e-cigarett",clinical_observation,True,True,float64,2280,0,0.0,3
+"suvpstage, At what age did you start vaping or us","suvpstage, At what age did you start vaping or us",clinical_observation,True,True,float64,127,2153,94.4298245614035,37
+"suvptoage, How many total years have you vaped or","suvptoage, How many total years have you vaped or",clinical_observation,True,True,float64,127,2153,94.4298245614035,13
+"suvptoyr, How many total years have you consumed ","suvptoyr, How many total years have you consumed ",clinical_observation,True,True,float64,1831,449,19.69298245614035,62
+"suwndosfr, During the average week, how many 5 oz","suwndosfr, During the average week, how many 5 oz",clinical_observation,True,True,float64,1201,1079,47.32456140350877,20
+"suwnkncf, Have you had any wine in the past year?","suwnkncf, Have you had any wine in the past year?",clinical_observation,True,True,float64,1831,449,19.69298245614035,3
+test_upload_date,test_upload_date,clinical_observation,True,True,float64,2265,15,0.6578947368421052,1
+years_of_education,years_of_education,clinical_observation,True,True,float64,2264,16,0.7017543859649122,31
+"dvamwstdat, Date device given to participant","dvamwstdat, Date device given to participant",clinical_observation,True,True,str,2211,69,3.026315789473684,406
+"dvenvstdat, Date device given to participant","dvenvstdat, Date device given to participant",clinical_observation,True,True,str,2211,69,3.026315789473684,406
+sensor_location,sensor_location,metadata,True,True,str,2231,49,2.149122807017544,368
+n_observations,n_observations,metadata,True,True,float64,2231,49,2.149122807017544,2188
+n_day_observations,n_day_observations,metadata,True,True,float64,2231,49,2.149122807017544,2153
+n_night_observations,n_night_observations,metadata,True,True,float64,2231,49,2.149122807017544,1014
+wear_sleep_mean_nightly_min,wear_sleep_mean_nightly_min,wearable,True,True,float64,1973,307,13.464912280701755,1778
+wear_sleep_sd_nightly_min,wear_sleep_sd_nightly_min,wearable,True,True,float64,1973,307,13.464912280701755,1970
+wear_steps_mean_daily,wear_steps_mean_daily,wearable,True,True,float64,1964,316,13.859649122807017,1953
+wear_heart_rate_day_mean,wear_heart_rate_day_mean,wearable,True,True,float64,1971,309,13.552631578947368,1966
+wear_heart_rate_day_sd,wear_heart_rate_day_sd,wearable,True,True,float64,1971,309,13.552631578947368,1966
+wear_heart_rate_night_mean,wear_heart_rate_night_mean,wearable,True,True,float64,1940,340,14.912280701754385,1935
+wear_heart_rate_night_sd,wear_heart_rate_night_sd,wearable,True,True,float64,1940,340,14.912280701754385,1935
+wear_heart_rate_mean_of_daily_means,wear_heart_rate_mean_of_daily_means,wearable,False,True,float64,1972,308,13.508771929824562,1967
+wear_heart_rate_sd_of_daily_means,wear_heart_rate_sd_of_daily_means,wearable,True,True,float64,1972,308,13.508771929824562,1967
+wear_heart_rate_mean_of_daily_sds,wear_heart_rate_mean_of_daily_sds,wearable,True,True,float64,1972,308,13.508771929824562,1967
+wear_respiratory_rate_day_mean,wear_respiratory_rate_day_mean,wearable,True,True,float64,1957,323,14.166666666666666,1952
+wear_respiratory_rate_day_sd,wear_respiratory_rate_day_sd,wearable,True,True,float64,1957,323,14.166666666666666,1952
+wear_respiratory_rate_night_mean,wear_respiratory_rate_night_mean,wearable,True,True,float64,1923,357,15.657894736842104,1918
+wear_respiratory_rate_night_sd,wear_respiratory_rate_night_sd,wearable,True,True,float64,1923,357,15.657894736842104,1918
+wear_respiratory_rate_mean_of_daily_means,wear_respiratory_rate_mean_of_daily_means,wearable,False,True,float64,1958,322,14.12280701754386,1953
+wear_respiratory_rate_sd_of_daily_means,wear_respiratory_rate_sd_of_daily_means,wearable,True,True,float64,1958,322,14.12280701754386,1953
+wear_respiratory_rate_mean_of_daily_sds,wear_respiratory_rate_mean_of_daily_sds,wearable,True,True,float64,1958,322,14.12280701754386,1953
+wear_oxygen_sat_night_mean,wear_oxygen_sat_night_mean,wearable,False,True,float64,1503,777,34.078947368421055,1490
+wear_oxygen_sat_night_sd,wear_oxygen_sat_night_sd,wearable,False,True,float64,1503,777,34.078947368421055,1490
+wear_oxygen_sat_mean_of_nightly_means,wear_oxygen_sat_mean_of_nightly_means,wearable,True,True,float64,1503,777,34.078947368421055,1490
+wear_oxygen_sat_sd_of_nightly_means,wear_oxygen_sat_sd_of_nightly_means,wearable,True,True,float64,1503,777,34.078947368421055,1490
+wear_oxygen_sat_mean_of_nightly_sds,wear_oxygen_sat_mean_of_nightly_sds,wearable,True,True,float64,1503,777,34.078947368421055,1490
+wear_stress_day_mean,wear_stress_day_mean,wearable,True,True,float64,1957,323,14.166666666666666,1952
+wear_stress_day_sd,wear_stress_day_sd,wearable,True,True,float64,1957,323,14.166666666666666,1952
+wear_stress_night_mean,wear_stress_night_mean,wearable,True,True,float64,1925,355,15.570175438596493,1920
+wear_stress_night_sd,wear_stress_night_sd,wearable,True,True,float64,1925,355,15.570175438596493,1920
+wear_stress_mean_of_daily_means,wear_stress_mean_of_daily_means,wearable,False,True,float64,1958,322,14.12280701754386,1953
+wear_stress_sd_of_daily_means,wear_stress_sd_of_daily_means,wearable,True,True,float64,1958,322,14.12280701754386,1953
+wear_stress_mean_of_daily_sds,wear_stress_mean_of_daily_sds,wearable,True,True,float64,1958,322,14.12280701754386,1953
+wear_steps_sd_daily,wear_steps_sd_daily,wearable,True,True,float64,1964,316,13.859649122807017,1959
+cgm_mean,cgm_mean,cgm,True,True,float64,2163,117,5.131578947368421,2159
+cgm_std,cgm_std,cgm,True,True,float64,2163,117,5.131578947368421,2162
+cgm_cv,cgm_cv,cgm,True,True,float64,2163,117,5.131578947368421,2162
+cgm_min,cgm_min,cgm,True,True,float64,2163,117,5.131578947368421,115
+cgm_max,cgm_max,cgm,True,True,float64,2163,117,5.131578947368421,254
+cgm_gmi,cgm_gmi,cgm,False,True,float64,2163,117,5.131578947368421,2159
+cgm_tbr_lt54,cgm_tbr_lt54,cgm,True,True,float64,2163,117,5.131578947368421,436
+cgm_tbr_54_69,cgm_tbr_54_69,cgm,True,True,float64,2163,117,5.131578947368421,732
+cgm_tir_70_180,cgm_tir_70_180,cgm,True,True,float64,2163,117,5.131578947368421,1608
+cgm_tar_181_250,cgm_tar_181_250,cgm,True,True,float64,2163,117,5.131578947368421,1464
+cgm_tar_gt250,cgm_tar_gt250,cgm,True,True,float64,2163,117,5.131578947368421,625
+cgm_titr_70_140,cgm_titr_70_140,cgm,True,True,float64,2163,117,5.131578947368421,1936
+cgm_t_140_180,cgm_t_140_180,cgm,False,True,float64,2163,117,5.131578947368421,1869
+cgm_t_gt180,cgm_t_gt180,cgm,False,True,float64,2163,117,5.131578947368421,1470
+cgm_mean_of_daily_means,cgm_mean_of_daily_means,cgm,False,True,float64,2163,117,5.131578947368421,2158
+cgm_sd_of_daily_means,cgm_sd_of_daily_means,cgm,True,True,float64,2163,117,5.131578947368421,2162
+cgm_mean_of_daily_sds,cgm_mean_of_daily_sds,cgm,False,True,float64,2163,117,5.131578947368421,2162
+cgm_day_mean_abs_diff,cgm_day_mean_abs_diff,cgm,True,True,float64,2163,117,5.131578947368421,2156
+env_lch0_full_mean,env_lch0_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch0_full_median,env_lch0_full_median,environment,False,True,float64,2041,239,10.482456140350878,120
+env_lch0_full_sd,env_lch0_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch0_full_mean_of_daily_means,env_lch0_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch0_full_sd_of_daily_means,env_lch0_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch0_full_mean_of_daily_sds,env_lch0_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch0_day_mean,env_lch0_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch0_day_median,env_lch0_day_median,environment,False,True,float64,2034,246,10.789473684210527,266
+env_lch0_day_sd,env_lch0_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch0_day_mean_of_daily_means,env_lch0_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch0_day_sd_of_daily_means,env_lch0_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch0_day_mean_of_daily_sds,env_lch0_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch0_night_mean,env_lch0_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2013
+env_lch0_night_median,env_lch0_night_median,environment,False,True,float64,2040,240,10.526315789473683,37
+env_lch0_night_sd,env_lch0_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2013
+env_lch0_night_mean_of_daily_means,env_lch0_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2013
+env_lch0_night_sd_of_daily_means,env_lch0_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2013
+env_lch0_night_mean_of_daily_sds,env_lch0_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2013
+env_lch1_full_mean,env_lch1_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch1_full_median,env_lch1_full_median,environment,False,True,float64,2041,239,10.482456140350878,158
+env_lch1_full_sd,env_lch1_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch1_full_mean_of_daily_means,env_lch1_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch1_full_sd_of_daily_means,env_lch1_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch1_full_mean_of_daily_sds,env_lch1_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch1_day_mean,env_lch1_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch1_day_median,env_lch1_day_median,environment,False,True,float64,2034,246,10.789473684210527,339
+env_lch1_day_sd,env_lch1_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch1_day_mean_of_daily_means,env_lch1_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch1_day_sd_of_daily_means,env_lch1_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch1_day_mean_of_daily_sds,env_lch1_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch1_night_mean,env_lch1_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2026
+env_lch1_night_median,env_lch1_night_median,environment,False,True,float64,2040,240,10.526315789473683,55
+env_lch1_night_sd,env_lch1_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2026
+env_lch1_night_mean_of_daily_means,env_lch1_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2026
+env_lch1_night_sd_of_daily_means,env_lch1_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2026
+env_lch1_night_mean_of_daily_sds,env_lch1_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2026
+env_lch2_full_mean,env_lch2_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch2_full_median,env_lch2_full_median,environment,False,True,float64,2041,239,10.482456140350878,184
+env_lch2_full_sd,env_lch2_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch2_full_mean_of_daily_means,env_lch2_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch2_full_sd_of_daily_means,env_lch2_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch2_full_mean_of_daily_sds,env_lch2_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch2_day_mean,env_lch2_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch2_day_median,env_lch2_day_median,environment,False,True,float64,2034,246,10.789473684210527,415
+env_lch2_day_sd,env_lch2_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch2_day_mean_of_daily_means,env_lch2_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch2_day_sd_of_daily_means,env_lch2_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch2_day_mean_of_daily_sds,env_lch2_day_mean_of_daily_sds,environment,True,True,float64,2034,246,10.789473684210527,2034
+env_lch2_night_mean,env_lch2_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2030
+env_lch2_night_median,env_lch2_night_median,environment,False,True,float64,2040,240,10.526315789473683,56
+env_lch2_night_sd,env_lch2_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2030
+env_lch2_night_mean_of_daily_means,env_lch2_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2029
+env_lch2_night_sd_of_daily_means,env_lch2_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2030
+env_lch2_night_mean_of_daily_sds,env_lch2_night_mean_of_daily_sds,environment,True,True,float64,2040,240,10.526315789473683,2030
+env_lch3_full_mean,env_lch3_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch3_full_median,env_lch3_full_median,environment,False,True,float64,2041,239,10.482456140350878,225
+env_lch3_full_sd,env_lch3_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch3_full_mean_of_daily_means,env_lch3_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch3_full_sd_of_daily_means,env_lch3_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch3_full_mean_of_daily_sds,env_lch3_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch3_day_mean,env_lch3_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch3_day_median,env_lch3_day_median,environment,False,True,float64,2034,246,10.789473684210527,465
+env_lch3_day_sd,env_lch3_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch3_day_mean_of_daily_means,env_lch3_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch3_day_sd_of_daily_means,env_lch3_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch3_day_mean_of_daily_sds,env_lch3_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch3_night_mean,env_lch3_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2038
+env_lch3_night_median,env_lch3_night_median,environment,False,True,float64,2040,240,10.526315789473683,69
+env_lch3_night_sd,env_lch3_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2038
+env_lch3_night_mean_of_daily_means,env_lch3_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2038
+env_lch3_night_sd_of_daily_means,env_lch3_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2038
+env_lch3_night_mean_of_daily_sds,env_lch3_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2038
+env_lch6_full_mean,env_lch6_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch6_full_median,env_lch6_full_median,environment,False,True,float64,2041,239,10.482456140350878,264
+env_lch6_full_sd,env_lch6_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch6_full_mean_of_daily_means,env_lch6_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch6_full_sd_of_daily_means,env_lch6_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch6_full_mean_of_daily_sds,env_lch6_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch6_day_mean,env_lch6_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch6_day_median,env_lch6_day_median,environment,False,True,float64,2034,246,10.789473684210527,528
+env_lch6_day_sd,env_lch6_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch6_day_mean_of_daily_means,env_lch6_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch6_day_sd_of_daily_means,env_lch6_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch6_day_mean_of_daily_sds,env_lch6_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch6_night_mean,env_lch6_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_lch6_night_median,env_lch6_night_median,environment,False,True,float64,2040,240,10.526315789473683,87
+env_lch6_night_sd,env_lch6_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_lch6_night_mean_of_daily_means,env_lch6_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_lch6_night_sd_of_daily_means,env_lch6_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_lch6_night_mean_of_daily_sds,env_lch6_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_lch7_full_mean,env_lch7_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch7_full_median,env_lch7_full_median,environment,False,True,float64,2041,239,10.482456140350878,285
+env_lch7_full_sd,env_lch7_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch7_full_mean_of_daily_means,env_lch7_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch7_full_sd_of_daily_means,env_lch7_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch7_full_mean_of_daily_sds,env_lch7_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch7_day_mean,env_lch7_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch7_day_median,env_lch7_day_median,environment,False,True,float64,2034,246,10.789473684210527,551
+env_lch7_day_sd,env_lch7_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch7_day_mean_of_daily_means,env_lch7_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch7_day_sd_of_daily_means,env_lch7_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch7_day_mean_of_daily_sds,env_lch7_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch7_night_mean,env_lch7_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch7_night_median,env_lch7_night_median,environment,False,True,float64,2040,240,10.526315789473683,92
+env_lch7_night_sd,env_lch7_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch7_night_mean_of_daily_means,env_lch7_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch7_night_sd_of_daily_means,env_lch7_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch7_night_mean_of_daily_sds,env_lch7_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch8_full_mean,env_lch8_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch8_full_median,env_lch8_full_median,environment,False,True,float64,2041,239,10.482456140350878,310
+env_lch8_full_sd,env_lch8_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch8_full_mean_of_daily_means,env_lch8_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch8_full_sd_of_daily_means,env_lch8_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch8_full_mean_of_daily_sds,env_lch8_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch8_day_mean,env_lch8_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch8_day_median,env_lch8_day_median,environment,False,True,float64,2034,246,10.789473684210527,615
+env_lch8_day_sd,env_lch8_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch8_day_mean_of_daily_means,env_lch8_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch8_day_sd_of_daily_means,env_lch8_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch8_day_mean_of_daily_sds,env_lch8_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch8_night_mean,env_lch8_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch8_night_median,env_lch8_night_median,environment,False,True,float64,2040,240,10.526315789473683,99
+env_lch8_night_sd,env_lch8_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch8_night_mean_of_daily_means,env_lch8_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch8_night_sd_of_daily_means,env_lch8_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch8_night_mean_of_daily_sds,env_lch8_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch9_full_mean,env_lch9_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch9_full_median,env_lch9_full_median,environment,False,True,float64,2041,239,10.482456140350878,305
+env_lch9_full_sd,env_lch9_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch9_full_mean_of_daily_means,env_lch9_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch9_full_sd_of_daily_means,env_lch9_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch9_full_mean_of_daily_sds,env_lch9_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch9_day_mean,env_lch9_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch9_day_median,env_lch9_day_median,environment,False,True,float64,2034,246,10.789473684210527,612
+env_lch9_day_sd,env_lch9_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch9_day_mean_of_daily_means,env_lch9_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch9_day_sd_of_daily_means,env_lch9_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch9_day_mean_of_daily_sds,env_lch9_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch9_night_mean,env_lch9_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch9_night_median,env_lch9_night_median,environment,False,True,float64,2040,240,10.526315789473683,85
+env_lch9_night_sd,env_lch9_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch9_night_mean_of_daily_means,env_lch9_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch9_night_sd_of_daily_means,env_lch9_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch9_night_mean_of_daily_sds,env_lch9_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch10_full_mean,env_lch10_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch10_full_median,env_lch10_full_median,environment,False,True,float64,2041,239,10.482456140350878,561
+env_lch10_full_sd,env_lch10_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch10_full_mean_of_daily_means,env_lch10_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch10_full_sd_of_daily_means,env_lch10_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch10_full_mean_of_daily_sds,env_lch10_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch10_day_mean,env_lch10_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch10_day_median,env_lch10_day_median,environment,False,True,float64,2034,246,10.789473684210527,1066
+env_lch10_day_sd,env_lch10_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch10_day_mean_of_daily_means,env_lch10_day_mean_of_daily_means,environment,True,True,float64,2034,246,10.789473684210527,2034
+env_lch10_day_sd_of_daily_means,env_lch10_day_sd_of_daily_means,environment,True,True,float64,2034,246,10.789473684210527,2034
+env_lch10_day_mean_of_daily_sds,env_lch10_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch10_night_mean,env_lch10_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch10_night_median,env_lch10_night_median,environment,False,True,float64,2040,240,10.526315789473683,134
+env_lch10_night_sd,env_lch10_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch10_night_mean_of_daily_means,env_lch10_night_mean_of_daily_means,environment,True,True,float64,2040,240,10.526315789473683,2040
+env_lch10_night_sd_of_daily_means,env_lch10_night_sd_of_daily_means,environment,True,True,float64,2040,240,10.526315789473683,2040
+env_lch10_night_mean_of_daily_sds,env_lch10_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_lch11_full_mean,env_lch11_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch11_full_median,env_lch11_full_median,environment,False,True,float64,2041,239,10.482456140350878,332
+env_lch11_full_sd,env_lch11_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch11_full_mean_of_daily_means,env_lch11_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch11_full_sd_of_daily_means,env_lch11_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch11_full_mean_of_daily_sds,env_lch11_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_lch11_day_mean,env_lch11_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch11_day_median,env_lch11_day_median,environment,False,True,float64,2034,246,10.789473684210527,759
+env_lch11_day_sd,env_lch11_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch11_day_mean_of_daily_means,env_lch11_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch11_day_sd_of_daily_means,env_lch11_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch11_day_mean_of_daily_sds,env_lch11_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_lch11_night_mean,env_lch11_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2036
+env_lch11_night_median,env_lch11_night_median,environment,False,True,float64,2040,240,10.526315789473683,80
+env_lch11_night_sd,env_lch11_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2036
+env_lch11_night_mean_of_daily_means,env_lch11_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2036
+env_lch11_night_sd_of_daily_means,env_lch11_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2036
+env_lch11_night_mean_of_daily_sds,env_lch11_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2036
+env_pm1_full_mean,env_pm1_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm1_full_median,env_pm1_full_median,environment,False,True,float64,2041,239,10.482456140350878,213
+env_pm1_full_sd,env_pm1_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm1_full_mean_of_daily_means,env_pm1_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm1_full_sd_of_daily_means,env_pm1_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm1_full_mean_of_daily_sds,env_pm1_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm1_day_mean,env_pm1_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm1_day_median,env_pm1_day_median,environment,False,True,float64,2034,246,10.789473684210527,221
+env_pm1_day_sd,env_pm1_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm1_day_mean_of_daily_means,env_pm1_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm1_day_sd_of_daily_means,env_pm1_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm1_day_mean_of_daily_sds,env_pm1_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm1_night_mean,env_pm1_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm1_night_median,env_pm1_night_median,environment,False,True,float64,2040,240,10.526315789473683,211
+env_pm1_night_sd,env_pm1_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm1_night_mean_of_daily_means,env_pm1_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm1_night_sd_of_daily_means,env_pm1_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm1_night_mean_of_daily_sds,env_pm1_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm2_5_full_mean,env_pm2_5_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm2_5_full_median,env_pm2_5_full_median,environment,False,True,float64,2041,239,10.482456140350878,211
+env_pm2_5_full_sd,env_pm2_5_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm2_5_full_mean_of_daily_means,env_pm2_5_full_mean_of_daily_means,environment,True,True,float64,2041,239,10.482456140350878,2041
+env_pm2_5_full_sd_of_daily_means,env_pm2_5_full_sd_of_daily_means,environment,True,True,float64,2041,239,10.482456140350878,2041
+env_pm2_5_full_mean_of_daily_sds,env_pm2_5_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm2_5_day_mean,env_pm2_5_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm2_5_day_median,env_pm2_5_day_median,environment,False,True,float64,2034,246,10.789473684210527,230
+env_pm2_5_day_sd,env_pm2_5_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm2_5_day_mean_of_daily_means,env_pm2_5_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm2_5_day_sd_of_daily_means,env_pm2_5_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm2_5_day_mean_of_daily_sds,env_pm2_5_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm2_5_night_mean,env_pm2_5_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2038
+env_pm2_5_night_median,env_pm2_5_night_median,environment,False,True,float64,2040,240,10.526315789473683,211
+env_pm2_5_night_sd,env_pm2_5_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm2_5_night_mean_of_daily_means,env_pm2_5_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm2_5_night_sd_of_daily_means,env_pm2_5_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm2_5_night_mean_of_daily_sds,env_pm2_5_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm4_full_mean,env_pm4_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm4_full_median,env_pm4_full_median,environment,False,True,float64,2041,239,10.482456140350878,215
+env_pm4_full_sd,env_pm4_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm4_full_mean_of_daily_means,env_pm4_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm4_full_sd_of_daily_means,env_pm4_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm4_full_mean_of_daily_sds,env_pm4_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm4_day_mean,env_pm4_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm4_day_median,env_pm4_day_median,environment,False,True,float64,2034,246,10.789473684210527,235
+env_pm4_day_sd,env_pm4_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm4_day_mean_of_daily_means,env_pm4_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm4_day_sd_of_daily_means,env_pm4_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm4_day_mean_of_daily_sds,env_pm4_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm4_night_mean,env_pm4_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm4_night_median,env_pm4_night_median,environment,False,True,float64,2040,240,10.526315789473683,218
+env_pm4_night_sd,env_pm4_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm4_night_mean_of_daily_means,env_pm4_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm4_night_sd_of_daily_means,env_pm4_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm4_night_mean_of_daily_sds,env_pm4_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm10_full_mean,env_pm10_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm10_full_median,env_pm10_full_median,environment,False,True,float64,2041,239,10.482456140350878,221
+env_pm10_full_sd,env_pm10_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm10_full_mean_of_daily_means,env_pm10_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm10_full_sd_of_daily_means,env_pm10_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm10_full_mean_of_daily_sds,env_pm10_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_pm10_day_mean,env_pm10_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm10_day_median,env_pm10_day_median,environment,False,True,float64,2034,246,10.789473684210527,233
+env_pm10_day_sd,env_pm10_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm10_day_mean_of_daily_means,env_pm10_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm10_day_sd_of_daily_means,env_pm10_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm10_day_mean_of_daily_sds,env_pm10_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_pm10_night_mean,env_pm10_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm10_night_median,env_pm10_night_median,environment,False,True,float64,2040,240,10.526315789473683,214
+env_pm10_night_sd,env_pm10_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm10_night_mean_of_daily_means,env_pm10_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm10_night_sd_of_daily_means,env_pm10_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_pm10_night_mean_of_daily_sds,env_pm10_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2039
+env_hum_full_mean,env_hum_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_hum_full_median,env_hum_full_median,environment,False,True,float64,2041,239,10.482456140350878,1435
+env_hum_full_sd,env_hum_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_hum_full_mean_of_daily_means,env_hum_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_hum_full_sd_of_daily_means,env_hum_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_hum_full_mean_of_daily_sds,env_hum_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_hum_day_mean,env_hum_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_hum_day_median,env_hum_day_median,environment,False,True,float64,2034,246,10.789473684210527,1433
+env_hum_day_sd,env_hum_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_hum_day_mean_of_daily_means,env_hum_day_mean_of_daily_means,environment,True,True,float64,2034,246,10.789473684210527,2034
+env_hum_day_sd_of_daily_means,env_hum_day_sd_of_daily_means,environment,True,True,float64,2034,246,10.789473684210527,2034
+env_hum_day_mean_of_daily_sds,env_hum_day_mean_of_daily_sds,environment,True,True,float64,2034,246,10.789473684210527,2034
+env_hum_night_mean,env_hum_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_hum_night_median,env_hum_night_median,environment,False,True,float64,2040,240,10.526315789473683,1456
+env_hum_night_sd,env_hum_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_hum_night_mean_of_daily_means,env_hum_night_mean_of_daily_means,environment,True,True,float64,2040,240,10.526315789473683,2040
+env_hum_night_sd_of_daily_means,env_hum_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_hum_night_mean_of_daily_sds,env_hum_night_mean_of_daily_sds,environment,True,True,float64,2040,240,10.526315789473683,2040
+env_temp_full_mean,env_temp_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_temp_full_median,env_temp_full_median,environment,False,True,float64,2041,239,10.482456140350878,818
+env_temp_full_sd,env_temp_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_temp_full_mean_of_daily_means,env_temp_full_mean_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_temp_full_sd_of_daily_means,env_temp_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_temp_full_mean_of_daily_sds,env_temp_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_temp_day_mean,env_temp_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_temp_day_median,env_temp_day_median,environment,False,True,float64,2034,246,10.789473684210527,810
+env_temp_day_sd,env_temp_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_temp_day_mean_of_daily_means,env_temp_day_mean_of_daily_means,environment,True,True,float64,2034,246,10.789473684210527,2034
+env_temp_day_sd_of_daily_means,env_temp_day_sd_of_daily_means,environment,True,True,float64,2034,246,10.789473684210527,2034
+env_temp_day_mean_of_daily_sds,env_temp_day_mean_of_daily_sds,environment,True,True,float64,2034,246,10.789473684210527,2034
+env_temp_night_mean,env_temp_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_temp_night_median,env_temp_night_median,environment,False,True,float64,2040,240,10.526315789473683,864
+env_temp_night_sd,env_temp_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_temp_night_mean_of_daily_means,env_temp_night_mean_of_daily_means,environment,True,True,float64,2040,240,10.526315789473683,2040
+env_temp_night_sd_of_daily_means,env_temp_night_sd_of_daily_means,environment,True,True,float64,2040,240,10.526315789473683,2040
+env_temp_night_mean_of_daily_sds,env_temp_night_mean_of_daily_sds,environment,True,True,float64,2040,240,10.526315789473683,2040
+env_voc_full_mean,env_voc_full_mean,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_voc_full_median,env_voc_full_median,environment,False,True,float64,2041,239,10.482456140350878,83
+env_voc_full_sd,env_voc_full_sd,environment,False,True,float64,2041,239,10.482456140350878,2041
+env_voc_full_mean_of_daily_means,env_voc_full_mean_of_daily_means,environment,True,True,float64,2041,239,10.482456140350878,2041
+env_voc_full_sd_of_daily_means,env_voc_full_sd_of_daily_means,environment,True,True,float64,2041,239,10.482456140350878,2041
+env_voc_full_mean_of_daily_sds,env_voc_full_mean_of_daily_sds,environment,True,True,float64,2041,239,10.482456140350878,2041
+env_voc_day_mean,env_voc_day_mean,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_voc_day_median,env_voc_day_median,environment,False,True,float64,2034,246,10.789473684210527,137
+env_voc_day_sd,env_voc_day_sd,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_voc_day_mean_of_daily_means,env_voc_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_voc_day_sd_of_daily_means,env_voc_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_voc_day_mean_of_daily_sds,env_voc_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,2034
+env_voc_night_mean,env_voc_night_mean,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_voc_night_median,env_voc_night_median,environment,False,True,float64,2040,240,10.526315789473683,176
+env_voc_night_sd,env_voc_night_sd,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_voc_night_mean_of_daily_means,env_voc_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_voc_night_sd_of_daily_means,env_voc_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_voc_night_mean_of_daily_sds,env_voc_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,2040
+env_nox_full_mean,env_nox_full_mean,environment,False,True,float64,2041,239,10.482456140350878,1982
+env_nox_full_median,env_nox_full_median,environment,False,True,float64,2041,239,10.482456140350878,2
+env_nox_full_sd,env_nox_full_sd,environment,False,True,float64,2041,239,10.482456140350878,1982
+env_nox_full_mean_of_daily_means,env_nox_full_mean_of_daily_means,environment,True,True,float64,2041,239,10.482456140350878,1982
+env_nox_full_sd_of_daily_means,env_nox_full_sd_of_daily_means,environment,False,True,float64,2041,239,10.482456140350878,1982
+env_nox_full_mean_of_daily_sds,env_nox_full_mean_of_daily_sds,environment,False,True,float64,2041,239,10.482456140350878,1982
+env_nox_day_mean,env_nox_day_mean,environment,False,True,float64,2034,246,10.789473684210527,1966
+env_nox_day_median,env_nox_day_median,environment,False,True,float64,2034,246,10.789473684210527,4
+env_nox_day_sd,env_nox_day_sd,environment,False,True,float64,2034,246,10.789473684210527,1966
+env_nox_day_mean_of_daily_means,env_nox_day_mean_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,1964
+env_nox_day_sd_of_daily_means,env_nox_day_sd_of_daily_means,environment,False,True,float64,2034,246,10.789473684210527,1966
+env_nox_day_mean_of_daily_sds,env_nox_day_mean_of_daily_sds,environment,False,True,float64,2034,246,10.789473684210527,1966
+env_nox_night_mean,env_nox_night_mean,environment,False,True,float64,2040,240,10.526315789473683,1507
+env_nox_night_median,env_nox_night_median,environment,False,True,float64,2040,240,10.526315789473683,3
+env_nox_night_sd,env_nox_night_sd,environment,False,True,float64,2040,240,10.526315789473683,1511
+env_nox_night_mean_of_daily_means,env_nox_night_mean_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,1505
+env_nox_night_sd_of_daily_means,env_nox_night_sd_of_daily_means,environment,False,True,float64,2040,240,10.526315789473683,1508
+env_nox_night_mean_of_daily_sds,env_nox_night_mean_of_daily_sds,environment,False,True,float64,2040,240,10.526315789473683,1510

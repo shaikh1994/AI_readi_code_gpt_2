@@ -1,0 +1,653 @@
+=== DETECTED RAW JSON STRUCTURE ===
+Stream key: stress
+Measurement key: stress
+{
+  "person_id": "1023",
+  "header": {
+    "uuid": "AIREADI-1023",
+    "creation_date_time": "2025-10-17T19:33:34Z",
+    "user_id": "AIREADI-1023",
+    "schema_id": {
+      "namespace": "",
+      "name": "",
+      "version": ""
+    },
+    "timezone": "pst"
+  },
+  "records": [
+    {
+      "stress": {
+        "value": -2,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-08-30T16:10:52Z"
+      }
+    },
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-08-30T16:11:52Z"
+      }
+    },
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-08-30T16:12:52Z"
+      }
+    },
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-08-30T16:13:52Z"
+      }
+    },
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-08-30T16:14:52Z"
+      }
+    }
+  ]
+}
+{
+  "person_id": "1024",
+  "header": {
+    "uuid": "AIREADI-1024",
+    "creation_date_time": "2025-10-17T19:31:23Z",
+    "user_id": "AIREADI-1024",
+    "schema_id": {
+      "namespace": "",
+      "name": "",
+      "version": ""
+    },
+    "timezone": "pst"
+  },
+  "records": [
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-08-31T17:52:52Z"
+      }
+    },
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-08-31T17:53:52Z"
+      }
+    },
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-08-31T17:54:52Z"
+      }
+    },
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-08-31T17:55:52Z"
+      }
+    },
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-08-31T17:56:52Z"
+      }
+    }
+  ]
+}
+{
+  "person_id": "1026",
+  "header": {
+    "uuid": "AIREADI-1026",
+    "creation_date_time": "2025-10-17T19:58:40Z",
+    "user_id": "AIREADI-1026",
+    "schema_id": {
+      "namespace": "",
+      "name": "",
+      "version": ""
+    },
+    "timezone": "pst"
+  },
+  "records": [
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-09-01T17:40:52Z"
+      }
+    },
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-09-01T17:41:52Z"
+      }
+    },
+    {
+      "stress": {
+        "value": -2,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-09-01T17:42:52Z"
+      }
+    },
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-09-01T17:43:52Z"
+      }
+    },
+    {
+      "stress": {
+        "value": -1,
+        "unit": "stress level"
+      },
+      "effective_time_frame": {
+        "date_time": "2023-09-01T17:44:52Z"
+      }
+    }
+  ]
+}
+
+=== ORIGINAL STRESS FEATURES ===
+wear_stress_day_mean
+wear_stress_day_sd
+wear_stress_night_mean
+wear_stress_night_sd
+wear_stress_mean_of_daily_means
+wear_stress_sd_of_daily_means
+wear_stress_mean_of_daily_sds
+
+=== ORIGINAL FEATURE DISTRIBUTIONS ===
+                                  count    mean     std     min      1%      5%     25%     50%     75%     95%     99%     max
+wear_stress_day_mean             1996.0  59.215  17.276  12.702  19.455  29.502  46.750  59.818  72.548  86.130  92.353  96.259
+wear_stress_day_sd               1994.0  20.105   5.881   2.554   5.033   8.647  16.565  20.989  24.532  28.061  30.337  45.068
+wear_stress_night_mean           1983.0  42.042  21.942   4.035   7.455  11.985  22.741  40.815  58.377  81.485  91.119  97.554
+wear_stress_night_sd             1983.0  17.323   5.303   1.816   4.540   7.836  14.033  17.574  20.661  25.908  29.795  46.342
+wear_stress_mean_of_daily_means  1996.0  51.774  17.932   9.621  16.515  24.239  38.043  50.879  64.946  81.918  90.759  95.361
+wear_stress_sd_of_daily_means    1986.0   9.720   4.651   0.708   2.086   3.605   6.413   8.930  12.237  17.949  22.915  43.696
+wear_stress_mean_of_daily_sds    1994.0  19.346   5.392   1.882   4.452   8.554  16.384  20.064  23.236  26.772  29.483  34.093
+
+=== ORIGINAL FEATURE MISSINGNESS ===
+                                 available  missing  missing_pct
+wear_stress_day_mean                  1996      284       12.456
+wear_stress_day_sd                    1994      286       12.544
+wear_stress_night_mean                1983      297       13.026
+wear_stress_night_sd                  1983      297       13.026
+wear_stress_mean_of_daily_means       1996      284       12.456
+wear_stress_sd_of_daily_means         1986      294       12.895
+wear_stress_mean_of_daily_sds         1994      286       12.544
+
+=== ORIGINAL FEATURE CORRELATIONS ===
+                                 wear_stress_day_mean  wear_stress_day_sd  wear_stress_night_mean  wear_stress_night_sd  wear_stress_mean_of_daily_means  wear_stress_sd_of_daily_means  wear_stress_mean_of_daily_sds
+wear_stress_day_mean                            1.000              -0.740                   0.838                -0.123                            0.951                         -0.088                         -0.521
+wear_stress_day_sd                             -0.740               1.000                  -0.751                 0.507                           -0.772                          0.308                          0.835
+wear_stress_night_mean                          0.838              -0.751                   1.000                -0.204                            0.941                         -0.134                         -0.759
+wear_stress_night_sd                           -0.123               0.507                  -0.204                 1.000                           -0.167                          0.376                          0.599
+wear_stress_mean_of_daily_means                 0.951              -0.772                   0.941                -0.167                            1.000                         -0.169                         -0.655
+wear_stress_sd_of_daily_means                  -0.088               0.308                  -0.134                 0.376                           -0.169                          1.000                          0.178
+wear_stress_mean_of_daily_sds                  -0.521               0.835                  -0.759                 0.599                           -0.655                          0.178                          1.000
+
+=== PROCESSING STATUS ===
+status
+processed           1996
+no_valid_records     116
+file_missing          97
+no_records            71
+
+=== RECORD-LEVEL QC ===
+raw_records                       47594003
+zero_records                        134095
+negative_records                  26881018
+minus_1_records                   21315189
+minus_2_records                    5565829
+other_negative_records                   0
+missing_values                           0
+invalid_timestamps                       0
+above_100                                2
+fractional_records                       0
+raw_valid_range_records           20712983
+duplicates_removed                   42542
+conflicting_timestamps                1738
+conflicting_records_removed           3476
+mixed_valid_invalid_timestamps       14856
+clean_records                     20698321
+clean_zero_records                  134081
+zero_only_valid_days                    20
+timezone_mismatch                        0
+
+=== MEASUREMENT UNITS ===
+{'stress level': 47594003}
+
+=== NEGATIVE SENTINEL VALUES ===
+{-1: 21315189, -2: 5565829}
+
+=== COMPLETE STRESS VALUE DISTRIBUTION ===
+ stress_score    count  percentage
+           -2  5565829    11.69439
+           -1 21315189    44.78545
+            0   134095     0.28175
+            1   247997     0.52107
+            2   206564     0.43401
+            3   191907     0.40322
+            4   185958     0.39072
+            5   181595     0.38155
+            6   180891     0.38007
+            7   182203     0.38283
+            8   184665     0.38800
+            9   187847     0.39469
+           10   193826     0.40725
+           11   201155     0.42265
+           12   209018     0.43917
+           13   215852     0.45353
+           14   220867     0.46406
+           15   232026     0.48751
+           16   239296     0.50279
+           17   243899     0.51246
+           18   249238     0.52368
+           19   242052     0.50858
+           20   220814     0.46395
+           21   193750     0.40709
+           22   181138     0.38059
+           23   174611     0.36688
+           24   226473     0.47584
+           25    55818     0.11728
+           26    21281     0.04471
+           27    42701     0.08972
+           28    40811     0.08575
+           29   111467     0.23420
+           30   302765     0.63614
+           31   171885     0.36115
+           32   175110     0.36792
+           33   342302     0.71921
+           34   161357     0.33903
+           35   160583     0.33740
+           36   305494     0.64187
+           37   148432     0.31187
+           38   146454     0.30772
+           39   286454     0.60187
+           40   140626     0.29547
+           41   138265     0.29051
+           42   270118     0.56755
+           43   132143     0.27765
+           44   129470     0.27203
+           45   253556     0.53275
+           46   124787     0.26219
+           47   122432     0.25724
+           48   241758     0.50796
+           49   119230     0.25051
+           50   118447     0.24887
+           51   233914     0.49148
+           52   116867     0.24555
+           53   116303     0.24436
+           54   233096     0.48976
+           55   116987     0.24580
+           56   118459     0.24889
+           57   238949     0.50206
+           58   121867     0.25606
+           59   124198     0.26095
+           60   255933     0.53774
+           61   133949     0.28144
+           62   138823     0.29168
+           63   294074     0.61788
+           64   160165     0.33652
+           65   169677     0.35651
+           66   367391     0.77193
+           67   196700     0.41329
+           68   204436     0.42954
+           69   426697     0.89654
+           70   226936     0.47682
+           71   225898     0.47464
+           72   461715     0.97011
+           73   234210     0.49210
+           74   235114     0.49400
+           75   479140     1.00672
+           76   239501     0.50322
+           77   233534     0.49068
+           78   460934     0.96847
+           79   227979     0.47901
+           80   225689     0.47420
+           81   441376     0.92738
+           82   216122     0.45410
+           83   212754     0.44702
+           84   412652     0.86703
+           85   201336     0.42303
+           86   196913     0.41373
+           87   382856     0.80442
+           88   186874     0.39264
+           89   183059     0.38463
+           90   352149     0.73990
+           91   170218     0.35765
+           92   165791     0.34834
+           93   320990     0.67443
+           94   152291     0.31998
+           95   145253     0.30519
+           96   253785     0.53323
+           97   111049     0.23333
+           98    94286     0.19810
+           99   101159     0.21255
+          100     1452     0.00305
+          101        2     0.00000
+
+=== PARTICIPANT SAMPLING INTERVALS ===
+                          count    mean     std   min    1%    5%   25%   50%   75%   95%   99%     max
+median_sampling_seconds  1994.0  60.843  27.922  60.0  60.0  60.0  60.0  60.0  60.0  60.0  60.0  1260.0
+p25_sampling_seconds     1994.0  60.782  27.533  60.0  60.0  60.0  60.0  60.0  60.0  60.0  60.0  1260.0
+p75_sampling_seconds     1994.0  61.204  29.112  60.0  60.0  60.0  60.0  60.0  60.0  60.0  60.0  1260.0
+
+=== MOST COMMON SAMPLING INTERVALS ===
+ interval_seconds    count
+             60.0 18533374
+            120.0  1016047
+            180.0   414322
+            240.0   219531
+            300.0   133246
+            360.0    85368
+            420.0    57310
+            480.0    40567
+            540.0    29468
+            600.0    22474
+            660.0    17372
+            720.0    13853
+            780.0    11192
+            840.0     9242
+            900.0     7733
+            960.0     6764
+           1020.0     5695
+           1080.0     5144
+           1140.0     4451
+           1200.0     3950
+           1260.0     3474
+           1320.0     3120
+           1380.0     2774
+           1440.0     2543
+           1500.0     2297
+           1560.0     2166
+           1620.0     1961
+           1680.0     1801
+           1740.0     1714
+           1800.0     1574
+
+=== RECORDING DAY DISTRIBUTIONS ===
+                       count    mean    std  min   1%   5%   25%   50%   75%   95%    99%   max
+recorded_days         2280.0  15.474  8.749  0.0  0.0  0.0  13.0  15.0  17.0  27.0  54.05  93.0
+valid_recorded_days   2280.0  10.674  4.786  0.0  0.0  0.0  11.0  12.0  13.0  15.0  20.00  42.0
+zero_only_valid_days  2280.0   0.009  0.102  0.0  0.0  0.0   0.0   0.0   0.0   0.0   0.00   2.0
+
+=== DAILY STRESS DISTRIBUTIONS ===
+                 count     mean      std  min      1%      5%      25%      50%       75%       95%       99%       max
+n_records      24336.0  850.523  353.757  1.0   1.000   5.000  657.000  956.000  1106.000  1267.000  1354.000  1436.000
+valid_hours    24336.0   19.686    6.943  1.0   1.000   2.000   17.000   24.000    24.000    24.000    24.000    25.000
+valid_minutes  24336.0  850.523  353.757  1.0   1.000   5.000  657.000  956.000  1106.000  1267.000  1354.000  1436.000
+mean_stress    24336.0   51.263   20.603  0.0   9.318  17.811   35.617   51.455    66.964    84.735    93.004    99.000
+sd_stress      23578.0   19.423    6.799  0.0   3.153   6.785   15.404   19.929    24.179    29.752    33.376    47.376
+min_stress     24336.0   14.622   19.624  0.0   0.000   0.000    0.000    5.000    24.000    60.000    80.000    99.000
+max_stress     24336.0   93.337   13.504  0.0  17.000  70.000   94.000   98.000    99.000    99.000   100.000   100.000
+n_zero         24336.0    5.510   21.787  0.0   0.000   0.000    0.000    0.000     1.000    33.000    90.650   799.000
+
+=== DAYTIME/NIGHTTIME RECORD COUNTS ===
+        candidate_dates  participants  total_records  zero_records
+period                                                            
+day               23392          1996       12274972         42197
+night             23274          1983        8423349         91884
+
+=== DAYTIME/NIGHTTIME COVERAGE ===
+
+Period: day
+                 count     mean      std  min      1%      5%      25%      50%      75%      95%      99%      max
+n_records      23392.0  524.751  204.866  1.0   1.000  26.000  430.000  569.000  670.000  783.000  844.000  899.000
+valid_hours    23392.0   12.917    3.796  1.0   1.000   2.000   13.000   15.000   15.000   15.000   15.000   15.000
+valid_minutes  23392.0  524.751  204.866  1.0   1.000  26.000  430.000  569.000  670.000  783.000  844.000  899.000
+mean_stress    23392.0   58.160   19.917  0.0  11.748  22.741   44.368   59.525   73.855   88.066   94.018   99.923
+sd_stress      23069.0   17.879    6.629  0.0   2.828   6.082   13.605   18.456   22.499   28.083   31.793   47.376
+
+Period: night
+                 count     mean      std  min     1%      5%      25%      50%      75%      95%      99%      max
+n_records      23274.0  361.921  152.112  1.0  1.000  47.000  296.000  409.000  479.000  528.000  537.000  596.000
+valid_hours    23274.0    7.602    2.603  1.0  1.000   2.000    7.000    9.000    9.000    9.000    9.000   10.000
+valid_minutes  23274.0  361.921  152.112  1.0  1.000  47.000  296.000  409.000  479.000  528.000  537.000  596.000
+mean_stress    23274.0   42.213   23.705  0.0  5.137   9.414   21.280   40.194   60.000   83.968   93.755   99.556
+sd_stress      22730.0   14.447    5.973  0.0  2.002   4.852   10.325   14.388   18.215   24.668   29.362   40.800
+
+=== DAILY ELIGIBILITY SENSITIVITY ===
+   criterion  minimum_hours  minimum_minutes  retained_days  participants_1plus  participants_3plus  participants_5plus  mean_stress_3plus  median_stress_3plus  between_day_sd_3plus  within_day_sd_3plus
+   Any valid              1                1          24336                1996                1972                1955             51.616               50.660                 9.732               19.397
+     4 hours              4                1          22758                1989                1968                1950             51.993               51.311                 8.187               19.622
+     6 hours              6                1          22507                1989                1965                1947             52.058               51.434                 7.965               19.672
+     8 hours              8                1          22175                1984                1963                1945             52.120               51.439                 7.774               19.759
+    10 hours             10                1          21538                1982                1960                1938             52.215               51.612                 7.451               19.900
+    12 hours             12                1          20543                1978                1957                1927             52.242               51.495                 7.091               20.036
+  6h + 60min              6               60          22435                1989                1965                1947             52.064               51.458                 7.906               19.680
+  8h + 60min              8               60          22154                1984                1963                1945             52.123               51.439                 7.755               19.760
+ 8h + 120min              8              120          22146                1984                1963                1945             52.121               51.439                 7.746               19.761
+10h + 120min             10              120          21533                1982                1960                1938             52.217               51.612                 7.445               19.899
+10h + 180min             10              180          21519                1982                1960                1938             52.218               51.612                 7.439               19.899
+10h + 240min             10              240          21483                1982                1960                1936             52.205               51.612                 7.431               19.902
+10h + 300min             10              300          21390                1980                1958                1934             52.199               51.640                 7.402               19.914
+10h + 600min             10              600          18911                1963                1926                1880             51.895               51.528                 6.736               20.189
+12h + 300min             12              300          20480                1977                1956                1925             52.219               51.528                 7.063               20.048
+
+=== PERIOD ELIGIBILITY SENSITIVITY ===
+period  minimum_hours  minimum_minutes  retained_dates  participants_3plus  participants_5plus  mean_stress_3plus  median_stress_3plus
+   day              1                1           23392                1970                1950             58.475               58.439
+   day              2               30           22147                1966                1947             59.013               59.436
+   day              4               60           21741                1965                1946             59.211               59.626
+   day              4               90           21694                1965                1945             59.214               59.626
+   day              4              120           21624                1965                1944             59.201               59.648
+   day              6               60           21429                1964                1942             59.268               59.803
+   day              6               90           21413                1964                1942             59.263               59.820
+   day              6              120           21378                1964                1941             59.249               59.820
+   day              6              180           21205                1961                1935             59.179               59.786
+   day              8              180           20728                1957                1928             59.221               59.683
+   day              8              240           20531                1951                1922             59.134               59.626
+ night              1                1           23274                1968                1947             42.586               40.497
+ night              2               30           22232                1957                1930             42.419               40.543
+ night              4               60           19659                1933                1899             41.493               39.542
+ night              4               90           19618                1932                1898             41.447               39.541
+ night              4              120           19561                1929                1896             41.431               39.499
+ night              6               60           19396                1929                1886             41.346               39.404
+ night              6               90           19372                1929                1885             41.337               39.404
+ night              6              120           19333                1927                1882             41.339               39.404
+ night              6              180           19141                1924                1876             41.322               39.418
+ night              8              180           17046                1896                1835             41.536               39.348
+ night              8              240           16699                1894                1817             41.479               39.447
+
+=== ZERO SCORE DIAGNOSTICS ===
+Participants with valid stress records: 1996
+Participants with at least one zero: 1210
+Participants with exclusively zero scores: 0
+Participants with >50% zero scores: 0
+count    1996.000
+mean        0.628
+std         1.813
+min         0.000
+1%          0.000
+5%          0.000
+25%         0.000
+50%         0.031
+75%         0.432
+95%         3.391
+99%         7.278
+max        35.052
+
+=== ZERO-ONLY DATE COVERAGE ===
+Zero-only dates: 20
+               count  mean    std  min   1%   5%  25%  50%  75%   95%   99%  max
+n_records       20.0  1.35  1.182  1.0  1.0  1.0  1.0  1.0  1.0  3.15  5.43  6.0
+valid_hours     20.0  1.00  0.000  1.0  1.0  1.0  1.0  1.0  1.0  1.00  1.00  1.0
+valid_minutes   20.0  1.35  1.182  1.0  1.0  1.0  1.0  1.0  1.0  3.15  5.43  6.0
+
+=== STRESS CATEGORY DISTRIBUTIONS ===
+              count    mean     std  min     1%     5%     25%     50%     75%     95%     99%      max
+pct_resting  1996.0  25.103  24.886  0.0  0.000  0.000   1.318  17.782  44.207  71.325  84.969   94.325
+pct_low      1996.0  20.450  11.392  0.0  0.000  0.787  13.218  20.288  27.316  39.327  51.224   80.796
+pct_medium   1996.0  26.838  12.355  0.0  0.643  7.136  17.934  26.833  35.481  46.075  54.616  100.000
+pct_high     1996.0  27.609  23.262  0.0  1.293  3.232  10.223  20.112  38.907  79.293  98.853  100.000
+
+=== MANIFEST RECORD COUNT AGREEMENT ===
+
+manifest_count_difference
+Participants compared: 2112
+Exact matches: 2112
+count    2112.0
+mean        0.0
+std         0.0
+min         0.0
+1%          0.0
+5%          0.0
+25%         0.0
+50%         0.0
+75%         0.0
+95%         0.0
+99%         0.0
+max         0.0
+
+manifest_nonmissing_count_difference
+Participants compared: 2112
+Exact matches: 2112
+count    2112.0
+mean        0.0
+std         0.0
+min         0.0
+1%          0.0
+5%          0.0
+25%         0.0
+50%         0.0
+75%         0.0
+95%         0.0
+99%         0.0
+max         0.0
+
+manifest_valid_range_count_difference
+Participants compared: 2112
+Exact matches: 0
+count      2112.000
+mean     -12727.756
+std       10803.323
+min     -121908.000
+1%       -67594.510
+5%       -27226.000
+25%      -14554.500
+50%      -10377.000
+75%       -7597.750
+95%       -3640.650
+99%        -242.770
+max          -1.000
+
+=== MANIFEST MEAN AGREEMENT ===
+                                            count     mean      std     min      1%       5%      25%      50%      75%      95%     99%      max
+raw_mean_stress_manifest_abs_diff          2112.0   0.0025   0.0015  0.0000  0.0000   0.0002   0.0012   0.0025   0.0038   0.0048   0.005   0.0052
+nonnegative_mean_stress_manifest_abs_diff  1996.0  26.8408  12.7430  2.0570  7.0310  10.2242  17.9439  24.9396  33.0094  50.1543  69.517  91.0584
+positive_mean_stress_manifest_abs_diff     1996.0  27.0289  12.6074  2.4048  7.3473  10.8384  18.2225  25.0045  33.0122  50.1624  69.518  91.0584
+clean_mean_stress_manifest_abs_diff        1996.0  26.8409  12.7424  2.0570  7.0310  10.2242  17.9439  24.9396  33.0094  50.1543  69.517  91.0584
+
+=== SAMPLE PARTICIPANTS ===
+
+Participant: 1023
+person_id       date  n_records  valid_hours  valid_minutes  mean_stress  sd_stress  min_stress  max_stress  n_zero  n_resting  n_low  n_medium  n_high
+     1023 2023-08-30        449           15            449       52.385     17.453          15          96       0          8    218       171      52
+     1023 2023-08-31        957           24            957       33.393     14.646           2          93       0        407    423       112      15
+     1023 2023-09-01        902           24            902       25.274     14.154           0          87       5        747     90        49      16
+     1023 2023-09-02       1014           24           1014       37.061     23.376           1          96       0        529    206       184      95
+     1023 2023-09-03       1010           24           1010       33.682     16.543           7          96       0        506    345       124      35
+     1023 2023-09-04        971           24            971       37.037     20.475           0          96       4        465    284       153      69
+     1023 2023-09-05        873           24            873       36.978     16.734           6          92       0        344    334       164      31
+     1023 2023-09-06        800           22            800       40.011     24.104           2          99       0        392    153       176      79
+     1023 2023-09-07        667           24            667       40.255     14.873           5          87       0        153    360       140      14
+     1023 2023-09-08        957           24            957       36.076     23.510           1          96       0        487    186       239      45
+     1023 2023-09-09       1157           24           1157       43.776     17.699           1          94       0        267    482       368      40
+     1023 2023-09-10        668           24            668       36.150     17.430           2          93       0        319    205       125      19
+     1023 2023-09-11        449            9            449       21.038      7.871           0          84       2        428     16         4       1
+
+Participant: 1024
+person_id       date  n_records  valid_hours  valid_minutes  mean_stress  sd_stress  min_stress  max_stress  n_zero  n_resting  n_low  n_medium  n_high
+     1024 2023-08-31        495           11            495       19.867     17.397           0          96      15        385     79        24       7
+     1024 2023-09-01        762           20            762       50.016     30.881           0          99       5        233    154       152     223
+     1024 2023-09-02        977           24            977       47.041     33.563           0          99       1        385     79       203     310
+     1024 2023-09-03       1008           24           1008       46.486     24.997           1          99       0        263    294       309     142
+     1024 2023-09-04       1263           24           1263       19.613     16.672           0          84       9        942    242        70       9
+     1024 2023-09-05       1045           24           1045       38.136     27.931           0          99      10        459    259       197     130
+     1024 2023-09-06       1007           24           1007       44.311     31.719           0          99       3        418    149       191     249
+     1024 2023-09-07       1143           24           1143       39.192     25.775           1          96       0        442    269       326     106
+     1024 2023-09-08       1094           24           1094       58.362     29.321           6          99       0        265    163       203     463
+     1024 2023-09-09        965           24            965       64.251     23.952          13          99       0         38    313       195     419
+     1024 2023-09-10        998           24            998       60.372     23.000          19         100       0         16    381       232     369
+     1024 2023-09-11        568           18            568       54.542     24.735           7          99       0        101    153       163     151
+
+Participant: 1123
+person_id       date  n_records  valid_hours  valid_minutes  mean_stress  sd_stress  min_stress  max_stress  n_zero  n_resting  n_low  n_medium  n_high
+     1123 2024-01-17        561           11            561       81.357      6.980          56          98       0          0      0        95     466
+     1123 2024-01-19        998           24            998       49.290     21.660          13          97       0        126    432       287     153
+     1123 2024-01-20       1073           24           1073       53.534     21.736           8          99       0        120    337       443     173
+
+Participant: 1366
+person_id       date  n_records  valid_hours  valid_minutes  mean_stress  sd_stress  min_stress  max_stress  n_zero  n_resting  n_low  n_medium  n_high
+     1366 2024-07-19        586           13            586       70.947     15.518          31          99       0          0     62       340     184
+     1366 2024-07-20       1314           24           1314       61.946     16.367          31          97       0          0    361       641     312
+     1366 2024-07-21       1119           22           1119       63.347     14.654          24          97       0          1    246       651     221
+     1366 2024-07-22       1008           24           1008       69.633     20.089          15          99       0         36    143       407     422
+     1366 2024-07-23        673           20            673       60.031     21.334           9          99       0         23    241       232     177
+     1366 2024-07-24       1103           24           1103       67.005     16.529          16          98       0          6    198       564     335
+     1366 2024-07-25       1136           24           1136       67.561     15.453          20          99       0          3    184       634     315
+     1366 2024-07-26       1218           24           1218       66.296     17.006          31          99       0          0    264       592     362
+     1366 2024-07-27        770           21            770       52.619     14.746          19          95       0          5    357       360      48
+     1366 2024-07-28        933           24            933       61.932     19.011           1          98       0         36    198       455     244
+     1366 2024-07-29       1048           24           1048       58.535     17.275          17          98       0          2    384       477     185
+     1366 2024-07-30        231            7            231       52.870     18.513          22          94       0          4    123        65      39
+
+=== PROCESSING ERRORS ===
+Number of errors: 0
+
+=== GENERATED FILES ===
+stress_qc.csv (2280, 40)
+stress_daily_diagnostic.csv (24336, 14)
+stress_period_diagnostic.csv (46666, 15)
+stress_value_distribution.csv (104, 3)
+stress_sampling_intervals.csv (2035, 2)
+stress_sensitivity.csv (15, 11)
+stress_period_sensitivity.csv (22, 8)
+stress_zero_diagnostic.csv (1996, 7)
+stress_category_diagnostic.csv (1996, 10)
+
+=== VALIDATION ===
+Total participants: 2280
+Unique participants: 2280
+All structural assertions passed.
+Original wearable summary unchanged.
+Merged dataset unchanged.

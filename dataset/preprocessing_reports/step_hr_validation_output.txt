@@ -1,0 +1,240 @@
+=== HEART RATE SUPPORT STATUS ===
+status
+processed       2104
+file_missing      96
+no_records        80
+
+=== HEART RATE RECORD QUALITY ===
+raw_hr_records            22058258
+zero_hr_records            1214595
+missing_hr_records               0
+negative_hr_records              0
+positive_hr_records       20843663
+plausible_hr_records      20843661
+unexpected_units                 0
+invalid_timestamps               0
+duplicate_records            10846
+conflicting_timestamps        2434
+
+Zero HR percentage: 5.506
+
+=== HR DAILY SUPPORT DISTRIBUTION ===
+       hr_total_records  hr_zero_records  hr_valid_records  hr_valid_hours  hr_valid_minutes
+count         35206.000        35206.000         35206.000       35206.000         35206.000
+mean            626.102           34.444           591.658          13.803           591.165
+std             444.962           39.152           480.348          10.833           479.478
+min               1.000            0.000             0.000           0.000             0.000
+1%               32.050            0.000             0.000           0.000             0.000
+5%               55.000            0.000             0.000           0.000             0.000
+25%              90.000            0.000             0.000           0.000             0.000
+50%             820.000            9.000           806.000          20.000           806.000
+75%            1043.000           90.000          1042.000          24.000          1042.000
+95%            1141.000           90.000          1140.000          24.000          1139.000
+99%            1194.000           92.000          1193.000          24.000          1192.000
+max            2085.000          175.000          2085.000          25.000          1327.000
+
+=== ZERO-STEP DAYS AND VALID HR ===
+                       days  hr_data_available  no_valid_hr  any_valid_hr  valid_hr_8plus_hours  valid_hr_10plus_hours  valid_hr_300plus_minutes  valid_hr_600plus_minutes
+zero_position                                                                                                                                                             
+after_positive_days    7833               7503         6178          1325                   149                     99                       120                        34
+all_zero_participant   1893               1450         1443             7                     0                      0                         0                         0
+before_positive_days   2398               1990         1854           136                     0                      0                         0                         0
+between_positive_days  1765               1191          852           339                    59                     49                        49                        22
+
+=== ALL-ZERO PARTICIPANTS ===
+Participants: 121
+Participants with any valid HR: 7
+Participants with >=3 days of HR >=10h: 0
+Participants with >=3 days of HR >=600min: 0
+           recorded_days  days_with_hr_data  days_with_valid_hr  days_hr_10plus_hours  days_hr_600plus_minutes
+person_id                                                                                                     
+1059                  14                 14                   0                     0                        0
+1078                  15                 15                   0                     0                        0
+1082                  19                 19                   0                     0                        0
+1107                  15                 15                   0                     0                        0
+1108                  14                 14                   0                     0                        0
+1127                  15                 15                   0                     0                        0
+1130                  15                 15                   0                     0                        0
+1150                  13                 13                   0                     0                        0
+1162                  20                 20                   0                     0                        0
+1265                  19                 19                   0                     0                        0
+1279                  14                 14                   0                     0                        0
+1319                  14                 14                   0                     0                        0
+1342                  19                 19                   0                     0                        0
+1375                  16                 16                   0                     0                        0
+1395                   3                  3                   0                     0                        0
+1459                  16                 16                   0                     0                        0
+1460                  16                 16                   0                     0                        0
+1517                   8                  8                   0                     0                        0
+1560                  19                 19                   0                     0                        0
+1561                   7                  7                   1                     0                        0
+
+=== ZERO-DURATION STEP MATCHING ===
+Positive zero-duration records: 1584
+Participants: 334
+Total associated steps: 138426.0
+
+matching_start: 158 records
+Associated steps: 12695.0
+
+matching_end: 1,151 records
+Associated steps: 104066.0
+
+matching_interval: 1,244 records
+Associated steps: 110800.0
+
+matching_within_60sec: 1,263 records
+Associated steps: 112194.0
+
+=== PARTICIPANT 1366 ===
+Zero-duration records: 1161
+Associated steps: 105057.0
+matching_start             63
+matching_end             1144
+matching_interval        1144
+matching_within_60sec    1144
+
+Example records:
+person_id                 timestamp activity  steps  matching_start  matching_end  matching_interval  matching_within_60sec  nearest_matching_seconds
+     1366 2024-07-19 17:59:52+00:00  walking    6.0           False          True               True                   True                       0.0
+     1366 2024-07-19 18:43:52+00:00  walking   70.0           False          True               True                   True                       0.0
+     1366 2024-07-19 19:00:52+00:00  walking   70.0           False          True               True                   True                       0.0
+     1366 2024-07-19 19:01:52+00:00  walking  102.0           False          True               True                   True                       0.0
+     1366 2024-07-19 19:06:52+00:00  walking   38.0           False          True               True                   True                       0.0
+     1366 2024-07-19 19:15:52+00:00  walking  102.0            True          True               True                   True                       0.0
+     1366 2024-07-19 19:29:52+00:00  walking  102.0           False          True               True                   True                       0.0
+     1366 2024-07-19 19:30:52+00:00  generic   96.0           False          True               True                   True                       0.0
+     1366 2024-07-19 19:37:52+00:00  walking  134.0           False          True               True                   True                       0.0
+     1366 2024-07-19 19:41:52+00:00  walking  102.0            True          True               True                   True                       0.0
+     1366 2024-07-19 19:42:52+00:00  walking  102.0           False          True               True                   True                       0.0
+     1366 2024-07-19 19:45:52+00:00  walking   70.0           False          True               True                   True                       0.0
+     1366 2024-07-19 19:46:52+00:00  walking   38.0           False          True               True                   True                       0.0
+     1366 2024-07-19 19:47:52+00:00  generic  128.0           False          True               True                   True                       0.0
+     1366 2024-07-19 20:11:52+00:00  walking  102.0           False          True               True                   True                       0.0
+     1366 2024-07-19 20:14:52+00:00  walking   70.0           False          True               True                   True                       0.0
+     1366 2024-07-19 20:15:52+00:00  generic  160.0           False          True               True                   True                       0.0
+     1366 2024-07-19 20:30:52+00:00  walking   70.0           False          True               True                   True                       0.0
+     1366 2024-07-19 20:33:52+00:00  walking  102.0           False          True               True                   True                       0.0
+     1366 2024-07-19 20:41:52+00:00  walking  102.0           False          True               True                   True                       0.0
+
+=== UPDATED SENSITIVITY ANALYSIS ===
+                                criterion  retained_days  zero_step_days  participants_1plus  participants_3plus  participants_5plus  mean_daily_steps_3plus  median_daily_steps_3plus
+                      All diagnostic days          34360           11757                2066                2044                2036                6286.166                  5774.025
+                      Step coverage >=16h          30268            9690                2045                2036                2028                6839.721                  6223.462
+                    Valid HR in >=8 hours          21696             204                1939                1927                1911                9229.561                  8473.182
+                   Valid HR in >=10 hours          21114             145                1939                1926                1905                9416.421                  8657.514
+                   Valid HR in >=12 hours          20190              99                1937                1924                1896                9651.518                  8841.668
+           Coverage >=16h + HR >=10 hours          19680             140                1937                1919                1897                9650.383                  8863.111
+        Coverage >=16h + HR >=300 minutes          19829             161                1937                1920                1899                9591.871                  8785.794
+        Coverage >=16h + HR >=600 minutes          18550              54                1934                1911                1876                9998.438                  9149.800
+Coverage >=16h + HR >=10h + >=300 minutes          19620             134                1937                1919                1896                9672.957                  8885.364
+Coverage >=16h + HR >=10h + >=600 minutes          18550              54                1934                1911                1876                9998.438                  9149.800
+
+=== SAMPLE DAILY PROFILES ===
+
+Participant: 1023
+      date  steps_proportional  recorded_hours  hr_total_records  hr_zero_records  hr_valid_records  hr_valid_hours  hr_valid_minutes
+2023-08-30             10255.0           14.84             630.0              7.0             623.0            15.0             623.0
+2023-08-31             11199.0           24.00            1086.0              2.0            1084.0            24.0            1084.0
+2023-09-01             12231.0           24.00            1038.0              0.0            1038.0            24.0            1038.0
+2023-09-02             17676.8           24.00            1046.0              0.0            1046.0            24.0            1046.0
+2023-09-03              2945.2           24.00            1010.0              0.0            1010.0            24.0            1010.0
+2023-09-04             14300.0           24.00            1088.0              0.0            1088.0            24.0            1088.0
+2023-09-05             13405.0           24.00            1023.0              5.0            1018.0            24.0            1018.0
+2023-09-06             18568.0           24.00             918.0             12.0             906.0            22.0             906.0
+2023-09-07              9558.0           24.00            1007.0              0.0            1007.0            24.0            1007.0
+2023-09-08             11997.0           24.00            1008.0              0.0            1008.0            24.0            1008.0
+2023-09-09             11987.0           24.00            1137.0              0.0            1137.0            24.0            1137.0
+2023-09-10             12494.0           24.00            1033.0              1.0            1032.0            24.0            1032.0
+2023-09-11              1530.0           24.00             349.0             59.0             290.0             9.0             290.0
+2023-09-12                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-13                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-14                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-15                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-16                 0.0           12.55              47.0             47.0               0.0             0.0               0.0
+
+Participant: 1123
+      date  steps_proportional  recorded_hours  hr_total_records  hr_zero_records  hr_valid_records  hr_valid_hours  hr_valid_minutes
+2024-01-17              4886.0           11.35             484.0              2.0             482.0            11.0             482.0
+2024-01-18             26290.0           24.00             995.0              0.0             995.0            24.0             995.0
+2024-01-19             16570.0           24.00            1060.0              0.0            1060.0            24.0            1060.0
+2024-01-20             10820.0           24.00             872.0              1.0             871.0            24.0             871.0
+2024-01-21                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-01-22                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-01-23                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-01-24                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-01-25                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-01-26                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-01-27                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-01-28                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-01-29                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-01-30                 0.0           19.78              74.0             74.0               0.0             0.0               0.0
+
+Participant: 1024
+      date  steps_proportional  recorded_hours  hr_total_records  hr_zero_records  hr_valid_records  hr_valid_hours  hr_valid_minutes
+2023-08-31              2044.0           13.14             476.0             11.0             465.0            11.0             465.0
+2023-09-01             16775.0           24.00             949.0             17.0             932.0            20.0             932.0
+2023-09-02             21695.0           24.00            1176.0              0.0            1176.0            24.0            1176.0
+2023-09-03              2286.0           24.00            1102.0              0.0            1102.0            24.0            1102.0
+2023-09-04              1506.0           24.00             989.0              0.0             989.0            24.0             989.0
+2023-09-05             20329.0           24.00            1088.0              0.0            1088.0            24.0            1088.0
+2023-09-06              1960.0           24.00            1146.0              0.0            1146.0            24.0            1146.0
+2023-09-07              5248.0           24.00            1041.0              6.0            1035.0            24.0            1035.0
+2023-09-08             12967.0           24.00            1158.0              0.0            1158.0            24.0            1158.0
+2023-09-09             15684.0           24.00            1114.0              0.0            1114.0            24.0            1114.0
+2023-09-10             14402.0           24.00            1077.0              0.0            1077.0            24.0            1077.0
+2023-09-11              8359.0           24.00             841.0             25.0             816.0            18.0             816.0
+2023-09-12                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-13                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-14                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-15                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-16                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-17                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-18                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-19                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-20                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-21                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-22                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-23                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-24                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2023-09-25                 0.0           19.31              73.0             73.0               0.0             0.0               0.0
+
+Participant: 1366
+      date  steps_proportional  recorded_hours  hr_total_records  hr_zero_records  hr_valid_records  hr_valid_hours  hr_valid_minutes
+2024-07-19              5186.0           13.55             451.0              9.0             442.0            14.0             442.0
+2024-07-20              5279.0           24.00             895.0              0.0             895.0            24.0             895.0
+2024-07-21              4928.0           24.00             833.0             14.0             819.0            22.0             819.0
+2024-07-22             16156.0           24.00             957.0              0.0             957.0            24.0             957.0
+2024-07-23             14625.0           24.00             805.0             23.0             782.0            20.0             782.0
+2024-07-24              8946.0           24.00             975.0              0.0             975.0            24.0             975.0
+2024-07-25             24651.0           24.00            1005.0              1.0            1004.0            24.0            1004.0
+2024-07-26              1598.0           24.00             956.0              0.0             956.0            24.0             956.0
+2024-07-27              4580.0           24.00             762.0             13.0             749.0            21.0             749.0
+2024-07-28              9802.0           24.00             991.0              0.0             991.0            24.0             991.0
+2024-07-29              8395.0           24.00             946.0              0.0             946.0            24.0             946.0
+2024-07-30               904.0           24.00             305.0             66.0             239.0             7.0             239.0
+2024-07-31                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-08-01                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-08-02                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-08-03                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-08-04                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-08-05                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-08-06                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-08-07                 0.0           22.18              84.0             84.0               0.0             0.0               0.0
+2024-08-08                 0.0           24.00              90.0             90.0               0.0             0.0               0.0
+2024-08-09                 0.0           15.41              58.0             58.0               0.0             0.0               0.0
+
+=== HR PROCESSING ERRORS ===
+Errors: 0
+
+=== GENERATED FILES ===
+step_hr_support_qc.csv: (2280, 12)
+step_hr_daily_support.csv: (35206, 11)
+step_zero_duration_diagnostic.csv: (1584, 9)
+step_daily_with_hr_support.csv: (38491, 26)
+step_hr_sensitivity.csv: (10, 8)
+
+=== FINAL VALIDATION ===
+Total participants: 2280
+Unique participants: 2280
+Original wearable summary remains unchanged.

@@ -1,0 +1,20 @@
+field_id,feature,code,count,exact_mapping_rows,response_definition,target_definition
+cl_maristat,"cl_maristat, Marital Status",888,8,1,Other,Other
+dietscore,"dietscore, Diet score",-9,64,0,,
+dietscore,"dietscore, Diet score",-8,31,0,,
+dietscore,"dietscore, Diet score",-7,8,0,,
+pdrx9,"pdrx9, On a scale of 1-6, how stressful was this ",777,6,0,,
+pxne12,"pxne12, There are many four-way intersections in ",88,12,1,There are no streets or roads in my neighborhood,There are no streets or roads in my neighborhood
+pxne8,"pxne8, There is so much traffic on the streets th",88,9,1,There are no streets or roads in my neighborhood,There are no streets or roads in my neighborhood
+pxne9,"pxne9, I see many people being physically active ",555,27,0,,
+pxne9,"pxne9, I see many people being physically active ",777,5,0,,
+studyid,"studyid, Participant Study ID",7777,1,0,,
+sumrjcdur,"sumrjcdur, Do you use marijuana now?",777,5,0,,
+sumrjceddur,"sumrjceddur, How many total years have you used m",999,11,0,,
+sumrjfr,"sumrjfr, When you used marijuana, approximately h",777,42,0,,
+sumrjkncf,"sumrjkncf, Have you ever used marijuana (cannabis",777,23,0,,
+sumrjstage,"sumrjstage, At what age did you start using marij",999,1,0,,
+sumrjtrt,"sumrjtrt, In what form do you usually use marijua",777,17,0,,
+suvpcdur,"suvpcdur, Do you vape or use e-cigarettes now?",777,6,0,,
+suvpdosfr,"suvpdosfr, When you vaped or used e-cigarettes, a",999,9,0,,
+suvptoage,"suvptoage, How many total years have you vaped or",999,3,0,,

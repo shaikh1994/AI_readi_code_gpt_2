@@ -1,0 +1,397 @@
+=== STEP FILE AVAILABILITY ===
+Total physical activity files: 2141
+
+======================================================================
+PARTICIPANT: 1023
+======================================================================
+
+=== HEADER ===
+{
+  "uuid": "AIREADI-1023",
+  "creation_date_time": "2025-10-17T19:33:29Z",
+  "user_id": "AIREADI-1023",
+  "schema_id": {
+    "namespace": "",
+    "name": "",
+    "version": ""
+  },
+  "timezone": "pst"
+}
+
+=== BODY KEYS ===
+['activity']
+
+=== RECORD TYPE ===
+activity
+Number of records: 5524
+
+=== FIRST 3 RECORDS ===
+{
+  "activity_name": "",
+  "base_movement_quantity": {
+    "value": "",
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2023-08-29T17:16:52Z",
+      "end_date_time": "2023-08-29T17:16:52Z"
+    }
+  }
+}
+{
+  "activity_name": "",
+  "base_movement_quantity": {
+    "value": "",
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2023-08-29T17:16:52Z",
+      "end_date_time": "2023-08-30T16:09:52Z"
+    }
+  }
+}
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2023-08-30T16:09:52Z",
+      "end_date_time": "2023-08-30T16:11:52Z"
+    }
+  }
+}
+
+=== LAST 3 RECORDS ===
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2023-09-16T17:10:52Z",
+      "end_date_time": "2023-09-16T18:10:52Z"
+    }
+  }
+}
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2023-09-16T18:10:52Z",
+      "end_date_time": "2023-09-16T19:10:52Z"
+    }
+  }
+}
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2023-09-16T19:10:52Z",
+      "end_date_time": "2023-09-16T19:32:52Z"
+    }
+  }
+}
+
+=== RECORD FIELD FREQUENCY ===
+{'activity_name': 5524, 'base_movement_quantity': 5524, 'effective_time_frame': 5524}
+
+=== ACTIVITY TYPES ===
+{'': 2, 'sedentary': 3949, 'walking': 1332, 'generic': 214, 'running': 27}
+
+=== TIMEFRAME TYPES ===
+{'time_interval': 5524}
+
+=== MANIFEST REFERENCE ===
+  person_id  physical_activity_num_days  average_daily_activity  sensor_sampling_duration_days wrist_worn_on dominant_hand
+0      1023                        19.0                 7797.21                             18          Left         Right
+
+======================================================================
+PARTICIPANT: 1123
+======================================================================
+
+=== HEADER ===
+{
+  "uuid": "AIREADI-1123",
+  "creation_date_time": "2025-10-17T19:33:25Z",
+  "user_id": "AIREADI-1123",
+  "schema_id": {
+    "namespace": "",
+    "name": "",
+    "version": ""
+  },
+  "timezone": "pst"
+}
+
+=== BODY KEYS ===
+['activity']
+
+=== RECORD TYPE ===
+activity
+Number of records: 2138
+
+=== FIRST 3 RECORDS ===
+{
+  "activity_name": "",
+  "base_movement_quantity": {
+    "value": "",
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2024-01-17T20:38:52Z",
+      "end_date_time": "2024-01-17T20:38:52Z"
+    }
+  }
+}
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2024-01-17T20:38:52Z",
+      "end_date_time": "2024-01-17T20:39:52Z"
+    }
+  }
+}
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2024-01-17T20:39:52Z",
+      "end_date_time": "2024-01-17T20:59:52Z"
+    }
+  }
+}
+
+=== LAST 3 RECORDS ===
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2024-01-31T03:40:52Z",
+      "end_date_time": "2024-01-31T03:41:52Z"
+    }
+  }
+}
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2024-01-31T03:41:52Z",
+      "end_date_time": "2024-01-31T03:45:52Z"
+    }
+  }
+}
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2024-01-31T03:45:52Z",
+      "end_date_time": "2024-01-31T03:46:52Z"
+    }
+  }
+}
+
+=== RECORD FIELD FREQUENCY ===
+{'activity_name': 2138, 'base_movement_quantity': 2138, 'effective_time_frame': 2138}
+
+=== ACTIVITY TYPES ===
+{'': 1, 'sedentary': 1328, 'walking': 363, 'generic': 444, 'running': 2}
+
+=== TIMEFRAME TYPES ===
+{'time_interval': 2138}
+
+=== MANIFEST REFERENCE ===
+   person_id  physical_activity_num_days  average_daily_activity  sensor_sampling_duration_days wrist_worn_on dominant_hand
+97      1123                        15.0                 3904.27                             15          Left         Right
+
+======================================================================
+PARTICIPANT: 1024
+======================================================================
+
+=== HEADER ===
+{
+  "uuid": "AIREADI-1024",
+  "creation_date_time": "2025-10-17T19:31:12Z",
+  "user_id": "AIREADI-1024",
+  "schema_id": {
+    "namespace": "",
+    "name": "",
+    "version": ""
+  },
+  "timezone": "pst"
+}
+
+=== BODY KEYS ===
+['activity']
+
+=== RECORD TYPE ===
+activity
+Number of records: 5581
+
+=== FIRST 3 RECORDS ===
+{
+  "activity_name": "",
+  "base_movement_quantity": {
+    "value": "",
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2023-08-31T17:51:52Z",
+      "end_date_time": "2023-08-31T17:51:52Z"
+    }
+  }
+}
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2023-08-31T17:51:52Z",
+      "end_date_time": "2023-08-31T17:54:52Z"
+    }
+  }
+}
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2023-08-31T17:54:52Z",
+      "end_date_time": "2023-08-31T18:05:52Z"
+    }
+  }
+}
+
+=== LAST 3 RECORDS ===
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2023-09-26T02:12:52Z",
+      "end_date_time": "2023-09-26T02:13:52Z"
+    }
+  }
+}
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2023-09-26T02:13:52Z",
+      "end_date_time": "2023-09-26T02:15:52Z"
+    }
+  }
+}
+{
+  "activity_name": "sedentary",
+  "base_movement_quantity": {
+    "value": 0,
+    "unit": "steps"
+  },
+  "effective_time_frame": {
+    "time_interval": {
+      "start_date_time": "2023-09-26T02:15:52Z",
+      "end_date_time": "2023-09-26T02:18:52Z"
+    }
+  }
+}
+
+=== RECORD FIELD FREQUENCY ===
+{'activity_name': 5581, 'base_movement_quantity': 5581, 'effective_time_frame': 5581}
+
+=== ACTIVITY TYPES ===
+{'': 1, 'sedentary': 4147, 'walking': 1084, 'generic': 334, 'running': 15}
+
+=== TIMEFRAME TYPES ===
+{'time_interval': 5581}
+
+=== MANIFEST REFERENCE ===
+  person_id  physical_activity_num_days  average_daily_activity  sensor_sampling_duration_days wrist_worn_on dominant_hand
+1      1024                        27.0                  4565.0                             27          Left         Right
+
+=== MANIFEST PHYSICAL ACTIVITY SUMMARY ===
+       physical_activity_num_days  average_daily_activity  sensor_sampling_duration_days
+count                    2141.000                2141.000                       2184.000
+mean                       16.628                6163.889                         16.196
+std                         7.991                3845.961                          8.301
+min                         0.000                   0.000                          0.000
+1%                          0.000                   0.000                          0.000
+5%                          9.000                   0.000                          4.150
+25%                        14.000                3793.860                         14.000
+50%                        15.000                5688.530                         15.000
+75%                        18.000                7984.810                         18.000
+95%                        27.000               12831.850                         27.000
+99%                        60.400               19984.548                         58.680
+max                        93.000               25726.540                         93.000
+
+=== MANIFEST MISSINGNESS ===
+physical_activity_num_days       43
+average_daily_activity           43
+sensor_sampling_duration_days     0
+dtype: int64
+
+=== EXISTING STEP-RELATED FEATURES ===
+wear_total_steps
+wear_n_wear_days
+wear_steps_mean_daily
+                        count       mean        std      min        1%        5%        25%        50%        75%         95%         99%         max
+wear_total_steps       2116.0  98229.721  55920.289    0.000     0.000     0.000  65375.750  92266.500  125314.75  196754.250  280684.950  446864.000
+wear_n_wear_days       2116.0     10.549      3.431    0.000     0.000     0.000     10.000     11.000      12.00      13.000      17.000      41.000
+wear_steps_mean_daily  1993.0   9266.950   4206.897  651.667  2382.879  4023.658   6458.583   8511.833   11306.00   17519.932   23504.957   31488.273
+
+=== EXISTING FEATURE MISSINGNESS ===
+wear_total_steps         164
+wear_n_wear_days         164
+wear_steps_mean_daily    287
+dtype: int64
+
+Original wearable summary remains unchanged.

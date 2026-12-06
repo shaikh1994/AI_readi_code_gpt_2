@@ -1,0 +1,4 @@
+search_feature,mapping_row,FORM_NAME,FIELD_TYPE,FIELD_ID,SRC_CODE,SRC_CD_ DESCRIPTION,"Choices, Calculations, OR Slider Labels From REDCap CODEBOOK",TARGET_ CONCEPT_ID,TARGET_ CONCEPT_NAME,TARGET_ DOMAIN_ID,Protected_or_open-source
+insulin,451,screening_survey,yesno,,cmtrt_insln,Do you inject insulin to control your blood glucose levels?,,2005200549.0,Do you inject insulin to control your blood glucose levels?,Observation,open-source
+insulin,548,screening_survey,yesno,cmtrt_insln,1,Yes,,440922.0,Diabetic on insulin,Observation,open-source
+insulin,549,screening_survey,yesno,cmtrt_glcs,1,Yes,,36714369.0,Diabetic on non-insulin injectable medication,Observation,open-source

@@ -1,0 +1,833 @@
+=== ORIGINAL CGM PROCESSING CODE ===
+
+--- Cell 0 ---
+import os
+import json
+import numpy as np
+import pandas as pd
+
+
+def process_cgm(filepath, person_id):
+
+    # Returned if CGM data are unavailable
+    cols_nan = {"person_id": person_id}
+
+    if (
+        not isinstance(filepath, str)
+        or filepath.strip().lower() in ("none", "nan", "")
+    ):
+        return cols_nan
+
+    if (
+        not os.path.exists(filepath)
+        or os.path.getsize(filepath) == 0
+    ):
+        return cols_nan
+
+    # --------------------------------------------------
+    # Load raw AI-READI CGM JSON
+    # --------------------------------------------------
+
+    with open(filepath) as f:
+        d = json.load(f)
+
+    readings = d.get("body", {}).get("cgm", [])
+
+    rows = []
+
+    for r in readings:
+
+        # Keep Estimated Glucose Value records only
+        if r.get("event_type") != "EGV":
+            continue
+
+        try:
+            timestamp = (
+                r["effective_time_frame"]
+                ["time_interval"]
+                ["start_date_time"]
+            )
+
+            glucose = r["blood_glucose"]["value"]
+
+        except (KeyError, TypeError):
+            continue
+
+        if not isinstance(glucose, (int, float)):
+            continue
+
+        rows.append(
+            (timestamp, float(glucose))
+        )
+
+    if not rows:
+        return cols_nan
+
+    # --------------------------------------------------
+    # Create glucose time series
+    # --------------------------------------------------
+
+    df = pd.DataFrame(
+        rows,
+        columns=["ts", "glucose"]
+    )
+
+    df["ts"] = pd.to_datetime(
+        df["ts"],
+        utc=True
+    )
+
+    # Sort chronologically
+    df = df.sort_values("ts")
+
+    g = df["glucose"]
+
+    # --------------------------------------------------
+    # Daily summaries
+    # --------------------------------------------------
+
+    # Convert UTC timestamps to Pacific local time before defining calendar days
+    df["ts_local"] = df["ts"].dt.tz_convert(
+        "America/Los_Angeles"
+    )
+
+    df["day"] = df["ts_local"].dt.date
+
+    daily_mean = (
+        df.groupby("day")["glucose"]
+        .mean()
+    )
+
+    daily_std = (
+        df.groupby("day")["glucose"]
+        .std()
+    )
+
+    # Difference between consecutive daily mean values
+    # NOTE: this is NOT conventional MODD
+    day_mean_abs_diff = (
+        daily_mean.diff().abs().mean()
+        if len(daily_mean) > 1
+        else np.nan
+    )
+
+    # --------------------------------------------------
+    # Overall glucose summaries
+    # --------------------------------------------------
+
+    mean_glucose = g.mean()
+    std_glucose = g.std()
+
+    features = {
+
+        "person_id": person_id,
+
+        # ----------------------------------------------
+        # Coverage / QC
+        # ----------------------------------------------
+
+        "cgm_n_readings": len(g),
+
+        "cgm_n_days": len(daily_mean),
+
+        # ----------------------------------------------
+        # Overall glucose
+        # ----------------------------------------------
+
+        "cgm_mean": mean_glucose,
+
+        "cgm_std": std_glucose,
+
+        "cgm_cv": (
+            100 * std_glucose / mean_glucose
+            if mean_glucose > 0
+            else np.nan
+        ),
+
+        "cgm_min": g.min(),
+
+        "cgm_max": g.max(),
+
+        # GMI calculated from mean CGM glucose
+        "cgm_gmi": (
+            3.31 + 0.02392 * mean_glucose
+        ),
+
+        # ----------------------------------------------
+        # Day-level summaries
+        # ----------------------------------------------
+
+        "cgm_mean_of_daily_means":
+            daily_mean.mean(),
+
+        "cgm_sd_of_daily_means":
+            daily_mean.std(),
+
+        "cgm_mean_of_daily_sds":
+            daily_std.mean(),
+
+        "cgm_day_mean_abs_diff":
+            day_mean_abs_diff,
+
+        # ----------------------------------------------
+        # Standard glucose ranges
+        # ----------------------------------------------
+
+        "cgm_tbr_lt54":
+            100 * (g < 54).mean(),
+
+        "cgm_tbr_54_69":
+            100 * (
+                (g >= 54) &
+                (g < 70)
+            ).mean(),
+
+        "cgm_tir_70_180":
+            100 * (
+                (g >= 70) &
+                (g <= 180)
+            ).mean(),
+
+        "cgm_tar_181_250":
+            100 * (
+                (g > 180) &
+                (g <= 250)
+            ).mean(),
+
+        "cgm_tar_gt250":
+            100 * (
+                g > 250
+            ).mean(),
+
+        # ----------------------------------------------
+        # Tighter / additional glucose ranges
+        # ----------------------------------------------
+
+        "cgm_titr_70_140":
+            100 * (
+                (g >= 70) &
+                (g <= 140)
+            ).mean(),
+
+        "cgm_t_140_180":
+            100 * (
+                (g > 140) &
+                (g <= 180)
+            ).mean(),
+
+        "cgm_t_gt180":
+            100 * (
+                g > 180
+            ).mean(),
+    }
+
+    return features
+
+# ---- cohort loop ----
+def run_cgm_cohort(manifest_path, dataset_root, output_path):
+    man = pd.read_csv(manifest_path, sep="\t")
+    rows = []
+    for _, rec in man.iterrows():
+        pid = rec["person_id"]
+        fp = os.path.join(dataset_root, str(rec["glucose_filepath"]).lstrip("/"))
+        row = process_cgm(fp, pid)
+        # keep manifest mean as QC reference + match flag
+        row["cgm_mean_manifest"] = rec.get("average_glucose_level_mg_dl", np.nan)
+        if pd.notna(row.get("cgm_mean")) and pd.notna(row["cgm_mean_manifest"]):
+            row["cgm_mean_match"] = int(abs(row["cgm_mean"] - row["cgm_mean_manifest"]) <= 1.0)
+        rows.append(row)
+
+    out = pd.DataFrame(rows)
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    out.to_csv(output_path, index=False)
+
+    m = out["cgm_mean_match"]
+    print(f"{len(out)} patients, {out.shape[1]} cols")
+    print(f"QC mean-match: {int(m.sum())}/{int(m.notna().sum())}")
+    return out
+
+# ---- run ----
+df = run_cgm_cohort(
+    "dataset/wearable_blood_glucose/manifest.tsv",
+    "dataset",
+    "dataset/wearable_blood_glucose/preprocessed/cgm_summary.csv",
+)
+
+--- Cell 1 ---
+
+
+=== RAW CGM STRUCTURE ===
+Total JSON files: 2245
+
+File: dataset\wearable_blood_glucose\continuous_glucose_monitoring\dexcom_g6\1001\1001_DEX.json
+Root type: dict
+Root keys: ['header', 'body']
+header: {
+  "uuid": "AIREADI-1001",
+  "creation_date_time": "2025-10-25T00:09:16Z",
+  "patient_id": "AIREADI-1001",
+  "schema_id": {
+    "namespace": "omh",
+    "name": "blood-glucose",
+    "version": 3.0
+  },
+  "modality": "sensed",
+  "acquistion_rate": {
+    "number_of_times": 1,
+    "time_window": {
+      "value": 5,
+      "unit": "min"
+    }
+  },
+  "external_datasheets": {
+    "datasheet_type": "source_device",
+    "datasheet_reference": "iri-of-cgm-device"
+  },
+  "timezone": "pst"
+}
+body: {
+  "cgm": [
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-07-27T23:51:46Z",
+          "end_date_time": "2023-07-27T23:51:46Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 113
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 7573
+      },
+      "transmitter_id": "352FG4"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-07-27T23:56:46Z",
+          "end_date_time": "2023-07-27T23:56:46Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 117
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 7873
+      },
+      "transmitter_id": "352FG4"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-07-28T00:01:46Z",
+          "end_date_time": "2023-07-28T00:01:46Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 121
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 8173
+      },
+      "transmitter_id": "352FG4"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-07-28T00:06:46Z",
+          "end_date_time": "2023-07-28T00:06:46Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 125
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 8473
+      },
+      "transmitter_id": "352FG4"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-07-28T00:11:46Z",
+          "end_date_time": "2023-07-28T00:11:46Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 121
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 8773
+      },
+      "transmitter_id": "352FG4"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-07-28T00:16:46Z",
+          "end_date_time": "2023-07-28T00:16:46Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 121
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 9073
+      },
+      "transmitter_id": "352FG4"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-07-28T00:21:46Z",
+          "end_date_time": "2023-07-28T00:21:46Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 125
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 9373
+      },
+      "transmitter_id": "352FG4"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-07-28T00:26:46Z",
+          "end_date_time": "2023-07-28T00:26:46Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 117
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 9673
+      },
+      "transmitter_id": "352FG4"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-07-28T00:31:46Z",
+          "end_date_time": "2023-07-28T00:31:46Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_
+
+File: dataset\wearable_blood_glucose\continuous_glucose_monitoring\dexcom_g6\1002\1002_DEX.json
+Root type: dict
+Root keys: ['header', 'body']
+header: {
+  "uuid": "AIREADI-1002",
+  "creation_date_time": "2025-10-25T00:09:21Z",
+  "patient_id": "AIREADI-1002",
+  "schema_id": {
+    "namespace": "omh",
+    "name": "blood-glucose",
+    "version": 3.0
+  },
+  "modality": "sensed",
+  "acquistion_rate": {
+    "number_of_times": 1,
+    "time_window": {
+      "value": 5,
+      "unit": "min"
+    }
+  },
+  "external_datasheets": {
+    "datasheet_type": "source_device",
+    "datasheet_reference": "iri-of-cgm-device"
+  },
+  "timezone": "pst"
+}
+body: {
+  "cgm": [
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-01T20:40:25Z",
+          "end_date_time": "2023-08-01T20:40:25Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 110
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 7573
+      },
+      "transmitter_id": "3559M8"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-01T20:45:25Z",
+          "end_date_time": "2023-08-01T20:45:25Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 115
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 7873
+      },
+      "transmitter_id": "3559M8"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-01T20:50:25Z",
+          "end_date_time": "2023-08-01T20:50:25Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 115
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 8173
+      },
+      "transmitter_id": "3559M8"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-01T20:55:25Z",
+          "end_date_time": "2023-08-01T20:55:25Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 112
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 8473
+      },
+      "transmitter_id": "3559M8"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-01T21:00:25Z",
+          "end_date_time": "2023-08-01T21:00:25Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 106
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 8773
+      },
+      "transmitter_id": "3559M8"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-01T21:05:25Z",
+          "end_date_time": "2023-08-01T21:05:25Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 98
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 9073
+      },
+      "transmitter_id": "3559M8"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-01T21:10:25Z",
+          "end_date_time": "2023-08-01T21:10:25Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 93
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 9373
+      },
+      "transmitter_id": "3559M8"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-01T21:15:25Z",
+          "end_date_time": "2023-08-01T21:15:25Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 107
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 9673
+      },
+      "transmitter_id": "3559M8"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-01T21:20:25Z",
+          "end_date_time": "2023-08-01T21:20:25Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_gl
+
+File: dataset\wearable_blood_glucose\continuous_glucose_monitoring\dexcom_g6\1003\1003_DEX.json
+Root type: dict
+Root keys: ['header', 'body']
+header: {
+  "uuid": "AIREADI-1003",
+  "creation_date_time": "2025-10-25T00:09:25Z",
+  "patient_id": "AIREADI-1003",
+  "schema_id": {
+    "namespace": "omh",
+    "name": "blood-glucose",
+    "version": 3.0
+  },
+  "modality": "sensed",
+  "acquistion_rate": {
+    "number_of_times": 1,
+    "time_window": {
+      "value": 5,
+      "unit": "min"
+    }
+  },
+  "external_datasheets": {
+    "datasheet_type": "source_device",
+    "datasheet_reference": "iri-of-cgm-device"
+  },
+  "timezone": "pst"
+}
+body: {
+  "cgm": [
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-02T21:16:44Z",
+          "end_date_time": "2023-08-02T21:16:44Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 175
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 7573
+      },
+      "transmitter_id": "3474LD"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-02T21:21:44Z",
+          "end_date_time": "2023-08-02T21:21:44Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 178
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 7873
+      },
+      "transmitter_id": "3474LD"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-02T21:26:44Z",
+          "end_date_time": "2023-08-02T21:26:44Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 181
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 8173
+      },
+      "transmitter_id": "3474LD"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-02T21:31:44Z",
+          "end_date_time": "2023-08-02T21:31:44Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 176
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 8473
+      },
+      "transmitter_id": "3474LD"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-02T21:36:44Z",
+          "end_date_time": "2023-08-02T21:36:44Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 180
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 8773
+      },
+      "transmitter_id": "3474LD"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-02T21:41:44Z",
+          "end_date_time": "2023-08-02T21:41:44Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 183
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 9073
+      },
+      "transmitter_id": "3474LD"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-02T21:46:44Z",
+          "end_date_time": "2023-08-02T21:46:44Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 187
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 9373
+      },
+      "transmitter_id": "3474LD"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-02T21:51:44Z",
+          "end_date_time": "2023-08-02T21:51:44Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_glucose": {
+        "unit": "mg/dL",
+        "value": 188
+      },
+      "transmitter_time": {
+        "unit": "long integer",
+        "value": 9673
+      },
+      "transmitter_id": "3474LD"
+    },
+    {
+      "effective_time_frame": {
+        "time_interval": {
+          "start_date_time": "2023-08-02T21:56:44Z",
+          "end_date_time": "2023-08-02T21:56:44Z"
+        }
+      },
+      "event_type": "EGV",
+      "source_device_id": "PG15103578",
+      "blood_

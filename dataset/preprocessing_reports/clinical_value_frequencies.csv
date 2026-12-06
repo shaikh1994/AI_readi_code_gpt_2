@@ -1,0 +1,1462 @@
+feature,value,count,percentage
+albumin_gdl,4.3,340,14.912280701754385
+albumin_gdl,4.4,295,12.938596491228072
+albumin_gdl,4.2,291,12.763157894736842
+albumin_gdl,4.5,285,12.5
+albumin_gdl,4.1,219,9.605263157894736
+albumin_gdl,4.6,200,8.771929824561402
+albumin_gdl,4.0,154,6.754385964912281
+albumin_gdl,4.7,140,6.140350877192982
+albumin_gdl,3.9,82,3.5964912280701755
+albumin_gdl,4.8,54,2.368421052631579
+albumin_gdl,3.8,50,2.1929824561403506
+albumin_gdl,,48,2.1052631578947367
+albumin_gdl,4.9,37,1.6228070175438596
+albumin_gdl,3.7,21,0.9210526315789472
+albumin_gdl,3.6,17,0.7456140350877193
+albumin_gdl,5.0,13,0.5701754385964912
+albumin_gdl,5.1,10,0.43859649122807015
+albumin_gdl,3.5,8,0.3508771929824561
+albumin_gdl,3.4,7,0.30701754385964913
+albumin_gdl,3.2,2,0.08771929824561403
+albumin_gdl,5.2,2,0.08771929824561403
+albumin_gdl,2.5,1,0.043859649122807015
+albumin_gdl,5.3,1,0.043859649122807015
+albumin_gdl,2.4,1,0.043859649122807015
+albumin_gdl,4.21,1,0.043859649122807015
+albumin_gdl,3.3,1,0.043859649122807015
+bilirubin_total,0.4,506,22.19298245614035
+bilirubin_total,0.5,502,22.017543859649123
+bilirubin_total,0.6,329,14.429824561403509
+bilirubin_total,0.3,285,12.5
+bilirubin_total,0.7,202,8.859649122807017
+bilirubin_total,0.8,133,5.833333333333333
+bilirubin_total,0.9,73,3.2017543859649127
+bilirubin_total,0.2,54,2.368421052631579
+bilirubin_total,,48,2.1052631578947367
+bilirubin_total,1.0,45,1.9736842105263157
+bilirubin_total,1.1,28,1.2280701754385965
+bilirubin_total,1.2,19,0.8333333333333334
+bilirubin_total,1.3,17,0.7456140350877193
+bilirubin_total,1.4,12,0.5263157894736842
+bilirubin_total,1.7,5,0.21929824561403508
+bilirubin_total,1.5,5,0.21929824561403508
+bilirubin_total,1.6,3,0.13157894736842105
+bilirubin_total,1.8,3,0.13157894736842105
+bilirubin_total,1.9,2,0.08771929824561403
+bilirubin_total,2.1,2,0.08771929824561403
+bilirubin_total,2.3,2,0.08771929824561403
+bilirubin_total,2.5,1,0.043859649122807015
+bilirubin_total,2.9,1,0.043859649122807015
+bilirubin_total,2.2,1,0.043859649122807015
+bilirubin_total,0.1,1,0.043859649122807015
+bilirubin_total,2.6,1,0.043859649122807015
+co2_total_meqL,26.0,404,17.719298245614034
+co2_total_meqL,25.0,360,15.789473684210526
+co2_total_meqL,27.0,358,15.701754385964911
+co2_total_meqL,28.0,262,11.491228070175438
+co2_total_meqL,24.0,239,10.482456140350878
+co2_total_meqL,23.0,164,7.192982456140351
+co2_total_meqL,29.0,143,6.271929824561403
+co2_total_meqL,22.0,99,4.342105263157895
+co2_total_meqL,30.0,59,2.5877192982456143
+co2_total_meqL,21.0,49,2.149122807017544
+co2_total_meqL,,48,2.1052631578947367
+co2_total_meqL,31.0,39,1.710526315789474
+co2_total_meqL,20.0,19,0.8333333333333334
+co2_total_meqL,19.0,10,0.43859649122807015
+co2_total_meqL,33.0,5,0.21929824561403508
+co2_total_meqL,32.0,5,0.21929824561403508
+co2_total_meqL,17.0,4,0.17543859649122806
+co2_total_meqL,35.0,4,0.17543859649122806
+co2_total_meqL,34.0,3,0.13157894736842105
+co2_total_meqL,15.0,2,0.08771929824561403
+co2_total_meqL,36.0,2,0.08771929824561403
+co2_total_meqL,16.0,1,0.043859649122807015
+co2_total_meqL,18.0,1,0.043859649122807015
+chloride_meqL,103.0,360,15.789473684210526
+chloride_meqL,102.0,350,15.350877192982457
+chloride_meqL,104.0,287,12.587719298245615
+chloride_meqL,101.0,262,11.491228070175438
+chloride_meqL,105.0,210,9.210526315789473
+chloride_meqL,100.0,191,8.37719298245614
+chloride_meqL,99.0,153,6.7105263157894735
+chloride_meqL,106.0,119,5.219298245614035
+chloride_meqL,98.0,73,3.2017543859649127
+chloride_meqL,107.0,55,2.4122807017543857
+chloride_meqL,,48,2.1052631578947367
+chloride_meqL,97.0,39,1.710526315789474
+chloride_meqL,109.0,28,1.2280701754385965
+chloride_meqL,96.0,28,1.2280701754385965
+chloride_meqL,108.0,26,1.1403508771929824
+chloride_meqL,95.0,16,0.7017543859649122
+chloride_meqL,94.0,13,0.5701754385964912
+chloride_meqL,91.0,6,0.2631578947368421
+chloride_meqL,93.0,6,0.2631578947368421
+chloride_meqL,110.0,4,0.17543859649122806
+chloride_meqL,90.0,2,0.08771929824561403
+chloride_meqL,92.0,2,0.08771929824561403
+chloride_meqL,113.0,1,0.043859649122807015
+chloride_meqL,87.0,1,0.043859649122807015
+sodium_meqL,140.0,418,18.333333333333332
+sodium_meqL,141.0,381,16.710526315789473
+sodium_meqL,139.0,363,15.921052631578947
+sodium_meqL,142.0,245,10.74561403508772
+sodium_meqL,138.0,242,10.614035087719298
+sodium_meqL,137.0,160,7.017543859649122
+sodium_meqL,143.0,141,6.184210526315789
+sodium_meqL,136.0,88,3.8596491228070176
+sodium_meqL,144.0,58,2.543859649122807
+sodium_meqL,,48,2.1052631578947367
+sodium_meqL,135.0,46,2.017543859649123
+sodium_meqL,134.0,24,1.0526315789473684
+sodium_meqL,145.0,22,0.9649122807017544
+sodium_meqL,133.0,13,0.5701754385964912
+sodium_meqL,132.0,9,0.39473684210526316
+sodium_meqL,130.0,6,0.2631578947368421
+sodium_meqL,146.0,5,0.21929824561403508
+sodium_meqL,131.0,4,0.17543859649122806
+sodium_meqL,147.0,2,0.08771929824561403
+sodium_meqL,129.0,1,0.043859649122807015
+sodium_meqL,127.0,1,0.043859649122807015
+sodium_meqL,148.0,1,0.043859649122807015
+sodium_meqL,125.0,1,0.043859649122807015
+sodium_meqL,128.0,1,0.043859649122807015
+monofilament_left_foot,10.0,1928,84.56140350877193
+monofilament_left_foot,9.0,81,3.552631578947368
+monofilament_left_foot,8.0,71,3.1140350877192984
+monofilament_left_foot,7.0,52,2.280701754385965
+monofilament_left_foot,6.0,29,1.2719298245614035
+monofilament_left_foot,0.0,23,1.0087719298245614
+monofilament_left_foot,5.0,22,0.9649122807017544
+monofilament_left_foot,4.0,19,0.8333333333333334
+monofilament_left_foot,2.0,16,0.7017543859649122
+monofilament_left_foot,3.0,16,0.7017543859649122
+monofilament_left_foot,,12,0.5263157894736842
+monofilament_left_foot,1.0,11,0.4824561403508772
+monofilament_right_foot,10.0,1904,83.50877192982456
+monofilament_right_foot,9.0,94,4.12280701754386
+monofilament_right_foot,8.0,71,3.1140350877192984
+monofilament_right_foot,7.0,56,2.456140350877193
+monofilament_right_foot,6.0,37,1.6228070175438596
+monofilament_right_foot,0.0,27,1.1842105263157896
+monofilament_right_foot,5.0,21,0.9210526315789472
+monofilament_right_foot,3.0,20,0.8771929824561403
+monofilament_right_foot,4.0,18,0.7894736842105263
+monofilament_right_foot,2.0,14,0.6140350877192983
+monofilament_right_foot,,12,0.5263157894736842
+monofilament_right_foot,1.0,6,0.2631578947368421
+"cestl, CESD-10 Score",3.0,262,11.491228070175438
+"cestl, CESD-10 Score",0.0,231,10.131578947368421
+"cestl, CESD-10 Score",4.0,223,9.780701754385964
+"cestl, CESD-10 Score",1.0,210,9.210526315789473
+"cestl, CESD-10 Score",6.0,199,8.728070175438596
+"cestl, CESD-10 Score",5.0,191,8.37719298245614
+"cestl, CESD-10 Score",2.0,190,8.333333333333332
+"cestl, CESD-10 Score",7.0,131,5.745614035087719
+"cestl, CESD-10 Score",8.0,95,4.166666666666666
+"cestl, CESD-10 Score",9.0,90,3.9473684210526314
+"cestl, CESD-10 Score",10.0,85,3.7280701754385963
+"cestl, CESD-10 Score",11.0,73,3.2017543859649127
+"cestl, CESD-10 Score",12.0,57,2.5
+"cestl, CESD-10 Score",13.0,38,1.6666666666666667
+"cestl, CESD-10 Score",15.0,36,1.5789473684210527
+"cestl, CESD-10 Score",16.0,32,1.4035087719298245
+"cestl, CESD-10 Score",14.0,26,1.1403508771929824
+"cestl, CESD-10 Score",17.0,26,1.1403508771929824
+"cestl, CESD-10 Score",18.0,17,0.7456140350877193
+"cestl, CESD-10 Score",19.0,14,0.6140350877192983
+"cestl, CESD-10 Score",22.0,12,0.5263157894736842
+"cestl, CESD-10 Score",20.0,10,0.43859649122807015
+"cestl, CESD-10 Score",21.0,8,0.3508771929824561
+"cestl, CESD-10 Score",24.0,6,0.2631578947368421
+"cestl, CESD-10 Score",23.0,4,0.17543859649122806
+"cestl, CESD-10 Score",25.0,4,0.17543859649122806
+"cestl, CESD-10 Score",26.0,3,0.13157894736842105
+"cestl, CESD-10 Score",,3,0.13157894736842105
+"cestl, CESD-10 Score",30.0,3,0.13157894736842105
+"cestl, CESD-10 Score",29.0,1,0.043859649122807015
+"cl_maristat, Marital Status",C51773,1333,58.46491228070175
+"cl_maristat, Marital Status",C51774,439,19.25438596491228
+"cl_maristat, Marital Status",C51776,287,12.587719298245615
+"cl_maristat, Marital Status",C51775,123,5.394736842105264
+"cl_maristat, Marital Status",C53262,54,2.368421052631579
+"cl_maristat, Marital Status",C51777,28,1.2280701754385965
+"cl_maristat, Marital Status",888.0,8,0.3508771929824561
+"cl_maristat, Marital Status",777.0,8,0.3508771929824561
+"cm_act, Have you taken acetaminophen medicines, s",0.0,1519,66.62280701754386
+"cm_act, Have you taken acetaminophen medicines, s",2.0,273,11.973684210526315
+"cm_act, Have you taken acetaminophen medicines, s",3.0,204,8.947368421052632
+"cm_act, Have you taken acetaminophen medicines, s",1.0,140,6.140350877192982
+"cm_act, Have you taken acetaminophen medicines, s",4.0,81,3.552631578947368
+"cm_act, Have you taken acetaminophen medicines, s",,49,2.149122807017544
+"cm_act, Have you taken acetaminophen medicines, s",99.0,11,0.4824561403508772
+"cm_act, Have you taken acetaminophen medicines, s",777.0,3,0.13157894736842105
+"cm_ant, Have you taken antihistamines, such as co",0.0,1592,69.82456140350877
+"cm_ant, Have you taken antihistamines, such as co",1.0,318,13.94736842105263
+"cm_ant, Have you taken antihistamines, such as co",2.0,125,5.482456140350877
+"cm_ant, Have you taken antihistamines, such as co",3.0,116,5.087719298245614
+"cm_ant, Have you taken antihistamines, such as co",4.0,68,2.982456140350877
+"cm_ant, Have you taken antihistamines, such as co",,49,2.149122807017544
+"cm_ant, Have you taken antihistamines, such as co",99.0,11,0.4824561403508772
+"cm_ant, Have you taken antihistamines, such as co",777.0,1,0.043859649122807015
+"cm_asp, Have you taken aspirin in the past 2 week",0.0,1725,75.6578947368421
+"cm_asp, Have you taken aspirin in the past 2 week",1.0,407,17.850877192982455
+"cm_asp, Have you taken aspirin in the past 2 week",,49,2.149122807017544
+"cm_asp, Have you taken aspirin in the past 2 week",2.0,39,1.710526315789474
+"cm_asp, Have you taken aspirin in the past 2 week",3.0,30,1.3157894736842104
+"cm_asp, Have you taken aspirin in the past 2 week",4.0,27,1.1842105263157896
+"cm_asp, Have you taken aspirin in the past 2 week",777.0,2,0.08771929824561403
+"cm_asp, Have you taken aspirin in the past 2 week",99.0,1,0.043859649122807015
+"cm_dcg, Have you taken decongestants, such as col",0.0,1944,85.26315789473684
+"cm_dcg, Have you taken decongestants, such as col",2.0,83,3.640350877192983
+"cm_dcg, Have you taken decongestants, such as col",3.0,83,3.640350877192983
+"cm_dcg, Have you taken decongestants, such as col",1.0,64,2.807017543859649
+"cm_dcg, Have you taken decongestants, such as col",,48,2.1052631578947367
+"cm_dcg, Have you taken decongestants, such as col",4.0,41,1.7982456140350878
+"cm_dcg, Have you taken decongestants, such as col",99.0,14,0.6140350877192983
+"cm_dcg, Have you taken decongestants, such as col",777.0,3,0.13157894736842105
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",0.0,1659,72.76315789473684
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",2.0,257,11.271929824561404
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",3.0,167,7.324561403508772
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",1.0,68,2.982456140350877
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",4.0,64,2.807017543859649
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",,50,2.1929824561403506
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",99.0,14,0.6140350877192983
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",777.0,1,0.043859649122807015
+"cm_slp, Have you taken sleeping pills in the past",0.0,1828,80.17543859649123
+"cm_slp, Have you taken sleeping pills in the past",1.0,232,10.175438596491228
+"cm_slp, Have you taken sleeping pills in the past",2.0,69,3.026315789473684
+"cm_slp, Have you taken sleeping pills in the past",3.0,55,2.4122807017543857
+"cm_slp, Have you taken sleeping pills in the past",,47,2.06140350877193
+"cm_slp, Have you taken sleeping pills in the past",4.0,46,2.017543859649123
+"cm_slp, Have you taken sleeping pills in the past",99.0,3,0.13157894736842105
+"diet1, How many times a week did you eat fast foo",0.0,1097,48.1140350877193
+"diet1, How many times a week did you eat fast foo",1.0,894,39.21052631578947
+"diet1, How many times a week did you eat fast foo",2.0,210,9.210526315789473
+"diet1, How many times a week did you eat fast foo",,79,3.4649122807017543
+"diet2, How many servings of fruit did you eat eac",2.0,1480,64.91228070175438
+"diet2, How many servings of fruit did you eat eac",1.0,599,26.2719298245614
+"diet2, How many servings of fruit did you eat eac",,112,4.912280701754386
+"diet2, How many servings of fruit did you eat eac",0.0,89,3.903508771929825
+"diet3, How many servings of vegetables did you ea",2.0,1183,51.8859649122807
+"diet3, How many servings of vegetables did you ea",1.0,851,37.324561403508774
+"diet3, How many servings of vegetables did you ea",0.0,163,7.149122807017544
+"diet3, How many servings of vegetables did you ea",,83,3.640350877192983
+"diet4, How many regular sodas or glasses of sweet",0.0,1816,79.64912280701755
+"diet4, How many regular sodas or glasses of sweet",1.0,279,12.23684210526316
+"diet4, How many regular sodas or glasses of sweet",2.0,98,4.298245614035088
+"diet4, How many regular sodas or glasses of sweet",,87,3.8157894736842106
+"diet5, How many times a week did you eat beans (l",0.0,1277,56.00877192982456
+"diet5, How many times a week did you eat beans (l",1.0,692,30.350877192982455
+"diet5, How many times a week did you eat beans (l",2.0,231,10.131578947368421
+"diet5, How many times a week did you eat beans (l",,80,3.508771929824561
+"diet6, How many times a week did you eat regular ",0.0,1225,53.72807017543859
+"diet6, How many times a week did you eat regular ",1.0,795,34.868421052631575
+"diet6, How many times a week did you eat regular ",2.0,181,7.93859649122807
+"diet6, How many times a week did you eat regular ",,79,3.4649122807017543
+"diet7, How many times a week did you eat desserts",0.0,1017,44.60526315789474
+"diet7, How many times a week did you eat desserts",1.0,852,37.368421052631575
+"diet7, How many times a week did you eat desserts",2.0,331,14.517543859649123
+"diet7, How many times a week did you eat desserts",,80,3.508771929824561
+"diet8, How much margarine, butter, or meat fat do",1.0,1054,46.228070175438596
+"diet8, How much margarine, butter, or meat fat do",0.0,954,41.8421052631579
+"diet8, How much margarine, butter, or meat fat do",2.0,192,8.421052631578947
+"diet8, How much margarine, butter, or meat fat do",,80,3.508771929824561
+"diet9, How many servings of fruit juice did you d",0.0,1835,80.48245614035088
+"diet9, How many servings of fruit juice did you d",1.0,308,13.508771929824562
+"diet9, How many servings of fruit juice did you d",,84,3.684210526315789
+"diet9, How many servings of fruit juice did you d",2.0,53,2.324561403508772
+"dmlact, What would you consider your typical acti",10.0,1246,54.64912280701755
+"dmlact, What would you consider your typical acti",5.0,720,31.57894736842105
+"dmlact, What would you consider your typical acti",0.0,308,13.508771929824562
+"dmlact, What would you consider your typical acti",,6,0.2631578947368421
+"dmledu, How often would you say that you engage i",0.0,1592,69.82456140350877
+"dmledu, How often would you say that you engage i",5.0,463,20.307017543859647
+"dmledu, How often would you say that you engage i",10.0,213,9.342105263157894
+"dmledu, How often would you say that you engage i",,12,0.5263157894736842
+"dmlfeet, How often do you inspect your feet?",10.0,1261,55.30701754385965
+"dmlfeet, How often do you inspect your feet?",0.0,717,31.44736842105263
+"dmlfeet, How often do you inspect your feet?",5.0,296,12.982456140350877
+"dmlfeet, How often do you inspect your feet?",,6,0.2631578947368421
+"dmlfrveg, In a typical day, how many servings of ",5.0,1603,70.30701754385966
+"dmlfrveg, In a typical day, how many servings of ",10.0,454,19.912280701754387
+"dmlfrveg, In a typical day, how many servings of ",0.0,216,9.473684210526317
+"dmlfrveg, In a typical day, how many servings of ",,7,0.30701754385964913
+"dmlgrain, In a typical day, how often do you cons",10.0,1148,50.35087719298246
+"dmlgrain, In a typical day, how often do you cons",5.0,702,30.789473684210527
+"dmlgrain, In a typical day, how often do you cons",0.0,418,18.333333333333332
+"dmlgrain, In a typical day, how often do you cons",,12,0.5263157894736842
+"dmlhex, How often would you say that you engage i",10.0,846,37.10526315789473
+"dmlhex, How often would you say that you engage i",5.0,752,32.98245614035088
+"dmlhex, How often would you say that you engage i",0.0,677,29.69298245614035
+"dmlhex, How often would you say that you engage i",,5,0.21929824561403508
+"dmlmd, Which of the following options best descri",10.0,1720,75.43859649122807
+"dmlmd, Which of the following options best descri",5.0,320,14.035087719298245
+"dmlmd, Which of the following options best descri",0.0,123,5.394736842105264
+"dmlmd, Which of the following options best descri",,117,5.131578947368421
+"dmlpor, When reflecting on your typical eating ha",5.0,1229,53.90350877192982
+"dmlpor, When reflecting on your typical eating ha",10.0,905,39.69298245614035
+"dmlpor, When reflecting on your typical eating ha",0.0,132,5.7894736842105265
+"dmlpor, When reflecting on your typical eating ha",,14,0.6140350877192983
+"dmlsugar, When reflecting on your typical eating ",5.0,1264,55.43859649122807
+"dmlsugar, When reflecting on your typical eating ",0.0,639,28.02631578947368
+"dmlsugar, When reflecting on your typical eating ",10.0,372,16.315789473684212
+"dmlsugar, When reflecting on your typical eating ",,5,0.21929824561403508
+"dmlvex, In a typical week, how often do you engag",10.0,965,42.32456140350877
+"dmlvex, In a typical week, how often do you engag",0.0,741,32.5
+"dmlvex, In a typical week, how often do you engag",5.0,568,24.912280701754387
+"dmlvex, In a typical week, how often do you engag",,6,0.2631578947368421
+"dri1, In an average week, how many days per week ",7.0,796,34.91228070175438
+"dri1, In an average week, how many days per week ",5.0,291,12.763157894736842
+"dri1, In an average week, how many days per week ",3.0,245,10.74561403508772
+"dri1, In an average week, how many days per week ",6.0,241,10.570175438596491
+"dri1, In an average week, how many days per week ",4.0,227,9.956140350877194
+"dri1, In an average week, how many days per week ",0.0,165,7.236842105263158
+"dri1, In an average week, how many days per week ",2.0,161,7.06140350877193
+"dri1, In an average week, how many days per week ",1.0,95,4.166666666666666
+"dri1, In an average week, how many days per week ",,59,2.5877192982456143
+"dri2, About how many miles did you personally dri",1.0,927,40.6578947368421
+"dri2, About how many miles did you personally dri",2.0,658,28.859649122807017
+"dri2, About how many miles did you personally dri",3.0,370,16.228070175438596
+"dri2, About how many miles did you personally dri",4.0,140,6.140350877192982
+"dri2, About how many miles did you personally dri",5.0,120,5.263157894736842
+"dri2, About how many miles did you personally dri",,59,2.5877192982456143
+"dri2, About how many miles did you personally dri",99.0,6,0.2631578947368421
+"eos_ds, Did the subject complete the study?",1.0,2265,99.3421052631579
+"eos_ds, Did the subject complete the study?",,8,0.3508771929824561
+"eos_ds, Did the subject complete the study?",0.0,7,0.30701754385964913
+"fh_dm2pt, Were either of your parents diagnosed w",0.0,1145,50.21929824561403
+"fh_dm2pt, Were either of your parents diagnosed w",1.0,919,40.307017543859644
+"fh_dm2pt, Were either of your parents diagnosed w",555.0,214,9.385964912280702
+"fh_dm2pt, Were either of your parents diagnosed w",777.0,2,0.08771929824561403
+"fh_dm2sb, Has a sibling been diagnosed with Type ",0.0,1444,63.33333333333333
+"fh_dm2sb, Has a sibling been diagnosed with Type ",1.0,599,26.2719298245614
+"fh_dm2sb, Has a sibling been diagnosed with Type ",555.0,235,10.307017543859649
+"fh_dm2sb, Has a sibling been diagnosed with Type ",777.0,2,0.08771929824561403
+"food_insecurity_change_diet_frequency, How often ",,2101,92.14912280701755
+"food_insecurity_change_diet_frequency, How often ",2.0,81,3.552631578947368
+"food_insecurity_change_diet_frequency, How often ",1.0,55,2.4122807017543857
+"food_insecurity_change_diet_frequency, How often ",3.0,36,1.5789473684210527
+"food_insecurity_change_diet_frequency, How often ",555.0,5,0.21929824561403508
+"food_insecurity_change_diet_frequency, How often ",777.0,2,0.08771929824561403
+"mhoccur_ad, Dementia (Examples: Alzheimer's Disea",0.0,2272,99.64912280701755
+"mhoccur_ad, Dementia (Examples: Alzheimer's Disea",1.0,4,0.17543859649122806
+"mhoccur_ad, Dementia (Examples: Alzheimer's Disea",777.0,4,0.17543859649122806
+"mhoccur_amd, Age-related macular degeneration (AM",0.0,2130,93.42105263157895
+"mhoccur_amd, Age-related macular degeneration (AM",1.0,121,5.307017543859649
+"mhoccur_amd, Age-related macular degeneration (AM",777.0,29,1.2719298245614035
+"mhoccur_ca, Cancer (any type)",0.0,1870,82.01754385964912
+"mhoccur_ca, Cancer (any type)",1.0,402,17.63157894736842
+"mhoccur_ca, Cancer (any type)",777.0,8,0.3508771929824561
+"mhoccur_circ, Circulation problems (Examples: art",0.0,2071,90.83333333333333
+"mhoccur_circ, Circulation problems (Examples: art",1.0,204,8.947368421052632
+"mhoccur_circ, Circulation problems (Examples: art",777.0,5,0.21929824561403508
+"mhoccur_clsh, High blood cholesterol",1.0,1145,50.21929824561403
+"mhoccur_clsh, High blood cholesterol",0.0,1116,48.94736842105264
+"mhoccur_clsh, High blood cholesterol",777.0,19,0.8333333333333334
+"mhoccur_cns, Other neurological conditions",0.0,2078,91.14035087719297
+"mhoccur_cns, Other neurological conditions",1.0,179,7.8508771929824555
+"mhoccur_cns, Other neurological conditions",777.0,23,1.0087719298245614
+"mhoccur_cogn, Mild cognitive impairment (known as",0.0,2195,96.27192982456141
+"mhoccur_cogn, Mild cognitive impairment (known as",1.0,70,3.070175438596491
+"mhoccur_cogn, Mild cognitive impairment (known as",777.0,15,0.6578947368421052
+"mhoccur_crt, Cataracts (in one or both eyes)",0.0,1574,69.03508771929825
+"mhoccur_crt, Cataracts (in one or both eyes)",1.0,688,30.175438596491226
+"mhoccur_crt, Cataracts (in one or both eyes)",777.0,18,0.7894736842105263
+"mhoccur_cvdot, Other heart issues (Examples: pace",0.0,1957,85.83333333333333
+"mhoccur_cvdot, Other heart issues (Examples: pace",1.0,317,13.903508771929824
+"mhoccur_cvdot, Other heart issues (Examples: pace",777.0,6,0.2631578947368421
+"mhoccur_ded, Dry eye (in one or both eyes)",0.0,1530,67.10526315789474
+"mhoccur_ded, Dry eye (in one or both eyes)",1.0,741,32.5
+"mhoccur_ded, Dry eye (in one or both eyes)",777.0,9,0.39473684210526316
+"mhoccur_ear, Hearing impairment",0.0,1940,85.08771929824562
+"mhoccur_ear, Hearing impairment",1.0,331,14.517543859649123
+"mhoccur_ear, Hearing impairment",777.0,9,0.39473684210526316
+"mhoccur_fall, Have you fallen in the last 12 mont",0.0,1897,83.2017543859649
+"mhoccur_fall, Have you fallen in the last 12 mont",1.0,378,16.57894736842105
+"mhoccur_fall, Have you fallen in the last 12 mont",777.0,5,0.21929824561403508
+"mhoccur_fallot, If so, how many times in the last",,1913,83.90350877192982
+"mhoccur_fallot, If so, how many times in the last",1.0,179,7.8508771929824555
+"mhoccur_fallot, If so, how many times in the last",2.0,99,4.342105263157895
+"mhoccur_fallot, If so, how many times in the last",3.0,44,1.9298245614035088
+"mhoccur_fallot, If so, how many times in the last",4.0,17,0.7456140350877193
+"mhoccur_fallot, If so, how many times in the last",6.0,13,0.5701754385964912
+"mhoccur_fallot, If so, how many times in the last",7.0,4,0.17543859649122806
+"mhoccur_fallot, If so, how many times in the last",5.0,4,0.17543859649122806
+"mhoccur_fallot, If so, how many times in the last",8.0,2,0.08771929824561403
+"mhoccur_fallot, If so, how many times in the last",12.0,2,0.08771929824561403
+"mhoccur_fallot, If so, how many times in the last",10.0,1,0.043859649122807015
+"mhoccur_fallot, If so, how many times in the last",20.0,1,0.043859649122807015
+"mhoccur_fallot, If so, how many times in the last",14.0,1,0.043859649122807015
+"mhoccur_gi, Digestive problems (Examples: stomach",0.0,1753,76.8859649122807
+"mhoccur_gi, Digestive problems (Examples: stomach",1.0,516,22.63157894736842
+"mhoccur_gi, Digestive problems (Examples: stomach",777.0,11,0.4824561403508772
+"mhoccur_glc, Glaucoma (in one or both eyes)",0.0,2070,90.78947368421053
+"mhoccur_glc, Glaucoma (in one or both eyes)",1.0,192,8.421052631578947
+"mhoccur_glc, Glaucoma (in one or both eyes)",777.0,18,0.7894736842105263
+"mhoccur_hbp, High blood pressure",1.0,1151,50.48245614035088
+"mhoccur_hbp, High blood pressure",0.0,1123,49.25438596491228
+"mhoccur_hbp, High blood pressure",777.0,6,0.2631578947368421
+"mhoccur_lbp, Low blood pressure",0.0,2148,94.21052631578948
+"mhoccur_lbp, Low blood pressure",1.0,125,5.482456140350877
+"mhoccur_lbp, Low blood pressure",777.0,7,0.30701754385964913
+"mhoccur_mi, Heart attack",0.0,2152,94.38596491228071
+"mhoccur_mi, Heart attack",1.0,124,5.43859649122807
+"mhoccur_mi, Heart attack",777.0,4,0.17543859649122806
+"mhoccur_ms, Multiple sclerosis",0.0,2262,99.21052631578947
+"mhoccur_ms, Multiple sclerosis",1.0,13,0.5701754385964912
+"mhoccur_ms, Multiple sclerosis",777.0,5,0.21929824561403508
+"mhoccur_oa, Osteoporosis",0.0,1975,86.62280701754386
+"mhoccur_oa, Osteoporosis",1.0,291,12.763157894736842
+"mhoccur_oa, Osteoporosis",777.0,14,0.6140350877192983
+"mhoccur_obs, Obesity",0.0,1401,61.44736842105263
+"mhoccur_obs, Obesity",1.0,845,37.06140350877193
+"mhoccur_obs, Obesity",777.0,34,1.4912280701754386
+"mhoccur_pd, Parkinson's disease",0.0,2263,99.25438596491229
+"mhoccur_pd, Parkinson's disease",1.0,11,0.4824561403508772
+"mhoccur_pd, Parkinson's disease",777.0,6,0.2631578947368421
+"mhoccur_pdr, Diabetic retinopathy (in one or both",0.0,2165,94.95614035087719
+"mhoccur_pdr, Diabetic retinopathy (in one or both",1.0,101,4.4298245614035086
+"mhoccur_pdr, Diabetic retinopathy (in one or both",777.0,14,0.6140350877192983
+"mhoccur_plm, Chronic pulmonary (lung) problems (E",0.0,1969,86.35964912280701
+"mhoccur_plm, Chronic pulmonary (lung) problems (E",1.0,303,13.289473684210526
+"mhoccur_plm, Chronic pulmonary (lung) problems (E",777.0,8,0.3508771929824561
+"mhoccur_ra, Arthritis (joint pain)",0.0,1328,58.245614035087726
+"mhoccur_ra, Arthritis (joint pain)",1.0,941,41.271929824561404
+"mhoccur_ra, Arthritis (joint pain)",777.0,11,0.4824561403508772
+"mhoccur_rnl, Kidney problems",0.0,2023,88.7280701754386
+"mhoccur_rnl, Kidney problems",1.0,246,10.789473684210527
+"mhoccur_rnl, Kidney problems",777.0,11,0.4824561403508772
+"mhoccur_rvo, Retinal vascular occlusion (""stroke ",0.0,2230,97.80701754385966
+"mhoccur_rvo, Retinal vascular occlusion (""stroke ",1.0,33,1.4473684210526316
+"mhoccur_rvo, Retinal vascular occlusion (""stroke ",777.0,17,0.7456140350877193
+"mhoccur_strk, Stroke",0.0,2167,95.04385964912281
+"mhoccur_strk, Stroke",1.0,108,4.736842105263158
+"mhoccur_strk, Stroke",777.0,5,0.21929824561403508
+"mhoccur_ua, Urinary problems (Examples: urinary t",0.0,1754,76.9298245614035
+"mhoccur_ua, Urinary problems (Examples: urinary t",1.0,517,22.67543859649123
+"mhoccur_ua, Urinary problems (Examples: urinary t",777.0,9,0.39473684210526316
+"mhoccur_yn, Have you been diagnosed with any cond",0.0,1699,74.51754385964912
+"mhoccur_yn, Have you been diagnosed with any cond",1.0,551,24.166666666666668
+"mhoccur_yn, Have you been diagnosed with any cond",777.0,29,1.2719298245614035
+"mhoccur_yn, Have you been diagnosed with any cond",,1,0.043859649122807015
+"paate, How many hours since you last ate? (number",2.0,545,23.903508771929825
+"paate, How many hours since you last ate? (number",3.0,425,18.640350877192983
+"paate, How many hours since you last ate? (number",1.0,326,14.298245614035087
+"paate, How many hours since you last ate? (number",4.0,219,9.605263157894736
+"paate, How many hours since you last ate? (number",12.0,134,5.87719298245614
+"paate, How many hours since you last ate? (number",14.0,104,4.56140350877193
+"paate, How many hours since you last ate? (number",5.0,97,4.254385964912281
+"paate, How many hours since you last ate? (number",13.0,92,4.035087719298246
+"paate, How many hours since you last ate? (number",15.0,64,2.807017543859649
+"paate, How many hours since you last ate? (number",16.0,53,2.324561403508772
+"paate, How many hours since you last ate? (number",10.0,44,1.9298245614035088
+"paate, How many hours since you last ate? (number",6.0,34,1.4912280701754386
+"paate, How many hours since you last ate? (number",11.0,30,1.3157894736842104
+"paate, How many hours since you last ate? (number",17.0,23,1.0087719298245614
+"paate, How many hours since you last ate? (number",18.0,18,0.7894736842105263
+"paate, How many hours since you last ate? (number",7.0,15,0.6578947368421052
+"paate, How many hours since you last ate? (number",9.0,13,0.5701754385964912
+"paate, How many hours since you last ate? (number",,12,0.5263157894736842
+"paate, How many hours since you last ate? (number",8.0,9,0.39473684210526316
+"paate, How many hours since you last ate? (number",0.0,6,0.2631578947368421
+"paate, How many hours since you last ate? (number",20.0,5,0.21929824561403508
+"paate, How many hours since you last ate? (number",19.0,5,0.21929824561403508
+"paate, How many hours since you last ate? (number",22.0,3,0.13157894736842105
+"paate, How many hours since you last ate? (number",23.0,1,0.043859649122807015
+"paate, How many hours since you last ate? (number",72.0,1,0.043859649122807015
+"paate, How many hours since you last ate? (number",24.0,1,0.043859649122807015
+"paate, How many hours since you last ate? (number",21.0,1,0.043859649122807015
+"paid_cml, Coping with complications of diabetes",0.0,1348,59.122807017543856
+"paid_cml, Coping with complications of diabetes",1.0,470,20.614035087719298
+"paid_cml, Coping with complications of diabetes",2.0,245,10.74561403508772
+"paid_cml, Coping with complications of diabetes",3.0,92,4.035087719298246
+"paid_cml, Coping with complications of diabetes",4.0,65,2.850877192982456
+"paid_cml, Coping with complications of diabetes",,60,2.631578947368421
+"paid_dpr, Feeling depressed when you think about ",0.0,1277,56.00877192982456
+"paid_dpr, Feeling depressed when you think about ",1.0,514,22.54385964912281
+"paid_dpr, Feeling depressed when you think about ",2.0,238,10.43859649122807
+"paid_dpr, Feeling depressed when you think about ",3.0,116,5.087719298245614
+"paid_dpr, Feeling depressed when you think about ",4.0,78,3.421052631578948
+"paid_dpr, Feeling depressed when you think about ",,57,2.5
+"paid_eng, Feeling that diabetes is taking up too ",0.0,1492,65.43859649122807
+"paid_eng, Feeling that diabetes is taking up too ",1.0,411,18.026315789473685
+"paid_eng, Feeling that diabetes is taking up too ",2.0,203,8.903508771929825
+"paid_eng, Feeling that diabetes is taking up too ",3.0,78,3.421052631578948
+"paid_eng, Feeling that diabetes is taking up too ",,59,2.5877192982456143
+"paid_eng, Feeling that diabetes is taking up too ",4.0,37,1.6228070175438596
+"paid_scrd, Feeling scared when you think about li",0.0,1051,46.09649122807017
+"paid_scrd, Feeling scared when you think about li",1.0,568,24.912280701754387
+"paid_scrd, Feeling scared when you think about li",2.0,326,14.298245614035087
+"paid_scrd, Feeling scared when you think about li",3.0,165,7.236842105263158
+"paid_scrd, Feeling scared when you think about li",4.0,117,5.131578947368421
+"paid_scrd, Feeling scared when you think about li",,53,2.324561403508772
+"paid_wr, Worrying about the future and the possib",0.0,914,40.08771929824562
+"paid_wr, Worrying about the future and the possib",1.0,642,28.157894736842103
+"paid_wr, Worrying about the future and the possib",2.0,370,16.228070175438596
+"paid_wr, Worrying about the future and the possib",3.0,191,8.37719298245614
+"paid_wr, Worrying about the future and the possib",4.0,108,4.736842105263158
+"paid_wr, Worrying about the future and the possib",,55,2.4122807017543857
+"paidscore, PAID score",0.0,744,32.631578947368425
+"paidscore, PAID score",1.0,205,8.991228070175438
+"paidscore, PAID score",2.0,190,8.333333333333332
+"paidscore, PAID score",3.0,171,7.5
+"paidscore, PAID score",4.0,147,6.447368421052632
+"paidscore, PAID score",5.0,145,6.359649122807018
+"paidscore, PAID score",6.0,99,4.342105263157895
+"paidscore, PAID score",10.0,79,3.4649122807017543
+"paidscore, PAID score",7.0,77,3.3771929824561404
+"paidscore, PAID score",8.0,74,3.245614035087719
+"paidscore, PAID score",9.0,60,2.631578947368421
+"paidscore, PAID score",,51,2.236842105263158
+"paidscore, PAID score",11.0,45,1.9736842105263157
+"paidscore, PAID score",15.0,34,1.4912280701754386
+"paidscore, PAID score",12.0,33,1.4473684210526316
+"paidscore, PAID score",13.0,27,1.1842105263157896
+"paidscore, PAID score",16.0,23,1.0087719298245614
+"paidscore, PAID score",20.0,22,0.9649122807017544
+"paidscore, PAID score",14.0,21,0.9210526315789472
+"paidscore, PAID score",19.0,12,0.5263157894736842
+"paidscore, PAID score",17.0,11,0.4824561403508772
+"paidscore, PAID score",18.0,10,0.43859649122807015
+"pdrx9, On a scale of 1-6, how stressful was this ",,1089,47.76315789473684
+"pdrx9, On a scale of 1-6, how stressful was this ",2.0,260,11.403508771929824
+"pdrx9, On a scale of 1-6, how stressful was this ",3.0,243,10.657894736842104
+"pdrx9, On a scale of 1-6, how stressful was this ",4.0,216,9.473684210526317
+"pdrx9, On a scale of 1-6, how stressful was this ",6.0,167,7.324561403508772
+"pdrx9, On a scale of 1-6, how stressful was this ",1.0,156,6.842105263157896
+"pdrx9, On a scale of 1-6, how stressful was this ",5.0,143,6.271929824561403
+"pdrx9, On a scale of 1-6, how stressful was this ",777.0,6,0.2631578947368421
+"pxahc1, About how long has it been since you last",1.0,1984,87.01754385964912
+"pxahc1, About how long has it been since you last",,217,9.517543859649123
+"pxahc1, About how long has it been since you last",2.0,56,2.456140350877193
+"pxahc1, About how long has it been since you last",0.0,10,0.43859649122807015
+"pxahc1, About how long has it been since you last",3.0,8,0.3508771929824561
+"pxahc1, About how long has it been since you last",4.0,3,0.13157894736842105
+"pxahc1, About how long has it been since you last",777.0,2,0.08771929824561403
+"pxahc10, During the past 12 months, was there any",0.0,1926,84.47368421052632
+"pxahc10, During the past 12 months, was there any",,217,9.517543859649123
+"pxahc10, During the past 12 months, was there any",1.0,120,5.263157894736842
+"pxahc10, During the past 12 months, was there any",777.0,10,0.43859649122807015
+"pxahc10, During the past 12 months, was there any",555.0,7,0.30701754385964913
+"pxahc2, Was this a wellness visit, physical, or g",1.0,1792,78.59649122807018
+"pxahc2, Was this a wellness visit, physical, or g",0.0,247,10.833333333333334
+"pxahc2, Was this a wellness visit, physical, or g",,229,10.043859649122808
+"pxahc2, Was this a wellness visit, physical, or g",555.0,9,0.39473684210526316
+"pxahc2, Was this a wellness visit, physical, or g",777.0,3,0.13157894736842105
+"pxahc3, About how long has it been since you last",,2021,88.64035087719299
+"pxahc3, About how long has it been since you last",1.0,184,8.070175438596491
+"pxahc3, About how long has it been since you last",2.0,51,2.236842105263158
+"pxahc3, About how long has it been since you last",3.0,9,0.39473684210526316
+"pxahc3, About how long has it been since you last",5.0,3,0.13157894736842105
+"pxahc3, About how long has it been since you last",4.0,3,0.13157894736842105
+"pxahc3, About how long has it been since you last",555.0,3,0.13157894736842105
+"pxahc3, About how long has it been since you last",0.0,3,0.13157894736842105
+"pxahc3, About how long has it been since you last",6.0,3,0.13157894736842105
+"pxahc4, Is there a place that you USUALLY go to i",1.0,1669,73.20175438596492
+"pxahc4, Is there a place that you USUALLY go to i",,476,20.87719298245614
+"pxahc4, Is there a place that you USUALLY go to i",2.0,89,3.903508771929825
+"pxahc4, Is there a place that you USUALLY go to i",0.0,30,1.3157894736842104
+"pxahc4, Is there a place that you USUALLY go to i",555.0,11,0.4824561403508772
+"pxahc4, Is there a place that you USUALLY go to i",777.0,5,0.21929824561403508
+"pxahc5, What kind of place is it/do you go to mos",1.0,1847,81.00877192982456
+"pxahc5, What kind of place is it/do you go to mos",,247,10.833333333333334
+"pxahc5, What kind of place is it/do you go to mos",2.0,128,5.614035087719298
+"pxahc5, What kind of place is it/do you go to mos",4.0,21,0.9210526315789472
+"pxahc5, What kind of place is it/do you go to mos",3.0,18,0.7894736842105263
+"pxahc5, What kind of place is it/do you go to mos",5.0,7,0.30701754385964913
+"pxahc5, What kind of place is it/do you go to mos",777.0,6,0.2631578947368421
+"pxahc5, What kind of place is it/do you go to mos",6.0,5,0.21929824561403508
+"pxahc5, What kind of place is it/do you go to mos",555.0,1,0.043859649122807015
+"pxahc7, During the past 12 months, how many times",0.0,1553,68.11403508771929
+"pxahc7, During the past 12 months, how many times",1.0,497,21.79824561403509
+"pxahc7, During the past 12 months, how many times",,217,9.517543859649123
+"pxahc7, During the past 12 months, how many times",777.0,5,0.21929824561403508
+"pxahc7, During the past 12 months, how many times",2.0,4,0.17543859649122806
+"pxahc7, During the past 12 months, how many times",555.0,3,0.13157894736842105
+"pxahc7, During the past 12 months, how many times",3.0,1,0.043859649122807015
+"pxahc8, During the past 12 months, have you been ",0.0,1838,80.61403508771929
+"pxahc8, During the past 12 months, have you been ",1.0,221,9.692982456140351
+"pxahc8, During the past 12 months, have you been ",,217,9.517543859649123
+"pxahc8, During the past 12 months, have you been ",777.0,2,0.08771929824561403
+"pxahc8, During the past 12 months, have you been ",555.0,2,0.08771929824561403
+"pxahc9, During the past 12 months, have you DELAY",0.0,1922,84.29824561403508
+"pxahc9, During the past 12 months, have you DELAY",,217,9.517543859649123
+"pxahc9, During the past 12 months, have you DELAY",1.0,129,5.657894736842105
+"pxahc9, During the past 12 months, have you DELAY",777.0,7,0.30701754385964913
+"pxahc9, During the past 12 months, have you DELAY",555.0,5,0.21929824561403508
+"pxdhc1, You are treated with less courtesy than o",1.0,1395,61.18421052631579
+"pxdhc1, You are treated with less courtesy than o",2.0,467,20.482456140350877
+"pxdhc1, You are treated with less courtesy than o",,217,9.517543859649123
+"pxdhc1, You are treated with less courtesy than o",3.0,164,7.192982456140351
+"pxdhc1, You are treated with less courtesy than o",4.0,15,0.6578947368421052
+"pxdhc1, You are treated with less courtesy than o",777.0,13,0.5701754385964912
+"pxdhc1, You are treated with less courtesy than o",5.0,9,0.39473684210526316
+"pxdhc2, You are treated with less respect than ot",1.0,1430,62.71929824561403
+"pxdhc2, You are treated with less respect than ot",2.0,459,20.13157894736842
+"pxdhc2, You are treated with less respect than ot",,217,9.517543859649123
+"pxdhc2, You are treated with less respect than ot",3.0,142,6.228070175438597
+"pxdhc2, You are treated with less respect than ot",777.0,14,0.6140350877192983
+"pxdhc2, You are treated with less respect than ot",4.0,12,0.5263157894736842
+"pxdhc2, You are treated with less respect than ot",5.0,6,0.2631578947368421
+"pxdhc3, You receive poorer service than others.",1.0,1464,64.21052631578948
+"pxdhc3, You receive poorer service than others.",2.0,433,18.99122807017544
+"pxdhc3, You receive poorer service than others.",,217,9.517543859649123
+"pxdhc3, You receive poorer service than others.",3.0,132,5.7894736842105265
+"pxdhc3, You receive poorer service than others.",777.0,18,0.7894736842105263
+"pxdhc3, You receive poorer service than others.",4.0,9,0.39473684210526316
+"pxdhc3, You receive poorer service than others.",5.0,7,0.30701754385964913
+"pxdhc4, A doctor or nurse acts as if he or she th",1.0,1563,68.55263157894737
+"pxdhc4, A doctor or nurse acts as if he or she th",2.0,325,14.25438596491228
+"pxdhc4, A doctor or nurse acts as if he or she th",,217,9.517543859649123
+"pxdhc4, A doctor or nurse acts as if he or she th",3.0,139,6.0964912280701755
+"pxdhc4, A doctor or nurse acts as if he or she th",4.0,16,0.7017543859649122
+"pxdhc4, A doctor or nurse acts as if he or she th",777.0,16,0.7017543859649122
+"pxdhc4, A doctor or nurse acts as if he or she th",5.0,4,0.17543859649122806
+"pxdhc5, A doctor or nurse acts as if he or she is",1.0,1901,83.37719298245614
+"pxdhc5, A doctor or nurse acts as if he or she is",,217,9.517543859649123
+"pxdhc5, A doctor or nurse acts as if he or she is",2.0,134,5.87719298245614
+"pxdhc5, A doctor or nurse acts as if he or she is",3.0,20,0.8771929824561403
+"pxdhc5, A doctor or nurse acts as if he or she is",777.0,7,0.30701754385964913
+"pxdhc5, A doctor or nurse acts as if he or she is",5.0,1,0.043859649122807015
+"pxdhc6, A doctor or nurse acts as if he or she is",1.0,1544,67.71929824561404
+"pxdhc6, A doctor or nurse acts as if he or she is",2.0,342,15.0
+"pxdhc6, A doctor or nurse acts as if he or she is",,217,9.517543859649123
+"pxdhc6, A doctor or nurse acts as if he or she is",3.0,145,6.359649122807018
+"pxdhc6, A doctor or nurse acts as if he or she is",4.0,16,0.7017543859649122
+"pxdhc6, A doctor or nurse acts as if he or she is",777.0,13,0.5701754385964912
+"pxdhc6, A doctor or nurse acts as if he or she is",5.0,3,0.13157894736842105
+"pxdhc7, You feel like a doctor or nurse is not li",1.0,1163,51.00877192982456
+"pxdhc7, You feel like a doctor or nurse is not li",2.0,545,23.903508771929825
+"pxdhc7, You feel like a doctor or nurse is not li",3.0,293,12.850877192982457
+"pxdhc7, You feel like a doctor or nurse is not li",,217,9.517543859649123
+"pxdhc7, You feel like a doctor or nurse is not li",4.0,42,1.8421052631578945
+"pxdhc7, You feel like a doctor or nurse is not li",5.0,13,0.5701754385964912
+"pxdhc7, You feel like a doctor or nurse is not li",777.0,7,0.30701754385964913
+"pxed1, What is the highest grade or level of scho",18.0,617,27.06140350877193
+"pxed1, What is the highest grade or level of scho",19.0,440,19.298245614035086
+"pxed1, What is the highest grade or level of scho",15.0,304,13.333333333333334
+"pxed1, What is the highest grade or level of scho",,217,9.517543859649123
+"pxed1, What is the highest grade or level of scho",21.0,160,7.017543859649122
+"pxed1, What is the highest grade or level of scho",16.0,140,6.140350877192982
+"pxed1, What is the highest grade or level of scho",13.0,120,5.263157894736842
+"pxed1, What is the highest grade or level of scho",20.0,101,4.4298245614035086
+"pxed1, What is the highest grade or level of scho",17.0,85,3.7280701754385963
+"pxed1, What is the highest grade or level of scho",14.0,29,1.2719298245614035
+"pxed1, What is the highest grade or level of scho",12.0,20,0.8771929824561403
+"pxed1, What is the highest grade or level of scho",10.0,12,0.5263157894736842
+"pxed1, What is the highest grade or level of scho",11.0,11,0.4824561403508772
+"pxed1, What is the highest grade or level of scho",9.0,9,0.39473684210526316
+"pxed1, What is the highest grade or level of scho",8.0,6,0.2631578947368421
+"pxed1, What is the highest grade or level of scho",777.0,5,0.21929824561403508
+"pxed1, What is the highest grade or level of scho",2.0,1,0.043859649122807015
+"pxed1, What is the highest grade or level of scho",7.0,1,0.043859649122807015
+"pxed1, What is the highest grade or level of scho",6.0,1,0.043859649122807015
+"pxed1, What is the highest grade or level of scho",3.0,1,0.043859649122807015
+"pxep1, Is English your first language?",1.0,1628,71.40350877192982
+"pxep1, Is English your first language?",0.0,429,18.815789473684212
+"pxep1, Is English your first language?",,217,9.517543859649123
+"pxep1, Is English your first language?",777.0,6,0.2631578947368421
+"pxep2, Do you speak another language at home?",,1851,81.1842105263158
+"pxep2, Do you speak another language at home?",1.0,332,14.561403508771932
+"pxep2, Do you speak another language at home?",0.0,97,4.254385964912281
+"pxep3, Since you speak a language other than Engl",,1948,85.43859649122807
+"pxep3, Since you speak a language other than Engl",1.0,174,7.631578947368421
+"pxep3, Since you speak a language other than Engl",2.0,143,6.271929824561403
+"pxep3, Since you speak a language other than Engl",3.0,12,0.5263157894736842
+"pxep3, Since you speak a language other than Engl",0.0,2,0.08771929824561403
+"pxep3, Since you speak a language other than Engl",555.0,1,0.043859649122807015
+"pxfi1, The first statement is, ""The food that (I/",0.0,1933,84.78070175438597
+"pxfi1, The first statement is, ""The food that (I/",2.0,246,10.789473684210527
+"pxfi1, The first statement is, ""The food that (I/",1.0,63,2.763157894736842
+"pxfi1, The first statement is, ""The food that (I/",555.0,21,0.9210526315789472
+"pxfi1, The first statement is, ""The food that (I/",777.0,17,0.7456140350877193
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",0.0,1881,82.5
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",2.0,287,12.587719298245615
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",1.0,77,3.3771929824561404
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",555.0,21,0.9210526315789472
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",777.0,14,0.6140350877192983
+"pxfi3, In the last year, did you and/or other adu",0.0,2064,90.52631578947368
+"pxfi3, In the last year, did you and/or other adu",1.0,179,7.8508771929824555
+"pxfi3, In the last year, did you and/or other adu",555.0,21,0.9210526315789472
+"pxfi3, In the last year, did you and/or other adu",777.0,16,0.7017543859649122
+"pxfi4, In the last 12 months, did you ever eat le",0.0,2072,90.87719298245615
+"pxfi4, In the last 12 months, did you ever eat le",1.0,171,7.5
+"pxfi4, In the last 12 months, did you ever eat le",777.0,21,0.9210526315789472
+"pxfi4, In the last 12 months, did you ever eat le",555.0,16,0.7017543859649122
+"pxfi5, In the last 12 months, were you ever hungr",0.0,2146,94.12280701754386
+"pxfi5, In the last 12 months, were you ever hungr",1.0,108,4.736842105263158
+"pxfi5, In the last 12 months, were you ever hungr",777.0,16,0.7017543859649122
+"pxfi5, In the last 12 months, were you ever hungr",555.0,10,0.43859649122807015
+"pxhi1, What is your living situation today?",1.0,1943,85.21929824561404
+"pxhi1, What is your living situation today?",,217,9.517543859649123
+"pxhi1, What is your living situation today?",2.0,95,4.166666666666666
+"pxhi1, What is your living situation today?",0.0,15,0.6578947368421052
+"pxhi1, What is your living situation today?",777.0,10,0.43859649122807015
+"pxhi2, Think about the place you live. Do you hav",8.0,1707,74.86842105263159
+"pxhi2, Think about the place you live. Do you hav",1.0,218,9.56140350877193
+"pxhi2, Think about the place you live. Do you hav",,217,9.517543859649123
+"pxhi2, Think about the place you live. Do you hav",2.0,53,2.324561403508772
+"pxhi2, Think about the place you live. Do you hav",6.0,28,1.2280701754385965
+"pxhi2, Think about the place you live. Do you hav",7.0,19,0.8333333333333334
+"pxhi2, Think about the place you live. Do you hav",4.0,12,0.5263157894736842
+"pxhi2, Think about the place you live. Do you hav",5.0,11,0.4824561403508772
+"pxhi2, Think about the place you live. Do you hav",777.0,10,0.43859649122807015
+"pxhi2, Think about the place you live. Do you hav",3.0,5,0.21929824561403508
+"pxhic1, Insurance through a current or former emp",1.0,1235,54.166666666666664
+"pxhic1, Insurance through a current or former emp",0.0,715,31.359649122807014
+"pxhic1, Insurance through a current or former emp",,217,9.517543859649123
+"pxhic1, Insurance through a current or former emp",999.0,74,3.245614035087719
+"pxhic1, Insurance through a current or former emp",777.0,39,1.710526315789474
+"pxhic2, Insurance purchased directly from an insu",0.0,1298,56.92982456140351
+"pxhic2, Insurance purchased directly from an insu",1.0,570,25.0
+"pxhic2, Insurance purchased directly from an insu",,217,9.517543859649123
+"pxhic2, Insurance purchased directly from an insu",999.0,154,6.754385964912281
+"pxhic2, Insurance purchased directly from an insu",777.0,41,1.7982456140350878
+"pxhic3, Medicare, for people 65 and older, or peo",0.0,1018,44.64912280701754
+"pxhic3, Medicare, for people 65 and older, or peo",1.0,929,40.74561403508772
+"pxhic3, Medicare, for people 65 and older, or peo",,217,9.517543859649123
+"pxhic3, Medicare, for people 65 and older, or peo",999.0,86,3.7719298245614032
+"pxhic3, Medicare, for people 65 and older, or peo",777.0,30,1.3157894736842104
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",0.0,1598,70.08771929824562
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",1.0,331,14.517543859649123
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",,217,9.517543859649123
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",999.0,109,4.780701754385965
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",777.0,25,1.0964912280701753
+"pxhic5, TRICARE or other military health care, in",0.0,1826,80.08771929824562
+"pxhic5, TRICARE or other military health care, in",,217,9.517543859649123
+"pxhic5, TRICARE or other military health care, in",1.0,123,5.394736842105264
+"pxhic5, TRICARE or other military health care, in",999.0,84,3.684210526315789
+"pxhic5, TRICARE or other military health care, in",777.0,30,1.3157894736842104
+"pxhic7, Any other type of health insurance covera",0.0,1552,68.0701754385965
+"pxhic7, Any other type of health insurance covera",1.0,350,15.350877192982457
+"pxhic7, Any other type of health insurance covera",,217,9.517543859649123
+"pxhic7, Any other type of health insurance covera",999.0,132,5.7894736842105265
+"pxhic7, Any other type of health insurance covera",777.0,29,1.2719298245614035
+"pxji1, Thinking about the next 12 months, how lik",0.0,995,43.640350877192986
+"pxji1, Thinking about the next 12 months, how lik",4.0,579,25.394736842105264
+"pxji1, Thinking about the next 12 months, how lik",3.0,227,9.956140350877194
+"pxji1, Thinking about the next 12 months, how lik",,217,9.517543859649123
+"pxji1, Thinking about the next 12 months, how lik",555.0,109,4.780701754385965
+"pxji1, Thinking about the next 12 months, how lik",1.0,49,2.149122807017544
+"pxji1, Thinking about the next 12 months, how lik",5.0,44,1.9298245614035088
+"pxji1, Thinking about the next 12 months, how lik",2.0,34,1.4912280701754386
+"pxji1, Thinking about the next 12 months, how lik",777.0,26,1.1403508771929824
+"pxji2, About how easy would it be for you to find",0.0,894,39.21052631578947
+"pxji2, About how easy would it be for you to find",2.0,395,17.324561403508774
+"pxji2, About how easy would it be for you to find",3.0,332,14.561403508771932
+"pxji2, About how easy would it be for you to find",555.0,263,11.535087719298245
+"pxji2, About how easy would it be for you to find",,217,9.517543859649123
+"pxji2, About how easy would it be for you to find",1.0,157,6.885964912280702
+"pxji2, About how easy would it be for you to find",777.0,22,0.9649122807017544
+"pxne1, What is the main type of housing in your n",1.0,1510,66.22807017543859
+"pxne1, What is the main type of housing in your n",3.0,285,12.5
+"pxne1, What is the main type of housing in your n",2.0,209,9.166666666666666
+"pxne1, What is the main type of housing in your n",,126,5.526315789473684
+"pxne1, What is the main type of housing in your n",4.0,93,4.078947368421053
+"pxne1, What is the main type of housing in your n",5.0,30,1.3157894736842104
+"pxne1, What is the main type of housing in your n",555.0,18,0.7894736842105263
+"pxne1, What is the main type of housing in your n",777.0,9,0.39473684210526316
+"pxne10, There are many interesting things to look",3.0,871,38.20175438596492
+"pxne10, There are many interesting things to look",4.0,637,27.93859649122807
+"pxne10, There are many interesting things to look",2.0,347,15.219298245614036
+"pxne10, There are many interesting things to look",1.0,256,11.228070175438596
+"pxne10, There are many interesting things to look",,126,5.526315789473684
+"pxne10, There are many interesting things to look",555.0,37,1.6228070175438596
+"pxne10, There are many interesting things to look",777.0,6,0.2631578947368421
+"pxne11, How many motor vehicles in working order ",2.0,861,37.76315789473684
+"pxne11, How many motor vehicles in working order ",1.0,636,27.89473684210526
+"pxne11, How many motor vehicles in working order ",3.0,347,15.219298245614036
+"pxne11, How many motor vehicles in working order ",,126,5.526315789473684
+"pxne11, How many motor vehicles in working order ",4.0,120,5.263157894736842
+"pxne11, How many motor vehicles in working order ",0.0,106,4.649122807017544
+"pxne11, How many motor vehicles in working order ",5.0,39,1.710526315789474
+"pxne11, How many motor vehicles in working order ",6.0,28,1.2280701754385965
+"pxne11, How many motor vehicles in working order ",555.0,10,0.43859649122807015
+"pxne11, How many motor vehicles in working order ",777.0,7,0.30701754385964913
+"pxne12, There are many four-way intersections in ",4.0,681,29.86842105263158
+"pxne12, There are many four-way intersections in ",3.0,665,29.166666666666668
+"pxne12, There are many four-way intersections in ",1.0,421,18.464912280701753
+"pxne12, There are many four-way intersections in ",2.0,336,14.736842105263156
+"pxne12, There are many four-way intersections in ",,126,5.526315789473684
+"pxne12, There are many four-way intersections in ",555.0,35,1.5350877192982455
+"pxne12, There are many four-way intersections in ",88.0,12,0.5263157894736842
+"pxne12, There are many four-way intersections in ",777.0,4,0.17543859649122806
+"pxne13, The sidewalks in my neighborhood are well",4.0,757,33.20175438596491
+"pxne13, The sidewalks in my neighborhood are well",3.0,578,25.35087719298246
+"pxne13, The sidewalks in my neighborhood are well",1.0,477,20.92105263157895
+"pxne13, The sidewalks in my neighborhood are well",2.0,259,11.359649122807019
+"pxne13, The sidewalks in my neighborhood are well",,126,5.526315789473684
+"pxne13, The sidewalks in my neighborhood are well",555.0,64,2.807017543859649
+"pxne13, The sidewalks in my neighborhood are well",777.0,19,0.8333333333333334
+"pxne14, Places for bicycling (such as bike paths)",3.0,616,27.017543859649123
+"pxne14, Places for bicycling (such as bike paths)",4.0,573,25.13157894736842
+"pxne14, Places for bicycling (such as bike paths)",1.0,486,21.31578947368421
+"pxne14, Places for bicycling (such as bike paths)",2.0,246,10.789473684210527
+"pxne14, Places for bicycling (such as bike paths)",555.0,213,9.342105263157894
+"pxne14, Places for bicycling (such as bike paths)",,126,5.526315789473684
+"pxne14, Places for bicycling (such as bike paths)",777.0,20,0.8771929824561403
+"pxne15, There is so much traffic on the streets t",1.0,637,27.93859649122807
+"pxne15, There is so much traffic on the streets t",3.0,565,24.780701754385966
+"pxne15, There is so much traffic on the streets t",2.0,532,23.333333333333332
+"pxne15, There is so much traffic on the streets t",4.0,264,11.578947368421053
+"pxne15, There is so much traffic on the streets t",555.0,146,6.403508771929825
+"pxne15, There is so much traffic on the streets t",,126,5.526315789473684
+"pxne15, There is so much traffic on the streets t",777.0,10,0.43859649122807015
+"pxne16, The crime rate in my neighborhood makes i",1.0,1482,65.0
+"pxne16, The crime rate in my neighborhood makes i",2.0,380,16.666666666666664
+"pxne16, The crime rate in my neighborhood makes i",3.0,163,7.149122807017544
+"pxne16, The crime rate in my neighborhood makes i",,126,5.526315789473684
+"pxne16, The crime rate in my neighborhood makes i",4.0,64,2.807017543859649
+"pxne16, The crime rate in my neighborhood makes i",555.0,55,2.4122807017543857
+"pxne16, The crime rate in my neighborhood makes i",777.0,10,0.43859649122807015
+"pxne17, There are many places to go within easy w",3.0,630,27.631578947368425
+"pxne17, There are many places to go within easy w",4.0,566,24.82456140350877
+"pxne17, There are many places to go within easy w",1.0,542,23.771929824561404
+"pxne17, There are many places to go within easy w",2.0,396,17.36842105263158
+"pxne17, There are many places to go within easy w",,126,5.526315789473684
+"pxne17, There are many places to go within easy w",555.0,15,0.6578947368421052
+"pxne17, There are many places to go within easy w",777.0,5,0.21929824561403508
+"pxne2, Many shops, stores, markets or other place",1.0,813,35.6578947368421
+"pxne2, Many shops, stores, markets or other place",3.0,497,21.79824561403509
+"pxne2, Many shops, stores, markets or other place",4.0,473,20.74561403508772
+"pxne2, Many shops, stores, markets or other place",2.0,352,15.43859649122807
+"pxne2, Many shops, stores, markets or other place",,126,5.526315789473684
+"pxne2, Many shops, stores, markets or other place",555.0,13,0.5701754385964912
+"pxne2, Many shops, stores, markets or other place",777.0,6,0.2631578947368421
+"pxne3, It is within a 10-15 minute walk to a tran",4.0,872,38.24561403508772
+"pxne3, It is within a 10-15 minute walk to a tran",1.0,776,34.03508771929825
+"pxne3, It is within a 10-15 minute walk to a tran",3.0,256,11.228070175438596
+"pxne3, It is within a 10-15 minute walk to a tran",2.0,129,5.657894736842105
+"pxne3, It is within a 10-15 minute walk to a tran",,126,5.526315789473684
+"pxne3, It is within a 10-15 minute walk to a tran",555.0,110,4.824561403508771
+"pxne3, It is within a 10-15 minute walk to a tran",777.0,11,0.4824561403508772
+"pxne4, There are sidewalks on most of the streets",4.0,1114,48.85964912280702
+"pxne4, There are sidewalks on most of the streets",1.0,563,24.69298245614035
+"pxne4, There are sidewalks on most of the streets",3.0,282,12.368421052631579
+"pxne4, There are sidewalks on most of the streets",2.0,133,5.833333333333333
+"pxne4, There are sidewalks on most of the streets",,126,5.526315789473684
+"pxne4, There are sidewalks on most of the streets",88.0,55,2.4122807017543857
+"pxne4, There are sidewalks on most of the streets",555.0,5,0.21929824561403508
+"pxne4, There are sidewalks on most of the streets",777.0,2,0.08771929824561403
+"pxne5, There are facilities to bicycle in or near",4.0,789,34.60526315789474
+"pxne5, There are facilities to bicycle in or near",1.0,605,26.535087719298247
+"pxne5, There are facilities to bicycle in or near",3.0,472,20.701754385964914
+"pxne5, There are facilities to bicycle in or near",2.0,192,8.421052631578947
+"pxne5, There are facilities to bicycle in or near",,126,5.526315789473684
+"pxne5, There are facilities to bicycle in or near",88.0,61,2.675438596491228
+"pxne5, There are facilities to bicycle in or near",555.0,32,1.4035087719298245
+"pxne5, There are facilities to bicycle in or near",777.0,3,0.13157894736842105
+"pxne6, My neighborhood has several free or low co",4.0,889,38.99122807017544
+"pxne6, My neighborhood has several free or low co",3.0,648,28.421052631578945
+"pxne6, My neighborhood has several free or low co",1.0,393,17.236842105263158
+"pxne6, My neighborhood has several free or low co",2.0,168,7.368421052631578
+"pxne6, My neighborhood has several free or low co",,126,5.526315789473684
+"pxne6, My neighborhood has several free or low co",555.0,47,2.06140350877193
+"pxne6, My neighborhood has several free or low co",777.0,9,0.39473684210526316
+"pxne7, The crime rate in my neighborhood makes it",1.0,1024,44.91228070175438
+"pxne7, The crime rate in my neighborhood makes it",2.0,453,19.86842105263158
+"pxne7, The crime rate in my neighborhood makes it",3.0,401,17.587719298245613
+"pxne7, The crime rate in my neighborhood makes it",4.0,183,8.026315789473685
+"pxne7, The crime rate in my neighborhood makes it",,126,5.526315789473684
+"pxne7, The crime rate in my neighborhood makes it",555.0,86,3.7719298245614032
+"pxne7, The crime rate in my neighborhood makes it",777.0,7,0.30701754385964913
+"pxne8, There is so much traffic on the streets th",1.0,1067,46.79824561403509
+"pxne8, There is so much traffic on the streets th",2.0,527,23.114035087719298
+"pxne8, There is so much traffic on the streets th",3.0,404,17.719298245614034
+"pxne8, There is so much traffic on the streets th",4.0,127,5.5701754385964914
+"pxne8, There is so much traffic on the streets th",,126,5.526315789473684
+"pxne8, There is so much traffic on the streets th",555.0,16,0.7017543859649122
+"pxne8, There is so much traffic on the streets th",88.0,9,0.39473684210526316
+"pxne8, There is so much traffic on the streets th",777.0,4,0.17543859649122806
+"pxne9, I see many people being physically active ",4.0,909,39.86842105263158
+"pxne9, I see many people being physically active ",3.0,680,29.82456140350877
+"pxne9, I see many people being physically active ",1.0,305,13.37719298245614
+"pxne9, I see many people being physically active ",2.0,228,10.0
+"pxne9, I see many people being physically active ",,126,5.526315789473684
+"pxne9, I see many people being physically active ",555.0,27,1.1842105263157896
+"pxne9, I see many people being physically active ",777.0,5,0.21929824561403508
+"pxpa1, In the last 12 months, have you delayed ge",0.0,1832,80.35087719298247
+"pxpa1, In the last 12 months, have you delayed ge",,217,9.517543859649123
+"pxpa1, In the last 12 months, have you delayed ge",1.0,216,9.473684210526317
+"pxpa1, In the last 12 months, have you delayed ge",777.0,9,0.39473684210526316
+"pxpa1, In the last 12 months, have you delayed ge",555.0,6,0.2631578947368421
+"pxpa2, Did any other person in your household del",0.0,1896,83.15789473684211
+"pxpa2, Did any other person in your household del",,217,9.517543859649123
+"pxpa2, Did any other person in your household del",1.0,123,5.394736842105264
+"pxpa2, Did any other person in your household del",555.0,34,1.4912280701754386
+"pxpa2, Did any other person in your household del",777.0,10,0.43859649122807015
+"pxpa3, In the last 12 months, was there any time ",0.0,1872,82.10526315789474
+"pxpa3, In the last 12 months, was there any time ",,217,9.517543859649123
+"pxpa3, In the last 12 months, was there any time ",1.0,170,7.456140350877193
+"pxpa3, In the last 12 months, was there any time ",777.0,16,0.7017543859649122
+"pxpa3, In the last 12 months, was there any time ",555.0,5,0.21929824561403508
+"pxpa4, In the last 12 months, was there any time ",0.0,1905,83.55263157894737
+"pxpa4, In the last 12 months, was there any time ",,217,9.517543859649123
+"pxpa4, In the last 12 months, was there any time ",1.0,105,4.605263157894736
+"pxpa4, In the last 12 months, was there any time ",555.0,33,1.4473684210526316
+"pxpa4, In the last 12 months, was there any time ",777.0,20,0.8771929824561403
+"pxrd1, How often in the past year?",1.0,1879,82.41228070175438
+"pxrd1, How often in the past year?",2.0,225,9.868421052631579
+"pxrd1, How often in the past year?",3.0,87,3.8157894736842106
+"pxrd1, How often in the past year?",777.0,64,2.807017543859649
+"pxrd1, How often in the past year?",4.0,17,0.7456140350877193
+"pxrd1, How often in the past year?",6.0,4,0.17543859649122806
+"pxrd1, How often in the past year?",5.0,4,0.17543859649122806
+"pxrd10, How often in the past year?",1.0,1382,60.6140350877193
+"pxrd10, How often in the past year?",2.0,545,23.903508771929825
+"pxrd10, How often in the past year?",3.0,233,10.219298245614034
+"pxrd10, How often in the past year?",4.0,60,2.631578947368421
+"pxrd10, How often in the past year?",777.0,42,1.8421052631578945
+"pxrd10, How often in the past year?",5.0,10,0.43859649122807015
+"pxrd10, How often in the past year?",6.0,8,0.3508771929824561
+"pxrd11, How often in your entire life?",1.0,989,43.377192982456144
+"pxrd11, How often in your entire life?",2.0,733,32.14912280701754
+"pxrd11, How often in your entire life?",3.0,370,16.228070175438596
+"pxrd11, How often in your entire life?",4.0,125,5.482456140350877
+"pxrd11, How often in your entire life?",777.0,40,1.7543859649122806
+"pxrd11, How often in your entire life?",6.0,14,0.6140350877192983
+"pxrd11, How often in your entire life?",5.0,9,0.39473684210526316
+"pxrd12, On a scale of 1-6, how stressful was this",,1023,44.86842105263158
+"pxrd12, On a scale of 1-6, how stressful was this",2.0,323,14.166666666666666
+"pxrd12, On a scale of 1-6, how stressful was this",3.0,280,12.280701754385964
+"pxrd12, On a scale of 1-6, how stressful was this",1.0,205,8.991228070175438
+"pxrd12, On a scale of 1-6, how stressful was this",4.0,191,8.37719298245614
+"pxrd12, On a scale of 1-6, how stressful was this",6.0,132,5.7894736842105265
+"pxrd12, On a scale of 1-6, how stressful was this",5.0,123,5.394736842105264
+"pxrd12, On a scale of 1-6, how stressful was this",777.0,3,0.13157894736842105
+"pxrd13, How often in the past year?",1.0,1255,55.04385964912281
+"pxrd13, How often in the past year?",2.0,676,29.64912280701754
+"pxrd13, How often in the past year?",3.0,244,10.701754385964913
+"pxrd13, How often in the past year?",4.0,46,2.017543859649123
+"pxrd13, How often in the past year?",777.0,34,1.4912280701754386
+"pxrd13, How often in the past year?",5.0,15,0.6578947368421052
+"pxrd13, How often in the past year?",6.0,10,0.43859649122807015
+"pxrd14, How often in your entire life?",2.0,876,38.421052631578945
+"pxrd14, How often in your entire life?",1.0,862,37.80701754385965
+"pxrd14, How often in your entire life?",3.0,369,16.18421052631579
+"pxrd14, How often in your entire life?",4.0,105,4.605263157894736
+"pxrd14, How often in your entire life?",777.0,37,1.6228070175438596
+"pxrd14, How often in your entire life?",5.0,23,1.0087719298245614
+"pxrd14, How often in your entire life?",6.0,8,0.3508771929824561
+"pxrd15, On a scale of 1-6, how stressful was this",,891,39.078947368421055
+"pxrd15, On a scale of 1-6, how stressful was this",2.0,392,17.192982456140353
+"pxrd15, On a scale of 1-6, how stressful was this",3.0,283,12.412280701754385
+"pxrd15, On a scale of 1-6, how stressful was this",1.0,240,10.526315789473683
+"pxrd15, On a scale of 1-6, how stressful was this",4.0,213,9.342105263157894
+"pxrd15, On a scale of 1-6, how stressful was this",6.0,133,5.833333333333333
+"pxrd15, On a scale of 1-6, how stressful was this",5.0,121,5.307017543859649
+"pxrd15, On a scale of 1-6, how stressful was this",777.0,7,0.30701754385964913
+"pxrd16, How often in the past year?",1.0,1765,77.41228070175438
+"pxrd16, How often in the past year?",2.0,329,14.429824561403509
+"pxrd16, How often in the past year?",3.0,116,5.087719298245614
+"pxrd16, How often in the past year?",777.0,35,1.5350877192982455
+"pxrd16, How often in the past year?",4.0,23,1.0087719298245614
+"pxrd16, How often in the past year?",6.0,8,0.3508771929824561
+"pxrd16, How often in the past year?",5.0,4,0.17543859649122806
+"pxrd17, How often in your entire life?",1.0,1450,63.59649122807017
+"pxrd17, How often in your entire life?",2.0,523,22.93859649122807
+"pxrd17, How often in your entire life?",3.0,202,8.859649122807017
+"pxrd17, How often in your entire life?",4.0,48,2.1052631578947367
+"pxrd17, How often in your entire life?",777.0,39,1.710526315789474
+"pxrd17, How often in your entire life?",6.0,9,0.39473684210526316
+"pxrd17, How often in your entire life?",5.0,9,0.39473684210526316
+"pxrd18, On a scale of 1-6, how stressful was this",,1488,65.26315789473685
+"pxrd18, On a scale of 1-6, how stressful was this",2.0,202,8.859649122807017
+"pxrd18, On a scale of 1-6, how stressful was this",3.0,171,7.5
+"pxrd18, On a scale of 1-6, how stressful was this",4.0,127,5.5701754385964914
+"pxrd18, On a scale of 1-6, how stressful was this",6.0,124,5.43859649122807
+"pxrd18, On a scale of 1-6, how stressful was this",5.0,92,4.035087719298246
+"pxrd18, On a scale of 1-6, how stressful was this",1.0,72,3.1578947368421053
+"pxrd18, On a scale of 1-6, how stressful was this",777.0,4,0.17543859649122806
+"pxrd19, How often in the past year?",1.0,1752,76.84210526315789
+"pxrd19, How often in the past year?",2.0,340,14.912280701754385
+"pxrd19, How often in the past year?",3.0,119,5.219298245614035
+"pxrd19, How often in the past year?",777.0,35,1.5350877192982455
+"pxrd19, How often in the past year?",4.0,23,1.0087719298245614
+"pxrd19, How often in the past year?",6.0,5,0.21929824561403508
+"pxrd19, How often in the past year?",5.0,5,0.21929824561403508
+"pxrd19, How often in the past year?",,1,0.043859649122807015
+"pxrd2, How often in your entire life?",1.0,1158,50.78947368421053
+"pxrd2, How often in your entire life?",2.0,587,25.745614035087723
+"pxrd2, How often in your entire life?",3.0,374,16.403508771929825
+"pxrd2, How often in your entire life?",4.0,93,4.078947368421053
+"pxrd2, How often in your entire life?",777.0,34,1.4912280701754386
+"pxrd2, How often in your entire life?",5.0,25,1.0964912280701753
+"pxrd2, How often in your entire life?",6.0,9,0.39473684210526316
+"pxrd20, How often in your entire life?",1.0,1392,61.05263157894737
+"pxrd20, How often in your entire life?",2.0,574,25.17543859649123
+"pxrd20, How often in your entire life?",3.0,215,9.429824561403509
+"pxrd20, How often in your entire life?",4.0,41,1.7982456140350878
+"pxrd20, How often in your entire life?",777.0,39,1.710526315789474
+"pxrd20, How often in your entire life?",5.0,12,0.5263157894736842
+"pxrd20, How often in your entire life?",6.0,6,0.2631578947368421
+"pxrd20, How often in your entire life?",,1,0.043859649122807015
+"pxrd21, On a scale of 1-6, how stressful was this",,1427,62.58771929824562
+"pxrd21, On a scale of 1-6, how stressful was this",2.0,229,10.043859649122808
+"pxrd21, On a scale of 1-6, how stressful was this",3.0,198,8.68421052631579
+"pxrd21, On a scale of 1-6, how stressful was this",4.0,128,5.614035087719298
+"pxrd21, On a scale of 1-6, how stressful was this",1.0,111,4.868421052631579
+"pxrd21, On a scale of 1-6, how stressful was this",6.0,110,4.824561403508771
+"pxrd21, On a scale of 1-6, how stressful was this",5.0,73,3.2017543859649127
+"pxrd21, On a scale of 1-6, how stressful was this",777.0,4,0.17543859649122806
+"pxrd22, How often in the past year?",1.0,1744,76.49122807017544
+"pxrd22, How often in the past year?",2.0,312,13.684210526315791
+"pxrd22, How often in the past year?",3.0,120,5.263157894736842
+"pxrd22, How often in the past year?",777.0,40,1.7543859649122806
+"pxrd22, How often in the past year?",4.0,34,1.4912280701754386
+"pxrd22, How often in the past year?",6.0,18,0.7894736842105263
+"pxrd22, How often in the past year?",5.0,12,0.5263157894736842
+"pxrd23, How often in your entire life?",1.0,1416,62.10526315789474
+"pxrd23, How often in your entire life?",2.0,525,23.026315789473685
+"pxrd23, How often in your entire life?",3.0,196,8.596491228070176
+"pxrd23, How often in your entire life?",4.0,73,3.2017543859649127
+"pxrd23, How often in your entire life?",777.0,41,1.7982456140350878
+"pxrd23, How often in your entire life?",6.0,17,0.7456140350877193
+"pxrd23, How often in your entire life?",5.0,12,0.5263157894736842
+"pxrd24, On a scale of 1-6, how stressful was this",,1453,63.7280701754386
+"pxrd24, On a scale of 1-6, how stressful was this",2.0,197,8.640350877192983
+"pxrd24, On a scale of 1-6, how stressful was this",3.0,158,6.9298245614035086
+"pxrd24, On a scale of 1-6, how stressful was this",6.0,151,6.62280701754386
+"pxrd24, On a scale of 1-6, how stressful was this",4.0,139,6.0964912280701755
+"pxrd24, On a scale of 1-6, how stressful was this",5.0,96,4.2105263157894735
+"pxrd24, On a scale of 1-6, how stressful was this",1.0,80,3.508771929824561
+"pxrd24, On a scale of 1-6, how stressful was this",777.0,6,0.2631578947368421
+"pxrd25, How often in the past year?",1.0,1732,75.96491228070175
+"pxrd25, How often in the past year?",2.0,344,15.087719298245613
+"pxrd25, How often in the past year?",3.0,120,5.263157894736842
+"pxrd25, How often in the past year?",777.0,39,1.710526315789474
+"pxrd25, How often in the past year?",4.0,27,1.1842105263157896
+"pxrd25, How often in the past year?",6.0,11,0.4824561403508772
+"pxrd25, How often in the past year?",5.0,7,0.30701754385964913
+"pxrd26, How often in your entire life?",1.0,1457,63.90350877192983
+"pxrd26, How often in your entire life?",2.0,535,23.464912280701753
+"pxrd26, How often in your entire life?",3.0,172,7.5438596491228065
+"pxrd26, How often in your entire life?",4.0,52,2.280701754385965
+"pxrd26, How often in your entire life?",777.0,36,1.5789473684210527
+"pxrd26, How often in your entire life?",5.0,17,0.7456140350877193
+"pxrd26, How often in your entire life?",6.0,11,0.4824561403508772
+"pxrd27, On a scale of 1-6, how stressful was this",,1490,65.35087719298247
+"pxrd27, On a scale of 1-6, how stressful was this",2.0,191,8.37719298245614
+"pxrd27, On a scale of 1-6, how stressful was this",3.0,158,6.9298245614035086
+"pxrd27, On a scale of 1-6, how stressful was this",6.0,132,5.7894736842105265
+"pxrd27, On a scale of 1-6, how stressful was this",4.0,127,5.5701754385964914
+"pxrd27, On a scale of 1-6, how stressful was this",5.0,101,4.4298245614035086
+"pxrd27, On a scale of 1-6, how stressful was this",1.0,77,3.3771929824561404
+"pxrd27, On a scale of 1-6, how stressful was this",777.0,4,0.17543859649122806
+"pxrd28, How often in the past year?",1.0,1942,85.17543859649123
+"pxrd28, How often in the past year?",2.0,200,8.771929824561402
+"pxrd28, How often in the past year?",3.0,79,3.4649122807017543
+"pxrd28, How often in the past year?",777.0,30,1.3157894736842104
+"pxrd28, How often in the past year?",4.0,16,0.7017543859649122
+"pxrd28, How often in the past year?",6.0,7,0.30701754385964913
+"pxrd28, How often in the past year?",5.0,6,0.2631578947368421
+"pxrd29, How often in your entire life?",1.0,1684,73.85964912280701
+"pxrd29, How often in your entire life?",2.0,387,16.973684210526315
+"pxrd29, How often in your entire life?",3.0,129,5.657894736842105
+"pxrd29, How often in your entire life?",4.0,40,1.7543859649122806
+"pxrd29, How often in your entire life?",777.0,29,1.2719298245614035
+"pxrd29, How often in your entire life?",6.0,6,0.2631578947368421
+"pxrd29, How often in your entire life?",5.0,5,0.21929824561403508
+"pxrd3, On a scale of 1-6, how stressful was this ",,1186,52.017543859649116
+"pxrd3, On a scale of 1-6, how stressful was this ",2.0,224,9.824561403508772
+"pxrd3, On a scale of 1-6, how stressful was this ",3.0,211,9.25438596491228
+"pxrd3, On a scale of 1-6, how stressful was this ",4.0,203,8.903508771929825
+"pxrd3, On a scale of 1-6, how stressful was this ",6.0,167,7.324561403508772
+"pxrd3, On a scale of 1-6, how stressful was this ",1.0,150,6.578947368421052
+"pxrd3, On a scale of 1-6, how stressful was this ",5.0,130,5.701754385964912
+"pxrd3, On a scale of 1-6, how stressful was this ",777.0,9,0.39473684210526316
+"pxrd30, On a scale of 1-6, how stressful was this",,1709,74.95614035087719
+"pxrd30, On a scale of 1-6, how stressful was this",6.0,146,6.403508771929825
+"pxrd30, On a scale of 1-6, how stressful was this",2.0,110,4.824561403508771
+"pxrd30, On a scale of 1-6, how stressful was this",3.0,97,4.254385964912281
+"pxrd30, On a scale of 1-6, how stressful was this",4.0,86,3.7719298245614032
+"pxrd30, On a scale of 1-6, how stressful was this",5.0,76,3.3333333333333335
+"pxrd30, On a scale of 1-6, how stressful was this",1.0,54,2.368421052631579
+"pxrd30, On a scale of 1-6, how stressful was this",777.0,2,0.08771929824561403
+"pxrd31, How often in the past year?",1.0,1552,68.0701754385965
+"pxrd31, How often in the past year?",2.0,463,20.307017543859647
+"pxrd31, How often in the past year?",3.0,160,7.017543859649122
+"pxrd31, How often in the past year?",4.0,49,2.149122807017544
+"pxrd31, How often in the past year?",777.0,36,1.5789473684210527
+"pxrd31, How often in the past year?",6.0,11,0.4824561403508772
+"pxrd31, How often in the past year?",5.0,9,0.39473684210526316
+"pxrd32, How often in your entire life?",1.0,1272,55.78947368421052
+"pxrd32, How often in your entire life?",2.0,642,28.157894736842103
+"pxrd32, How often in your entire life?",3.0,228,10.0
+"pxrd32, How often in your entire life?",4.0,76,3.3333333333333335
+"pxrd32, How often in your entire life?",777.0,39,1.710526315789474
+"pxrd32, How often in your entire life?",6.0,12,0.5263157894736842
+"pxrd32, How often in your entire life?",5.0,11,0.4824561403508772
+"pxrd33, On a scale of 1-6, how stressful was this",,1310,57.45614035087719
+"pxrd33, On a scale of 1-6, how stressful was this",2.0,265,11.62280701754386
+"pxrd33, On a scale of 1-6, how stressful was this",3.0,190,8.333333333333332
+"pxrd33, On a scale of 1-6, how stressful was this",4.0,176,7.719298245614035
+"pxrd33, On a scale of 1-6, how stressful was this",1.0,117,5.131578947368421
+"pxrd33, On a scale of 1-6, how stressful was this",6.0,114,5.0
+"pxrd33, On a scale of 1-6, how stressful was this",5.0,99,4.342105263157895
+"pxrd33, On a scale of 1-6, how stressful was this",777.0,9,0.39473684210526316
+"pxrd34, How often in the past year?",1.0,1485,65.13157894736842
+"pxrd34, How often in the past year?",2.0,447,19.605263157894736
+"pxrd34, How often in the past year?",3.0,176,7.719298245614035
+"pxrd34, How often in the past year?",4.0,70,3.070175438596491
+"pxrd34, How often in the past year?",777.0,38,1.6666666666666667
+"pxrd34, How often in the past year?",6.0,37,1.6228070175438596
+"pxrd34, How often in the past year?",5.0,27,1.1842105263157896
+"pxrd35, How often in your entire life?",1.0,1133,49.69298245614035
+"pxrd35, How often in your entire life?",2.0,678,29.736842105263158
+"pxrd35, How often in your entire life?",3.0,231,10.131578947368421
+"pxrd35, How often in your entire life?",4.0,123,5.394736842105264
+"pxrd35, How often in your entire life?",6.0,48,2.1052631578947367
+"pxrd35, How often in your entire life?",777.0,44,1.9298245614035088
+"pxrd35, How often in your entire life?",5.0,23,1.0087719298245614
+"pxrd36, On a scale of 1-6, how stressful was this",,1169,51.271929824561404
+"pxrd36, On a scale of 1-6, how stressful was this",2.0,272,11.929824561403509
+"pxrd36, On a scale of 1-6, how stressful was this",3.0,224,9.824561403508772
+"pxrd36, On a scale of 1-6, how stressful was this",6.0,184,8.070175438596491
+"pxrd36, On a scale of 1-6, how stressful was this",4.0,172,7.5438596491228065
+"pxrd36, On a scale of 1-6, how stressful was this",5.0,140,6.140350877192982
+"pxrd36, On a scale of 1-6, how stressful was this",1.0,115,5.0438596491228065
+"pxrd36, On a scale of 1-6, how stressful was this",777.0,4,0.17543859649122806
+"pxrd37, How often in the past year?",1.0,1597,70.04385964912281
+"pxrd37, How often in the past year?",2.0,434,19.035087719298247
+"pxrd37, How often in the past year?",3.0,131,5.745614035087719
+"pxrd37, How often in the past year?",4.0,45,1.9736842105263157
+"pxrd37, How often in the past year?",777.0,37,1.6228070175438596
+"pxrd37, How often in the past year?",6.0,21,0.9210526315789472
+"pxrd37, How often in the past year?",5.0,15,0.6578947368421052
+"pxrd38, How often in your entire life?",1.0,1172,51.40350877192983
+"pxrd38, How often in your entire life?",2.0,719,31.535087719298243
+"pxrd38, How often in your entire life?",3.0,218,9.56140350877193
+"pxrd38, How often in your entire life?",4.0,89,3.903508771929825
+"pxrd38, How often in your entire life?",777.0,43,1.8859649122807016
+"pxrd38, How often in your entire life?",5.0,20,0.8771929824561403
+"pxrd38, How often in your entire life?",6.0,19,0.8333333333333334
+"pxrd39, On a scale of 1-6, how stressful was this",,1206,52.89473684210526
+"pxrd39, On a scale of 1-6, how stressful was this",6.0,227,9.956140350877194
+"pxrd39, On a scale of 1-6, how stressful was this",2.0,227,9.956140350877194
+"pxrd39, On a scale of 1-6, how stressful was this",3.0,198,8.68421052631579
+"pxrd39, On a scale of 1-6, how stressful was this",4.0,176,7.719298245614035
+"pxrd39, On a scale of 1-6, how stressful was this",5.0,162,7.105263157894736
+"pxrd39, On a scale of 1-6, how stressful was this",1.0,79,3.4649122807017543
+"pxrd39, On a scale of 1-6, how stressful was this",777.0,5,0.21929824561403508
+"pxrd4, How often in the past year?",1.0,1618,70.96491228070175
+"pxrd4, How often in the past year?",2.0,354,15.526315789473685
+"pxrd4, How often in the past year?",3.0,172,7.5438596491228065
+"pxrd4, How often in the past year?",777.0,54,2.368421052631579
+"pxrd4, How often in the past year?",4.0,49,2.149122807017544
+"pxrd4, How often in the past year?",6.0,21,0.9210526315789472
+"pxrd4, How often in the past year?",5.0,12,0.5263157894736842
+"pxrd40, How often in the past year?",1.0,1979,86.79824561403508
+"pxrd40, How often in the past year?",2.0,188,8.24561403508772
+"pxrd40, How often in the past year?",3.0,48,2.1052631578947367
+"pxrd40, How often in the past year?",777.0,33,1.4473684210526316
+"pxrd40, How often in the past year?",4.0,17,0.7456140350877193
+"pxrd40, How often in the past year?",6.0,13,0.5701754385964912
+"pxrd40, How often in the past year?",5.0,2,0.08771929824561403
+"pxrd41, How often in your entire life?",1.0,1738,76.2280701754386
+"pxrd41, How often in your entire life?",2.0,366,16.05263157894737
+"pxrd41, How often in your entire life?",3.0,99,4.342105263157895
+"pxrd41, How often in your entire life?",777.0,32,1.4035087719298245
+"pxrd41, How often in your entire life?",4.0,27,1.1842105263157896
+"pxrd41, How often in your entire life?",6.0,15,0.6578947368421052
+"pxrd41, How often in your entire life?",5.0,3,0.13157894736842105
+"pxrd42, On a scale of 1-6, how stressful was this",,1766,77.45614035087719
+"pxrd42, On a scale of 1-6, how stressful was this",6.0,186,8.157894736842106
+"pxrd42, On a scale of 1-6, how stressful was this",3.0,88,3.8596491228070176
+"pxrd42, On a scale of 1-6, how stressful was this",5.0,80,3.508771929824561
+"pxrd42, On a scale of 1-6, how stressful was this",4.0,69,3.026315789473684
+"pxrd42, On a scale of 1-6, how stressful was this",2.0,58,2.543859649122807
+"pxrd42, On a scale of 1-6, how stressful was this",1.0,29,1.2719298245614035
+"pxrd42, On a scale of 1-6, how stressful was this",777.0,4,0.17543859649122806
+"pxrd43, How often in the past year?",1.0,1800,78.94736842105263
+"pxrd43, How often in the past year?",2.0,306,13.421052631578947
+"pxrd43, How often in the past year?",3.0,84,3.684210526315789
+"pxrd43, How often in the past year?",777.0,42,1.8421052631578945
+"pxrd43, How often in the past year?",4.0,34,1.4912280701754386
+"pxrd43, How often in the past year?",6.0,9,0.39473684210526316
+"pxrd43, How often in the past year?",5.0,5,0.21929824561403508
+"pxrd44, How often in your entire life?",1.0,1195,52.41228070175439
+"pxrd44, How often in your entire life?",2.0,724,31.75438596491228
+"pxrd44, How often in your entire life?",3.0,219,9.605263157894736
+"pxrd44, How often in your entire life?",4.0,76,3.3333333333333335
+"pxrd44, How often in your entire life?",777.0,45,1.9736842105263157
+"pxrd44, How often in your entire life?",5.0,14,0.6140350877192983
+"pxrd44, How often in your entire life?",6.0,7,0.30701754385964913
+"pxrd45, On a scale of 1-6, how stressful was this",,1236,54.21052631578947
+"pxrd45, On a scale of 1-6, how stressful was this",2.0,247,10.833333333333334
+"pxrd45, On a scale of 1-6, how stressful was this",3.0,201,8.81578947368421
+"pxrd45, On a scale of 1-6, how stressful was this",1.0,168,7.368421052631578
+"pxrd45, On a scale of 1-6, how stressful was this",6.0,164,7.192982456140351
+"pxrd45, On a scale of 1-6, how stressful was this",4.0,144,6.315789473684211
+"pxrd45, On a scale of 1-6, how stressful was this",5.0,115,5.0438596491228065
+"pxrd45, On a scale of 1-6, how stressful was this",777.0,5,0.21929824561403508
+"pxrd46, How often in the past year?",1.0,1900,83.33333333333334
+"pxrd46, How often in the past year?",2.0,252,11.052631578947368
+"pxrd46, How often in the past year?",3.0,59,2.5877192982456143
+"pxrd46, How often in the past year?",777.0,36,1.5789473684210527
+"pxrd46, How often in the past year?",4.0,19,0.8333333333333334
+"pxrd46, How often in the past year?",5.0,8,0.3508771929824561
+"pxrd46, How often in the past year?",6.0,6,0.2631578947368421
+"pxrd47, How often in your entire life?",1.0,1574,69.03508771929825
+"pxrd47, How often in your entire life?",2.0,472,20.701754385964914
+"pxrd47, How often in your entire life?",3.0,135,5.921052631578947
+"pxrd47, How often in your entire life?",4.0,44,1.9298245614035088
+"pxrd47, How often in your entire life?",777.0,39,1.710526315789474
+"pxrd47, How often in your entire life?",6.0,10,0.43859649122807015
+"pxrd47, How often in your entire life?",5.0,6,0.2631578947368421
+"pxrd48, On a scale of 1-6, how stressful was this",,1609,70.5701754385965
+"pxrd48, On a scale of 1-6, how stressful was this",6.0,141,6.184210526315789
+"pxrd48, On a scale of 1-6, how stressful was this",3.0,134,5.87719298245614
+"pxrd48, On a scale of 1-6, how stressful was this",2.0,120,5.263157894736842
+"pxrd48, On a scale of 1-6, how stressful was this",4.0,115,5.0438596491228065
+"pxrd48, On a scale of 1-6, how stressful was this",5.0,114,5.0
+"pxrd48, On a scale of 1-6, how stressful was this",1.0,43,1.8859649122807016
+"pxrd48, On a scale of 1-6, how stressful was this",777.0,4,0.17543859649122806
+"pxrd49, How often in the past year?",1.0,1973,86.53508771929825
+"pxrd49, How often in the past year?",2.0,202,8.859649122807017
+"pxrd49, How often in the past year?",3.0,40,1.7543859649122806
+"pxrd49, How often in the past year?",777.0,34,1.4912280701754386
+"pxrd49, How often in the past year?",4.0,17,0.7456140350877193
+"pxrd49, How often in the past year?",6.0,11,0.4824561403508772
+"pxrd49, How often in the past year?",5.0,3,0.13157894736842105
+"pxrd5, How often in your entire life?",1.0,1071,46.973684210526315
+"pxrd5, How often in your entire life?",2.0,622,27.280701754385966
+"pxrd5, How often in your entire life?",3.0,373,16.359649122807017
+"pxrd5, How often in your entire life?",4.0,115,5.0438596491228065
+"pxrd5, How often in your entire life?",777.0,42,1.8421052631578945
+"pxrd5, How often in your entire life?",5.0,34,1.4912280701754386
+"pxrd5, How often in your entire life?",6.0,23,1.0087719298245614
+"pxrd50, How often in your entire life?",1.0,1511,66.2719298245614
+"pxrd50, How often in your entire life?",2.0,539,23.640350877192983
+"pxrd50, How often in your entire life?",3.0,132,5.7894736842105265
+"pxrd50, How often in your entire life?",4.0,42,1.8421052631578945
+"pxrd50, How often in your entire life?",777.0,42,1.8421052631578945
+"pxrd50, How often in your entire life?",6.0,11,0.4824561403508772
+"pxrd50, How often in your entire life?",5.0,3,0.13157894736842105
+"pxrd51, On a scale of 1-6, how stressful was this",,1550,67.98245614035088
+"pxrd51, On a scale of 1-6, how stressful was this",6.0,172,7.5438596491228065
+"pxrd51, On a scale of 1-6, how stressful was this",3.0,142,6.228070175438597
+"pxrd51, On a scale of 1-6, how stressful was this",2.0,130,5.701754385964912
+"pxrd51, On a scale of 1-6, how stressful was this",4.0,124,5.43859649122807
+"pxrd51, On a scale of 1-6, how stressful was this",5.0,107,4.692982456140351
+"pxrd51, On a scale of 1-6, how stressful was this",1.0,52,2.280701754385965
+"pxrd51, On a scale of 1-6, how stressful was this",777.0,3,0.13157894736842105
+"pxrd52, In the Past Year?",1.0,1637,71.79824561403508
+"pxrd52, In the Past Year?",2.0,188,8.24561403508772
+"pxrd52, In the Past Year?",777.0,141,6.184210526315789
+"pxrd52, In the Past Year?",3.0,129,5.657894736842105
+"pxrd52, In the Past Year?",4.0,87,3.8157894736842106
+"pxrd52, In the Past Year?",6.0,82,3.5964912280701755
+"pxrd52, In the Past Year?",5.0,16,0.7017543859649122
+"pxrd53, In your entire life?",1.0,1424,62.4561403508772
+"pxrd53, In your entire life?",2.0,274,12.017543859649123
+"pxrd53, In your entire life?",3.0,181,7.93859649122807
+"pxrd53, In your entire life?",777.0,139,6.0964912280701755
+"pxrd53, In your entire life?",4.0,119,5.219298245614035
+"pxrd53, In your entire life?",6.0,106,4.649122807017544
+"pxrd53, In your entire life?",5.0,37,1.6228070175438596
+"pxrd54, On a scale of 1-6, how stressful was this",,1553,68.11403508771929
+"pxrd54, On a scale of 1-6, how stressful was this",3.0,164,7.192982456140351
+"pxrd54, On a scale of 1-6, how stressful was this",2.0,141,6.184210526315789
+"pxrd54, On a scale of 1-6, how stressful was this",6.0,135,5.921052631578947
+"pxrd54, On a scale of 1-6, how stressful was this",4.0,125,5.482456140350877
+"pxrd54, On a scale of 1-6, how stressful was this",5.0,82,3.5964912280701755
+"pxrd54, On a scale of 1-6, how stressful was this",1.0,71,3.1140350877192984
+"pxrd54, On a scale of 1-6, how stressful was this",777.0,9,0.39473684210526316
+"pxrd6, On a scale of 1-6, how stressful was this ",,1107,48.55263157894737
+"pxrd6, On a scale of 1-6, how stressful was this ",2.0,243,10.657894736842104
+"pxrd6, On a scale of 1-6, how stressful was this ",3.0,229,10.043859649122808
+"pxrd6, On a scale of 1-6, how stressful was this ",6.0,229,10.043859649122808
+"pxrd6, On a scale of 1-6, how stressful was this ",4.0,174,7.631578947368421
+"pxrd6, On a scale of 1-6, how stressful was this ",5.0,169,7.412280701754385
+"pxrd6, On a scale of 1-6, how stressful was this ",1.0,122,5.350877192982456
+"pxrd6, On a scale of 1-6, how stressful was this ",777.0,7,0.30701754385964913
+"pxrd7, How often in the past year?",1.0,1583,69.4298245614035
+"pxrd7, How often in the past year?",2.0,394,17.280701754385966
+"pxrd7, How often in the past year?",3.0,190,8.333333333333332
+"pxrd7, How often in the past year?",777.0,50,2.1929824561403506
+"pxrd7, How often in the past year?",4.0,37,1.6228070175438596
+"pxrd7, How often in the past year?",5.0,15,0.6578947368421052
+"pxrd7, How often in the past year?",6.0,11,0.4824561403508772
+"pxrd8, How often in your entire life?",1.0,1059,46.44736842105263
+"pxrd8, How often in your entire life?",2.0,664,29.122807017543863
+"pxrd8, How often in your entire life?",3.0,383,16.798245614035086
+"pxrd8, How often in your entire life?",4.0,94,4.12280701754386
+"pxrd8, How often in your entire life?",777.0,42,1.8421052631578945
+"pxrd8, How often in your entire life?",5.0,26,1.1403508771929824
+"pxrd8, How often in your entire life?",6.0,12,0.5263157894736842
+"sualcdrv, Do you drive after having a drink, even",,829,36.35964912280702
+"sualcdrv, Do you drive after having a drink, even",0.0,718,31.49122807017544
+"sualcdrv, Do you drive after having a drink, even",1.0,448,19.649122807017545
+"sualcdrv, Do you drive after having a drink, even",2.0,220,9.649122807017543
+"sualcdrv, Do you drive after having a drink, even",3.0,30,1.3157894736842104
+"sualcdrv, Do you drive after having a drink, even",4.0,19,0.8333333333333334
+"sualcdrv, Do you drive after having a drink, even",777.0,16,0.7017543859649122
+"sualckncf, Have you ever consumed alcohol?",1.0,1831,80.30701754385964
+"sualckncf, Have you ever consumed alcohol?",0.0,430,18.859649122807017
+"sualckncf, Have you ever consumed alcohol?",777.0,19,0.8333333333333334
+"subrdosfr, During the average week, how many 12 o",,1279,56.09649122807018
+"subrdosfr, During the average week, how many 12 o",0.0,650,28.50877192982456
+"subrdosfr, During the average week, how many 12 o",1.0,123,5.394736842105264
+"subrdosfr, During the average week, how many 12 o",2.0,95,4.166666666666666
+"subrdosfr, During the average week, how many 12 o",3.0,33,1.4473684210526316
+"subrdosfr, During the average week, how many 12 o",4.0,27,1.1842105263157896
+"subrdosfr, During the average week, how many 12 o",6.0,15,0.6578947368421052
+"subrdosfr, During the average week, how many 12 o",5.0,14,0.6140350877192983
+"subrdosfr, During the average week, how many 12 o",14.0,9,0.39473684210526316
+"subrdosfr, During the average week, how many 12 o",12.0,8,0.3508771929824561
+"subrdosfr, During the average week, how many 12 o",10.0,7,0.30701754385964913
+"subrdosfr, During the average week, how many 12 o",8.0,4,0.17543859649122806
+"subrdosfr, During the average week, how many 12 o",21.0,3,0.13157894736842105
+"subrdosfr, During the average week, how many 12 o",7.0,3,0.13157894736842105
+"subrdosfr, During the average week, how many 12 o",22.0,1,0.043859649122807015
+"subrdosfr, During the average week, how many 12 o",9.0,1,0.043859649122807015
+"subrdosfr, During the average week, how many 12 o",15.0,1,0.043859649122807015
+"subrdosfr, During the average week, how many 12 o",17.0,1,0.043859649122807015
+"subrdosfr, During the average week, how many 12 o",999.0,1,0.043859649122807015
+"subrdosfr, During the average week, how many 12 o",20.0,1,0.043859649122807015
+"subrdosfr, During the average week, how many 12 o",11.0,1,0.043859649122807015
+"subrdosfr, During the average week, how many 12 o",36.0,1,0.043859649122807015
+"subrdosfr, During the average week, how many 12 o",18.0,1,0.043859649122807015
+"subrdosfr, During the average week, how many 12 o",16.0,1,0.043859649122807015
+"subrkncf, Have you had any beer or ale in the pas",1.0,1001,43.90350877192982
+"subrkncf, Have you had any beer or ale in the pas",0.0,828,36.31578947368421
+"subrkncf, Have you had any beer or ale in the pas",,449,19.69298245614035
+"subrkncf, Have you had any beer or ale in the pas",777.0,2,0.08771929824561403
+"sulqdosfr, During the average week, how many 1.5 ",,1140,50.0
+"sulqdosfr, During the average week, how many 1.5 ",0.0,795,34.868421052631575
+"sulqdosfr, During the average week, how many 1.5 ",1.0,134,5.87719298245614
+"sulqdosfr, During the average week, how many 1.5 ",2.0,77,3.3771929824561404
+"sulqdosfr, During the average week, how many 1.5 ",3.0,43,1.8859649122807016
+"sulqdosfr, During the average week, how many 1.5 ",4.0,20,0.8771929824561403
+"sulqdosfr, During the average week, how many 1.5 ",7.0,19,0.8333333333333334
+"sulqdosfr, During the average week, how many 1.5 ",5.0,18,0.7894736842105263
+"sulqdosfr, During the average week, how many 1.5 ",14.0,10,0.43859649122807015
+"sulqdosfr, During the average week, how many 1.5 ",6.0,9,0.39473684210526316
+"sulqdosfr, During the average week, how many 1.5 ",8.0,3,0.13157894736842105
+"sulqdosfr, During the average week, how many 1.5 ",10.0,3,0.13157894736842105
+"sulqdosfr, During the average week, how many 1.5 ",777.0,2,0.08771929824561403
+"sulqdosfr, During the average week, how many 1.5 ",21.0,1,0.043859649122807015
+"sulqdosfr, During the average week, how many 1.5 ",16.0,1,0.043859649122807015
+"sulqdosfr, During the average week, how many 1.5 ",15.0,1,0.043859649122807015
+"sulqdosfr, During the average week, how many 1.5 ",11.0,1,0.043859649122807015
+"sulqdosfr, During the average week, how many 1.5 ",13.0,1,0.043859649122807015
+"sulqdosfr, During the average week, how many 1.5 ",9.0,1,0.043859649122807015
+"sulqdosfr, During the average week, how many 1.5 ",18.0,1,0.043859649122807015
+"sulqkncf, Have you had any liquor in the past yea",1.0,1140,50.0
+"sulqkncf, Have you had any liquor in the past yea",0.0,688,30.175438596491226
+"sulqkncf, Have you had any liquor in the past yea",,449,19.69298245614035
+"sulqkncf, Have you had any liquor in the past yea",777.0,3,0.13157894736842105
+"sumrjcdur, Do you use marijuana now?",,1651,72.41228070175438
+"sumrjcdur, Do you use marijuana now?",0.0,422,18.50877192982456
+"sumrjcdur, Do you use marijuana now?",1.0,202,8.859649122807017
+"sumrjcdur, Do you use marijuana now?",777.0,5,0.21929824561403508
+"sumrjfr, When you used marijuana, approximately h",,1652,72.45614035087719
+"sumrjfr, When you used marijuana, approximately h",1.0,334,14.649122807017545
+"sumrjfr, When you used marijuana, approximately h",7.0,75,3.289473684210526
+"sumrjfr, When you used marijuana, approximately h",2.0,69,3.026315789473684
+"sumrjfr, When you used marijuana, approximately h",3.0,49,2.149122807017544
+"sumrjfr, When you used marijuana, approximately h",777.0,42,1.8421052631578945
+"sumrjfr, When you used marijuana, approximately h",4.0,23,1.0087719298245614
+"sumrjfr, When you used marijuana, approximately h",5.0,23,1.0087719298245614
+"sumrjfr, When you used marijuana, approximately h",6.0,13,0.5701754385964912
+"sumrjkncf, Have you ever used marijuana (cannabis",0.0,829,36.35964912280702
+"sumrjkncf, Have you ever used marijuana (cannabis",,799,35.04385964912281
+"sumrjkncf, Have you ever used marijuana (cannabis",1.0,629,27.587719298245617
+"sumrjkncf, Have you ever used marijuana (cannabis",777.0,23,1.0087719298245614
+"sumrjtrt, In what form do you usually use marijua",,1651,72.41228070175438
+"sumrjtrt, In what form do you usually use marijua",1.0,455,19.956140350877195
+"sumrjtrt, In what form do you usually use marijua",2.0,149,6.535087719298245
+"sumrjtrt, In what form do you usually use marijua",777.0,17,0.7456140350877193
+"sumrjtrt, In what form do you usually use marijua",3.0,8,0.3508771929824561
+"susmkcdur, Do you smoke now?",,1587,69.60526315789474
+"susmkcdur, Do you smoke now?",0.0,590,25.877192982456144
+"susmkcdur, Do you smoke now?",1.0,99,4.342105263157895
+"susmkcdur, Do you smoke now?",777.0,4,0.17543859649122806
+"susmkdosfr, On average how many cigarettes do/did",,1586,69.56140350877193
+"susmkdosfr, On average how many cigarettes do/did",10.0,117,5.131578947368421
+"susmkdosfr, On average how many cigarettes do/did",20.0,111,4.868421052631579
+"susmkdosfr, On average how many cigarettes do/did",1.0,91,3.9912280701754383
+"susmkdosfr, On average how many cigarettes do/did",5.0,62,2.719298245614035
+"susmkdosfr, On average how many cigarettes do/did",3.0,41,1.7982456140350878
+"susmkdosfr, On average how many cigarettes do/did",6.0,33,1.4473684210526316
+"susmkdosfr, On average how many cigarettes do/did",4.0,33,1.4473684210526316
+"susmkdosfr, On average how many cigarettes do/did",15.0,31,1.3596491228070176
+"susmkdosfr, On average how many cigarettes do/did",21.0,31,1.3596491228070176
+"susmkdosfr, On average how many cigarettes do/did",2.0,30,1.3157894736842104
+"susmkdosfr, On average how many cigarettes do/did",8.0,23,1.0087719298245614
+"susmkdosfr, On average how many cigarettes do/did",31.0,20,0.8771929824561403
+"susmkdosfr, On average how many cigarettes do/did",7.0,17,0.7456140350877193
+"susmkdosfr, On average how many cigarettes do/did",12.0,13,0.5701754385964912
+"susmkdosfr, On average how many cigarettes do/did",13.0,7,0.30701754385964913
+"susmkdosfr, On average how many cigarettes do/did",11.0,6,0.2631578947368421
+"susmkdosfr, On average how many cigarettes do/did",18.0,6,0.2631578947368421
+"susmkdosfr, On average how many cigarettes do/did",9.0,6,0.2631578947368421
+"susmkdosfr, On average how many cigarettes do/did",999.0,4,0.17543859649122806
+"susmkdosfr, On average how many cigarettes do/did",14.0,4,0.17543859649122806
+"susmkdosfr, On average how many cigarettes do/did",41.0,3,0.13157894736842105
+"susmkdosfr, On average how many cigarettes do/did",51.0,2,0.08771929824561403
+"susmkdosfr, On average how many cigarettes do/did",16.0,2,0.08771929824561403
+"susmkdosfr, On average how many cigarettes do/did",17.0,1,0.043859649122807015
+"susmkncf, Have you smoked at least 100 cigarettes",0.0,1571,68.90350877192982
+"susmkncf, Have you smoked at least 100 cigarettes",1.0,694,30.438596491228072
+"susmkncf, Have you smoked at least 100 cigarettes",777.0,15,0.6578947368421052
+"suvpcdur, Do you vape or use e-cigarettes now?",,2153,94.4298245614035
+"suvpcdur, Do you vape or use e-cigarettes now?",0.0,79,3.4649122807017543
+"suvpcdur, Do you vape or use e-cigarettes now?",1.0,42,1.8421052631578945
+"suvpcdur, Do you vape or use e-cigarettes now?",777.0,6,0.2631578947368421
+"suvpdosfr, When you vaped or used e-cigarettes, a",,2153,94.4298245614035
+"suvpdosfr, When you vaped or used e-cigarettes, a",7.0,48,2.1052631578947367
+"suvpdosfr, When you vaped or used e-cigarettes, a",1.0,32,1.4035087719298245
+"suvpdosfr, When you vaped or used e-cigarettes, a",3.0,14,0.6140350877192983
+"suvpdosfr, When you vaped or used e-cigarettes, a",2.0,9,0.39473684210526316
+"suvpdosfr, When you vaped or used e-cigarettes, a",999.0,9,0.39473684210526316
+"suvpdosfr, When you vaped or used e-cigarettes, a",4.0,7,0.30701754385964913
+"suvpdosfr, When you vaped or used e-cigarettes, a",5.0,5,0.21929824561403508
+"suvpdosfr, When you vaped or used e-cigarettes, a",6.0,3,0.13157894736842105
+"suvpkncf1, Have you ever vaped or used e-cigarett",0.0,2150,94.2982456140351
+"suvpkncf1, Have you ever vaped or used e-cigarett",1.0,127,5.5701754385964914
+"suvpkncf1, Have you ever vaped or used e-cigarett",777.0,3,0.13157894736842105
+"suvptoage, How many total years have you vaped or",,2153,94.4298245614035
+"suvptoage, How many total years have you vaped or",1.0,63,2.763157894736842
+"suvptoage, How many total years have you vaped or",3.0,16,0.7017543859649122
+"suvptoage, How many total years have you vaped or",2.0,14,0.6140350877192983
+"suvptoage, How many total years have you vaped or",4.0,7,0.30701754385964913
+"suvptoage, How many total years have you vaped or",5.0,7,0.30701754385964913
+"suvptoage, How many total years have you vaped or",10.0,4,0.17543859649122806
+"suvptoage, How many total years have you vaped or",7.0,4,0.17543859649122806
+"suvptoage, How many total years have you vaped or",999.0,3,0.13157894736842105
+"suvptoage, How many total years have you vaped or",8.0,3,0.13157894736842105
+"suvptoage, How many total years have you vaped or",11.0,3,0.13157894736842105
+"suvptoage, How many total years have you vaped or",18.0,1,0.043859649122807015
+"suvptoage, How many total years have you vaped or",13.0,1,0.043859649122807015
+"suvptoage, How many total years have you vaped or",12.0,1,0.043859649122807015
+"suwndosfr, During the average week, how many 5 oz",,1079,47.32456140350877
+"suwndosfr, During the average week, how many 5 oz",0.0,714,31.31578947368421
+"suwndosfr, During the average week, how many 5 oz",1.0,139,6.0964912280701755
+"suwndosfr, During the average week, how many 5 oz",2.0,119,5.219298245614035
+"suwndosfr, During the average week, how many 5 oz",3.0,56,2.456140350877193
+"suwndosfr, During the average week, how many 5 oz",5.0,47,2.06140350877193
+"suwndosfr, During the average week, how many 5 oz",4.0,32,1.4035087719298245
+"suwndosfr, During the average week, how many 5 oz",10.0,27,1.1842105263157896
+"suwndosfr, During the average week, how many 5 oz",7.0,19,0.8333333333333334
+"suwndosfr, During the average week, how many 5 oz",6.0,15,0.6578947368421052
+"suwndosfr, During the average week, how many 5 oz",15.0,12,0.5263157894736842
+"suwndosfr, During the average week, how many 5 oz",8.0,6,0.2631578947368421
+"suwndosfr, During the average week, how many 5 oz",20.0,3,0.13157894736842105
+"suwndosfr, During the average week, how many 5 oz",21.0,3,0.13157894736842105
+"suwndosfr, During the average week, how many 5 oz",9.0,2,0.08771929824561403
+"suwndosfr, During the average week, how many 5 oz",26.0,2,0.08771929824561403
+"suwndosfr, During the average week, how many 5 oz",14.0,1,0.043859649122807015
+"suwndosfr, During the average week, how many 5 oz",13.0,1,0.043859649122807015
+"suwndosfr, During the average week, how many 5 oz",777.0,1,0.043859649122807015
+"suwndosfr, During the average week, how many 5 oz",12.0,1,0.043859649122807015
+"suwndosfr, During the average week, how many 5 oz",18.0,1,0.043859649122807015
+"suwnkncf, Have you had any wine in the past year?",1.0,1201,52.67543859649123
+"suwnkncf, Have you had any wine in the past year?",0.0,628,27.54385964912281
+"suwnkncf, Have you had any wine in the past year?",,449,19.69298245614035
+"suwnkncf, Have you had any wine in the past year?",777.0,2,0.08771929824561403
+test_upload_date,0.0,2265,99.3421052631579
+test_upload_date,,15,0.6578947368421052

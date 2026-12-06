@@ -1,0 +1,11 @@
+reason,evidence,affected_cells
+Previously verified special response,Cell 3B field-specific OMOP audit,7499
+Probable declined response,Inferred from related questionnaire coding,5
+Probable declined response,Inferred substance-use coding,87
+Probable declined response,Outside substantive 1-6 response scale,6
+Probable declined response,Outside substantive binary response codes,6
+Probable uncertain response,Inferred from related questionnaire coding,27
+Probable uncertain response,Inferred substance-use coding,9
+Probable uncertain response,Outside plausible starting age,1
+Probable uncertain response,Outside substantive duration codes,14
+Structural non-applicability,Exact OMOP definition,21

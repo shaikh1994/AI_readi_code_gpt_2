@@ -1,0 +1,1266 @@
+=== ORIGINAL ENVIRONMENTAL PIPELINE ===
+
+--- ORIGINAL CELL 49 ---
+df= pd.read_csv('dataset/environment/environment_sensor/leelab_anura/1001/1001_ENV.csv')
+
+--- ORIGINAL CELL 51 ---
+import pandas as pd
+import numpy as np
+from pathlib import Path
+import re
+
+
+def parse_header(filepath, n_header_lines=45):
+    """Read first n lines and parse '# key: value' pairs into a dict."""
+    meta = {}
+    with open(filepath, 'r') as f:
+        for i, line in enumerate(f):
+            if i >= n_header_lines:
+                break
+            m = re.match(r'^#\s*([^:]+):\s*(.+)$', line.strip())
+            if m:
+                meta[m.group(1).strip()] = m.group(2).strip()
+    return meta
+
+
+def process_environment_file(filepath, participants_df,
+                             day_start_hour=7, day_end_hour=22):
+    """
+    Process one patient's environment CSV into a one-row summary.
+
+    Returns a single-row DataFrame with:
+      - person_id, clinical_site, sensor_location, observation counts
+      - For each numeric variable: <var>_day_mean, _day_median, _day_std,
+        _night_mean, _night_median, _night_std
+    """
+    filepath = Path(filepath)
+
+    # --- 1. Parse header for meta fields ---
+    meta = parse_header(filepath, n_header_lines=45)
+    person_id = int(meta['meta_participant_id'])
+    sensor_location = meta['meta_sensor_location']
+    expected_n_obs = int(meta['meta_number_of_observations'])
+
+    # --- 2. Look up site and map to timezone ---
+    site_to_tz = {
+        'UW':   'America/Los_Angeles',
+        'UCSD': 'America/Los_Angeles',
+        'UAB':  'America/Chicago',
+    }
+    row = participants_df.loc[participants_df['person_id'] == person_id]
+    if row.empty:
+        raise ValueError(f"person_id {person_id} not found in participants_df")
+    site = row['clinical_site'].iloc[0]
+    if site not in site_to_tz:
+        raise ValueError(f"Unexpected clinical_site '{site}' for person_id {person_id}")
+    local_tz = site_to_tz[site]
+
+    # --- 3. Load data (skip the 45-line header) ---
+    df = pd.read_csv(filepath, skiprows=45)
+
+    # QC: row count check
+    if len(df) != expected_n_obs:
+        print(f"[WARN] {person_id}: loaded {len(df)} rows, "
+              f"header says {expected_n_obs}")
+
+    # --- 4. Parse timestamp and convert UTC -> local ---
+    df['ts'] = pd.to_datetime(df['ts'], utc=True).dt.tz_convert(local_tz)
+
+    # --- 5. Tag day vs night by local hour ---
+    local_hour = df['ts'].dt.hour
+    df['period'] = np.where(
+        (local_hour >= day_start_hour) & (local_hour < day_end_hour),
+        'day', 'night'
+    )
+
+    # --- 6. Aggregate per period ---
+    feature_cols = [c for c in df.columns if c not in ('ts', 'period')]
+    agg = df.groupby('period')[feature_cols].agg(['mean', 'median', 'std'])
+
+    # --- 7. Flatten into a single row ---
+    flat = {}
+    for period in ('day', 'night'):
+        for feat in feature_cols:
+            for stat in ('mean', 'median', 'std'):
+                if period in agg.index:
+                    flat[f'{feat}_{period}_{stat}'] = agg.loc[period, (feat, stat)]
+                else:
+                    flat[f'{feat}_{period}_{stat}'] = np.nan
+
+    # --- 8. Add identifying metadata + QC counts ---
+    flat['person_id']            = person_id
+    flat['clinical_site']        = site
+    flat['sensor_location']      = sensor_location
+    flat['n_observations']       = len(df)
+    flat['n_day_observations']   = int((df['period'] == 'day').sum())
+    flat['n_night_observations'] = int((df['period'] == 'night').sum())
+
+    # --- 9. Return one-row DataFrame with ID cols first ---
+    result = pd.DataFrame([flat])
+    id_cols = ['person_id', 'clinical_site', 'sensor_location',
+               'n_observations', 'n_day_observations', 'n_night_observations']
+    other_cols = [c for c in result.columns if c not in id_cols]
+    return result[id_cols + other_cols]
+
+
+# =========================
+# Practice run: patient 1001
+# =========================
+participants = pd.read_csv('dataset/participants.tsv', sep='\t')
+
+patient_id = 1001
+env_path = Path(
+    f'dataset/environment/environmental_sensor/leelab_anura/'
+    f'{patient_id}/{patient_id}_ENV.csv'
+)
+
+summary = process_environment_file(env_path, participants)
+
+print("Output shape:", summary.shape)
+print("\nID / metadata columns:")
+print(summary[['person_id', 'clinical_site', 'sensor_location',
+               'n_observations', 'n_day_observations',
+               'n_night_observations']])
+print("\nSample feature columns:")
+print(summary[['temp_day_mean', 'temp_night_mean',
+               'pm2.5_day_mean', 'pm2.5_night_mean',
+               'screen_day_mean', 'screen_night_mean']])
+
+# Save as a debugging artefact for inspection
+out_path = env_path.parent / f'{patient_id}_env_summary.csv'
+summary.to_csv(out_path, index=False)
+print(f"\nSaved to: {out_path}")
+
+--- ORIGINAL CELL 53 ---
+from tqdm import tqdm
+
+def process_all_environment_files(manifest_df, participants_df, base_path='.'):
+    """
+    Process every patient environment file listed in the manifest.
+
+    Parameters
+    ----------
+    manifest_df : pd.DataFrame
+        From dataset/environment/manifest.tsv. Needs 'person_id' and
+        'env_sensor_filepath' columns.
+    participants_df : pd.DataFrame
+        From participants.tsv. Needs 'person_id' and 'clinical_site'.
+    base_path : str or Path
+        Prepended to env_sensor_filepath. Set so that
+        base_path / env_sensor_filepath points to a real file.
+
+    Returns
+    -------
+    combined : pd.DataFrame
+        One row per successfully processed patient.
+    failures : pd.DataFrame
+        person_id, path, and error message for any file that failed.
+    """
+    base_path = Path(base_path)
+    print ("Base_path:", base_path)
+    results = []
+    failures = []
+
+    for _, row in tqdm(manifest_df.iterrows(),
+                       total=len(manifest_df),
+                       desc='Processing env files'):
+        person_id = row['person_id']
+        full_path = base_path / Path(row['env_sensor_filepath'].lstrip('/'))
+        # print(full_path)
+        try:
+            summary = process_environment_file(full_path, participants_df)
+            results.append(summary)
+        except Exception as e:
+            failures.append({
+                'person_id': person_id,
+                'path': str(full_path),
+                'error': repr(e),
+            })
+
+    print(f"\nSuccess: {len(results)}  |  Failures: {len(failures)}")
+
+    combined = pd.concat(results, ignore_index=True) if results else pd.DataFrame()
+    failures_df = pd.DataFrame(failures)
+    return combined, failures_df
+
+
+# =====================
+# Run on all patients
+# =====================
+manifest     = pd.read_csv('dataset/environment/manifest.tsv', sep='\t')
+participants = pd.read_csv('dataset/participants.tsv', sep='\t')
+
+# IMPORTANT: check this — see note 1 below
+combined, failures = process_all_environment_files(
+    manifest, participants, base_path='dataset'
+)
+
+print(f"\nFinal output: {combined.shape}")
+print(combined.head())
+
+# Save alongside your other preprocessed files
+out_dir = Path('dataset/clinical_data/preprocessed')
+out_dir.mkdir(parents=True, exist_ok=True)
+
+combined.to_csv(out_dir / 'environment_summary.csv', index=False)
+print(f"Saved patient summary -> {out_dir / 'environment_summary.csv'}")
+
+if not failures.empty:
+    failures.to_csv(out_dir / 'environment_processing_failures.csv', index=False)
+    print(f"Saved failure log -> {out_dir / 'environment_processing_failures.csv'}")
+
+--- ORIGINAL CELL 55 ---
+dff= pd.read_csv('dataset\\clinical_data\\preprocessed\\environment_summary.csv')
+dtype_df = pd.DataFrame({
+    'column': dff.columns,
+    'dtype': dff.dtypes.astype(str)
+})
+
+print(dtype_df)
+dff.dtypes.value_counts()
+
+=== ENVIRONMENTAL MANIFEST ===
+Shape: (2231, 9)
+Unique IDs: 2231
+Duplicate IDs: 0
+Missing IDs: 0
+Outside master cohort: 0
+
+Manifest columns and types:
+person_id                             str
+modality                              str
+env_sensor_filepath                   str
+sensor_location                       str
+number_of_observations              int64
+sensor_sampling_extent_in_days    float64
+sensor_id                             str
+manufacturer                          str
+manufacturers_model_name              str
+
+Manifest sample:
+person_id             modality                                              env_sensor_filepath                  sensor_location  number_of_observations  sensor_sampling_extent_in_days        sensor_id manufacturer manufacturers_model_name
+     1001 environmental_sensor /environment/environmental_sensor/leelab_anura/1001/1001_ENV.csv                      dining room                  173314                            10.0 F491437702FA6836       LeeLab                    Anura
+     1002 environmental_sensor /environment/environmental_sensor/leelab_anura/1002/1002_ENV.csv                      living room                  131372                             7.6 C53FA70647A5D557       LeeLab                    Anura
+     1003 environmental_sensor /environment/environmental_sensor/leelab_anura/1003/1003_ENV.csv            middle of living room                  181779                            10.5 2266534987D89137       LeeLab                    Anura
+     1004 environmental_sensor /environment/environmental_sensor/leelab_anura/1004/1004_ENV.csv middle of their condo on a shelf                  184262                            10.7 056C8FDFDB965372       LeeLab                    Anura
+     1005 environmental_sensor /environment/environmental_sensor/leelab_anura/1005/1005_ENV.csv                      dining room                  153645                             8.9 F6AE421F2DBB6304       LeeLab                    Anura
+
+Manifest missingness (%):
+person_id                         0.0
+modality                          0.0
+env_sensor_filepath               0.0
+sensor_location                   0.0
+number_of_observations            0.0
+sensor_sampling_extent_in_days    0.0
+sensor_id                         0.0
+manufacturer                      0.0
+manufacturers_model_name          0.0
+
+=== RAW FILE AVAILABILITY ===
+Manifest file paths: 2231
+Existing files: 2231
+Missing files: 0
+
+=== RAW SENSOR FILE SAMPLES ===
+
+--- SITE: UAB ---
+File: c:\. Work\aireadi-data\aireadi-container\dataset\environment\environmental_sensor\leelab_anura\7001\7001_ENV.csv
+File size (MB): 22.4920
+
+First 25 raw lines:
+# header_lines: 45
+# header_version: 1.1
+# dataset_information: see docs.aireadi.org and fairhub.io
+# dataset_usage_and_license: see docs.aireadi.org
+# data_processing: manually formatted pilot data; also see docs.aireadi.org
+# sensor_component_documentation: see docs.aireadi.org
+# reserved_for_future_use_1: no_value_at_present
+# reserved_for_future_use_2: no_value_at_present
+# reserved_for_future_use_3: no_value_at_present
+# reserved_for_future_use_4: no_value_at_present
+# environmental_sensor_manufacturer: LeeLab
+# environmental_sensor_device_model: Anura
+# environmental_sensor_hardware_version: 1.0.0
+# environmental_sensor_firmware_version: 1.2.4
+# time_stamp_source: real time clock RTC programmed to match UTC with error < 120 seconds
+# meta_sensor_sampling_interval: 5 seconds
+# meta_sensor_id: 9E4408489E08E551
+# meta_participant_id: 7001
+# meta_sensor_location: family room
+# meta_number_of_observations: 145907
+# meta_extent_of_observation_in_days: 8.4
+# number_of_data_columns: 22
+# data_column_list: ts,lch0,lch1,lch2,lch3,lch6,lch7,lch8,lch9,lch10,lch11,pm1,pm2.5,pm4,pm10,hum,temp,voc,nox,screen,ff,inttemp
+# ts: timestamp UTC YYYY-MM-DD hh:mm:ss, study range 2023 through 2027, units seconds
+# lch0: float [0.000 to 1.000] F1 center wavelength 415 nm, units relative intensity
+
+--- SITE: UCSD ---
+File: c:\. Work\aireadi-data\aireadi-container\dataset\environment\environmental_sensor\leelab_anura\4001\4001_ENV.csv
+File size (MB): 28.3771
+
+First 25 raw lines:
+# header_lines: 45
+# header_version: 1.1
+# dataset_information: see docs.aireadi.org and fairhub.io
+# dataset_usage_and_license: see docs.aireadi.org
+# data_processing: manually formatted pilot data; also see docs.aireadi.org
+# sensor_component_documentation: see docs.aireadi.org
+# reserved_for_future_use_1: no_value_at_present
+# reserved_for_future_use_2: no_value_at_present
+# reserved_for_future_use_3: no_value_at_present
+# reserved_for_future_use_4: no_value_at_present
+# environmental_sensor_manufacturer: LeeLab
+# environmental_sensor_device_model: Anura
+# environmental_sensor_hardware_version: 1.0.0
+# environmental_sensor_firmware_version: 1.2.4
+# time_stamp_source: real time clock RTC programmed to match UTC with error < 120 seconds
+# meta_sensor_sampling_interval: 5 seconds
+# meta_sensor_id: 4CA16496515266BE
+# meta_participant_id: 4001
+# meta_sensor_location: bedroom
+# meta_number_of_observations: 184624
+# meta_extent_of_observation_in_days: 10.7
+# number_of_data_columns: 22
+# data_column_list: ts,lch0,lch1,lch2,lch3,lch6,lch7,lch8,lch9,lch10,lch11,pm1,pm2.5,pm4,pm10,hum,temp,voc,nox,screen,ff,inttemp
+# ts: timestamp UTC YYYY-MM-DD hh:mm:ss, study range 2023 through 2027, units seconds
+# lch0: float [0.000 to 1.000] F1 center wavelength 415 nm, units relative intensity
+
+--- SITE: UW ---
+File: c:\. Work\aireadi-data\aireadi-container\dataset\environment\environmental_sensor\leelab_anura\1001\1001_ENV.csv
+File size (MB): 18.5087
+
+First 25 raw lines:
+# header_lines: 45,,,,,,,,,,,,,,,,,,,,,
+# header_version: 1.1,,,,,,,,,,,,,,,,,,,,,
+# dataset_information: see docs.aireadi.org and fairhub.io,,,,,,,,,,,,,,,,,,,,,
+# dataset_usage_and_license: see docs.aireadi.org,,,,,,,,,,,,,,,,,,,,,
+# data_processing: manually formatted pilot data; also see docs.aireadi.org,,,,,,,,,,,,,,,,,,,,,
+# sensor_component_documentation: see docs.aireadi.org,,,,,,,,,,,,,,,,,,,,,
+# reserved_for_future_use_1: no_value_at_present,,,,,,,,,,,,,,,,,,,,,
+# reserved_for_future_use_2: no_value_at_present,,,,,,,,,,,,,,,,,,,,,
+# reserved_for_future_use_3: no_value_at_present,,,,,,,,,,,,,,,,,,,,,
+# reserved_for_future_use_4: no_value_at_present,,,,,,,,,,,,,,,,,,,,,
+# environmental_sensor_manufacturer: LeeLab,,,,,,,,,,,,,,,,,,,,,
+# environmental_sensor_device_model: Anura,,,,,,,,,,,,,,,,,,,,,
+# environmental_sensor_hardware_version: 1.0.0,,,,,,,,,,,,,,,,,,,,,
+# environmental_sensor_firmware_version: 1.2.4,,,,,,,,,,,,,,,,,,,,,
+# time_stamp_source: real time clock RTC programmed to match UTC with error < 120 seconds,,,,,,,,,,,,,,,,,,,,,
+# meta_sensor_sampling_interval: 5 seconds,,,,,,,,,,,,,,,,,,,,,
+# meta_sensor_id: F491437702FA6836,,,,,,,,,,,,,,,,,,,,,
+# meta_participant_id: 1001,,,,,,,,,,,,,,,,,,,,,
+# meta_sensor_location: dining room,,,,,,,,,,,,,,,,,,,,,
+# meta_number_of_observations: 173314,,,,,,,,,,,,,,,,,,,,,
+# meta_extent_of_observation_in_days: 10.0,,,,,,,,,,,,,,,,,,,,,
+# number_of_data_columns: 22,,,,,,,,,,,,,,,,,,,,,
+# data_column_list: ts,lch0,lch1,lch2,lch3,lch6,lch7,lch8,lch9,lch10,lch11,pm1,pm2.5,pm4,pm10,hum,temp,voc,nox,screen,ff,inttemp
+# ts: timestamp UTC YYYY-MM-DD hh:mm:ss, study range 2023 through 2027, units seconds,,,,,,,,,,,,,,,,,,,
+# lch0: float [0.000 to 1.000] F1 center wavelength 415 nm, units relative intensity,,,,,,,,,,,,,,,,,,,,
+
+=== EXISTING ENVIRONMENTAL SUMMARY ===
+Shape: (2231, 132)
+Unique IDs: 2231
+Participants absent: 49
+
+Columns and data types:
+person_id                   str
+clinical_site               str
+sensor_location             str
+n_observations            int64
+n_day_observations        int64
+n_night_observations      int64
+lch0_day_mean           float64
+lch0_day_median         float64
+lch0_day_std            float64
+lch1_day_mean           float64
+lch1_day_median         float64
+lch1_day_std            float64
+lch2_day_mean           float64
+lch2_day_median         float64
+lch2_day_std            float64
+lch3_day_mean           float64
+lch3_day_median         float64
+lch3_day_std            float64
+lch6_day_mean           float64
+lch6_day_median         float64
+lch6_day_std            float64
+lch7_day_mean           float64
+lch7_day_median         float64
+lch7_day_std            float64
+lch8_day_mean           float64
+lch8_day_median         float64
+lch8_day_std            float64
+lch9_day_mean           float64
+lch9_day_median         float64
+lch9_day_std            float64
+lch10_day_mean          float64
+lch10_day_median        float64
+lch10_day_std           float64
+lch11_day_mean          float64
+lch11_day_median        float64
+lch11_day_std           float64
+pm1_day_mean            float64
+pm1_day_median          float64
+pm1_day_std             float64
+pm2.5_day_mean          float64
+pm2.5_day_median        float64
+pm2.5_day_std           float64
+pm4_day_mean            float64
+pm4_day_median          float64
+pm4_day_std             float64
+pm10_day_mean           float64
+pm10_day_median         float64
+pm10_day_std            float64
+hum_day_mean            float64
+hum_day_median          float64
+hum_day_std             float64
+temp_day_mean           float64
+temp_day_median         float64
+temp_day_std            float64
+voc_day_mean            float64
+voc_day_median          float64
+voc_day_std             float64
+nox_day_mean            float64
+nox_day_median          float64
+nox_day_std             float64
+screen_day_mean         float64
+screen_day_median       float64
+screen_day_std          float64
+ff_day_mean             float64
+ff_day_median           float64
+ff_day_std              float64
+inttemp_day_mean        float64
+inttemp_day_median      float64
+inttemp_day_std         float64
+lch0_night_mean         float64
+lch0_night_median       float64
+lch0_night_std          float64
+lch1_night_mean         float64
+lch1_night_median       float64
+lch1_night_std          float64
+lch2_night_mean         float64
+lch2_night_median       float64
+lch2_night_std          float64
+lch3_night_mean         float64
+lch3_night_median       float64
+lch3_night_std          float64
+lch6_night_mean         float64
+lch6_night_median       float64
+lch6_night_std          float64
+lch7_night_mean         float64
+lch7_night_median       float64
+lch7_night_std          float64
+lch8_night_mean         float64
+lch8_night_median       float64
+lch8_night_std          float64
+lch9_night_mean         float64
+lch9_night_median       float64
+lch9_night_std          float64
+lch10_night_mean        float64
+lch10_night_median      float64
+lch10_night_std         float64
+lch11_night_mean        float64
+lch11_night_median      float64
+lch11_night_std         float64
+pm1_night_mean          float64
+pm1_night_median        float64
+pm1_night_std           float64
+pm2.5_night_mean        float64
+pm2.5_night_median      float64
+pm2.5_night_std         float64
+pm4_night_mean          float64
+pm4_night_median        float64
+pm4_night_std           float64
+pm10_night_mean         float64
+pm10_night_median       float64
+pm10_night_std          float64
+hum_night_mean          float64
+hum_night_median        float64
+hum_night_std           float64
+temp_night_mean         float64
+temp_night_median       float64
+temp_night_std          float64
+voc_night_mean          float64
+voc_night_median        float64
+voc_night_std           float64
+nox_night_mean          float64
+nox_night_median        float64
+nox_night_std           float64
+screen_night_mean       float64
+screen_night_median     float64
+screen_night_std        float64
+ff_night_mean           float64
+ff_night_median         float64
+ff_night_std            float64
+inttemp_night_mean      float64
+inttemp_night_median    float64
+inttemp_night_std       float64
+
+Missingness (%):
+person_id               0.0000
+clinical_site           0.0000
+sensor_location         0.0000
+n_observations          0.0000
+n_day_observations      0.0000
+n_night_observations    0.0000
+lch0_day_mean           0.0448
+lch0_day_median         0.0448
+lch0_day_std            0.1793
+lch1_day_mean           0.0448
+lch1_day_median         0.0448
+lch1_day_std            0.1793
+lch2_day_mean           0.0448
+lch2_day_median         0.0448
+lch2_day_std            0.1793
+lch3_day_mean           0.0448
+lch3_day_median         0.0448
+lch3_day_std            0.2689
+lch6_day_mean           0.0448
+lch6_day_median         0.0448
+lch6_day_std            0.1793
+lch7_day_mean           0.0448
+lch7_day_median         0.0448
+lch7_day_std            0.2241
+lch8_day_mean           0.0448
+lch8_day_median         0.0448
+lch8_day_std            0.1793
+lch9_day_mean           0.0448
+lch9_day_median         0.0448
+lch9_day_std            0.1793
+lch10_day_mean          0.0448
+lch10_day_median        0.0448
+lch10_day_std           0.2689
+lch11_day_mean          0.0448
+lch11_day_median        0.0448
+lch11_day_std           0.2689
+pm1_day_mean            0.0896
+pm1_day_median          0.0896
+pm1_day_std             0.0896
+pm2.5_day_mean          0.0896
+pm2.5_day_median        0.0896
+pm2.5_day_std           0.0896
+pm4_day_mean            0.0896
+pm4_day_median          0.0896
+pm4_day_std             0.0896
+pm10_day_mean           0.0896
+pm10_day_median         0.0896
+pm10_day_std            0.0896
+hum_day_mean            0.0896
+hum_day_median          0.0896
+hum_day_std             0.0896
+temp_day_mean           0.0896
+temp_day_median         0.0896
+temp_day_std            0.0896
+voc_day_mean            0.0896
+voc_day_median          0.0896
+voc_day_std             0.0896
+nox_day_mean            0.0896
+nox_day_median          0.0896
+nox_day_std             0.0896
+screen_day_mean         0.0448
+screen_day_median       0.0448
+screen_day_std          0.0448
+ff_day_mean             0.0448
+ff_day_median           0.0448
+ff_day_std              0.0448
+inttemp_day_mean        0.0448
+inttemp_day_median      0.0448
+inttemp_day_std         0.0448
+lch0_night_mean         0.6723
+lch0_night_median       0.6723
+lch0_night_std          0.8068
+lch1_night_mean         0.6723
+lch1_night_median       0.6723
+lch1_night_std          0.8068
+lch2_night_mean         0.6723
+lch2_night_median       0.6723
+lch2_night_std          0.8068
+lch3_night_mean         0.6723
+lch3_night_median       0.6723
+lch3_night_std          0.8516
+lch6_night_mean         0.6723
+lch6_night_median       0.6723
+lch6_night_std          0.8516
+lch7_night_mean         0.6723
+lch7_night_median       0.6723
+lch7_night_std          0.8516
+lch8_night_mean         0.6723
+lch8_night_median       0.6723
+lch8_night_std          0.8516
+lch9_night_mean         0.6723
+lch9_night_median       0.6723
+lch9_night_std          0.8516
+lch10_night_mean        0.6723
+lch10_night_median      0.6723
+lch10_night_std         0.8965
+lch11_night_mean        0.6723
+lch11_night_median      0.6723
+lch11_night_std         0.8516
+pm1_night_mean          0.6723
+pm1_night_median        0.6723
+pm1_night_std           0.6723
+pm2.5_night_mean        0.6723
+pm2.5_night_median      0.6723
+pm2.5_night_std         0.6723
+pm4_night_mean          0.6723
+pm4_night_median        0.6723
+pm4_night_std           0.6723
+pm10_night_mean         0.6723
+pm10_night_median       0.6723
+pm10_night_std          0.6723
+hum_night_mean          0.6723
+hum_night_median        0.6723
+hum_night_std           0.6723
+temp_night_mean         0.6723
+temp_night_median       0.6723
+temp_night_std          0.6723
+voc_night_mean          0.6723
+voc_night_median        0.6723
+voc_night_std           0.6723
+nox_night_mean          0.6723
+nox_night_median        0.6723
+nox_night_std           0.6723
+screen_night_mean       0.6723
+screen_night_median     0.6723
+screen_night_std        0.6723
+ff_night_mean           0.6723
+ff_night_median         0.6723
+ff_night_std            0.6723
+inttemp_night_mean      0.6723
+inttemp_night_median    0.6723
+inttemp_night_std       0.6723
+
+Numerical feature distributions:
+                       count          mean           std      min         1%          5%          25%          50%          75%          95%          99%           max
+n_observations        2231.0  1.725640e+05  4.403897e+04  41.0000  5795.0000  65225.0000  167668.5000  181905.0000  189509.5000  219085.5000  270505.9000  4.265950e+05
+n_day_observations    2231.0  1.070200e+05  2.740598e+04   0.0000  3250.9000  40011.0000  103197.0000  111988.0000  118295.0000  135168.0000  167795.3000  2.646250e+05
+n_night_observations  2231.0  6.554402e+04  1.680840e+04   0.0000  1120.7000  25310.0000   64781.5000   70544.0000   71266.0000   83784.5000  103204.5000  1.619700e+05
+lch0_day_mean         2230.0           inf           NaN   0.0000     0.0000      0.0002       0.0012       0.0032       0.0080       0.0315       0.1058           inf
+lch0_day_median       2230.0  5.500000e-03  1.460000e-02   0.0000     0.0000      0.0000       0.0006       0.0017       0.0047       0.0205       0.0670  2.852000e-01
+lch0_day_std          2227.0  1.140000e-02  2.660000e-02   0.0000     0.0001      0.0003       0.0014       0.0038       0.0099       0.0448       0.1371  3.170000e-01
+lch1_day_mean         2230.0           inf           NaN   0.0000     0.0000      0.0004       0.0018       0.0049       0.0123       0.0500       0.1595           inf
+lch1_day_median       2230.0  8.500000e-03  2.200000e-02   0.0000     0.0000      0.0001       0.0009       0.0025       0.0068       0.0321       0.1033  3.864000e-01
+lch1_day_std          2227.0  1.620000e-02  3.330000e-02   0.0000     0.0001      0.0005       0.0020       0.0058       0.0156       0.0649       0.1861  3.220000e-01
+lch2_day_mean         2230.0           inf           NaN   0.0000     0.0001      0.0005       0.0025       0.0067       0.0169       0.0690       0.2152           inf
+lch2_day_median       2230.0  1.170000e-02  3.020000e-02   0.0000     0.0000      0.0001       0.0012       0.0035       0.0095       0.0439       0.1441  5.207000e-01
+lch2_day_std          2227.0  2.190000e-02  4.170000e-02   0.0000     0.0002      0.0006       0.0028       0.0081       0.0209       0.0906       0.2447  3.456000e-01
+lch3_day_mean         2230.0           inf           NaN   0.0000     0.0002      0.0007       0.0035       0.0094       0.0238       0.0976       0.2744           inf
+lch3_day_median       2230.0  1.550000e-02  3.820000e-02   0.0000     0.0000      0.0002       0.0018       0.0048       0.0126       0.0592       0.1813  6.366000e-01
+lch3_day_std          2225.0  2.850000e-02  4.930000e-02   0.0000     0.0002      0.0009       0.0038       0.0114       0.0300       0.1188       0.2753  3.921000e-01
+lch6_day_mean         2230.0           inf           NaN   0.0000     0.0003      0.0010       0.0048       0.0125       0.0314       0.1274       0.3027           inf
+lch6_day_median       2230.0  1.950000e-02  4.680000e-02   0.0000     0.0000      0.0003       0.0024       0.0062       0.0167       0.0766       0.2199  6.694000e-01
+lch6_day_std          2227.0  3.590000e-02  5.630000e-02   0.0001     0.0003      0.0013       0.0052       0.0154       0.0398       0.1525       0.2978  4.293000e-01
+lch7_day_mean         2230.0           inf           NaN   0.0000     0.0003      0.0012       0.0060       0.0152       0.0377       0.1428       0.3208           inf
+lch7_day_median       2230.0  2.250000e-02  5.540000e-02   0.0000     0.0000      0.0004       0.0029       0.0074       0.0198       0.0901       0.2295  8.699000e-01
+lch7_day_std          2226.0  4.180000e-02  6.150000e-02   0.0000     0.0004      0.0016       0.0064       0.0187       0.0487       0.1715       0.3079  4.335000e-01
+lch8_day_mean         2230.0           inf           NaN   0.0000     0.0004      0.0015       0.0072       0.0185       0.0451       0.1616       0.3440           inf
+lch8_day_median       2230.0  2.630000e-02  6.100000e-02   0.0000     0.0000      0.0004       0.0034       0.0090       0.0237       0.1027       0.2877  9.117000e-01
+lch8_day_std          2227.0  4.830000e-02  6.690000e-02   0.0001     0.0005      0.0020       0.0082       0.0230       0.0581       0.1951       0.3265  4.320000e-01
+lch9_day_mean         2230.0           inf           NaN   0.0000     0.0002      0.0014       0.0067       0.0179       0.0439       0.1572       0.3418           inf
+lch9_day_median       2230.0  2.450000e-02  5.200000e-02   0.0000     0.0000      0.0004       0.0032       0.0090       0.0237       0.0965       0.2507  9.117000e-01
+lch9_day_std          2227.0  4.710000e-02  6.530000e-02   0.0001     0.0004      0.0017       0.0077       0.0223       0.0576       0.1883       0.3201  4.270000e-01
+lch10_day_mean        2230.0           inf           NaN   0.0002     0.0014      0.0052       0.0246       0.0632       0.1408       0.3767       0.6425           inf
+lch10_day_median      2230.0  7.960000e-02  1.381000e-01   0.0000     0.0003      0.0018       0.0128       0.0330       0.0844       0.3245       0.8985  9.117000e-01
+lch10_day_std         2225.0  1.100000e-01  1.059000e-01   0.0002     0.0018      0.0062       0.0279       0.0707       0.1661       0.3292       0.3934  1.372000e+00
+lch11_day_mean        2230.0           inf           NaN   0.0000     0.0003      0.0017       0.0100       0.0274       0.0677       0.2288       0.4560           inf
+lch11_day_median      2230.0  3.750000e-02  7.820000e-02   0.0000     0.0000      0.0004       0.0044       0.0134       0.0366       0.1457       0.3956  9.117000e-01
+lch11_day_std         2225.0  6.600000e-02  8.160000e-02   0.0000     0.0006      0.0020       0.0120       0.0340       0.0842       0.2614       0.3586  4.341000e-01
+pm1_day_mean          2229.0  1.416970e+01  4.469610e+01   0.0000     0.5238      0.9552       2.5797       4.6815       9.1553      52.7583     190.9606  1.118207e+03
+pm1_day_median        2229.0  6.997200e+00  3.087920e+01   0.0000     0.3000      0.5000       1.4000       2.6000       4.5000      16.3600     112.0840  1.041000e+03
+pm1_day_std           2229.0  2.560560e+01  6.133510e+01   0.0000     0.3296      0.8004       2.5474       6.9426      20.7398     110.1150     278.3464  9.100131e+02
+pm2.5_day_mean        2229.0  1.534890e+01  5.024180e+01   0.0000     0.5713      1.0325       2.7734       5.0453       9.7594      55.9653     205.4899  1.235927e+03
+pm2.5_day_median      2229.0  7.459800e+00  3.323490e+01   0.0000     0.4000      0.6000       1.6000       2.8000       4.8000      17.2600     123.2520  1.134150e+03
+pm2.5_day_std         2229.0  2.848570e+01  7.369350e+01   0.0000     0.3731      0.8850       2.7695       7.5618      22.5946     122.2521     307.6620  1.614431e+03
+pm4_day_mean          2229.0  1.569360e+01  5.229010e+01   0.0000     0.5883      1.0505       2.8318       5.1323       9.9705      56.3430     212.2260  1.287326e+03
+pm4_day_median        2229.0  7.552500e+00  3.393670e+01   0.0000     0.4000      0.6000       1.6000       2.8000       4.9000      17.4400     127.2520  1.168900e+03
+pm4_day_std           2229.0  2.966840e+01  7.842760e+01   0.0000     0.4009      0.9151       2.8371       7.7771      23.2191     127.1788     316.0331  1.773561e+03
+pm10_day_mean         2229.0  1.585280e+01  5.319060e+01   0.0000     0.5982      1.0669       2.8583       5.1747      10.0123      56.4401     217.2088  1.311449e+03
+pm10_day_median       2229.0  7.595300e+00  3.429340e+01   0.0000     0.4000      0.6000       1.6000       2.8000       4.9000      17.5600     127.7080  1.186900e+03
+pm10_day_std          2229.0  3.021980e+01  8.045080e+01   0.0000     0.4155      0.9255       2.8821       7.9135      23.8820     129.1325     320.8281  1.826511e+03
+hum_day_mean          2229.0  4.461610e+01  6.827900e+00  21.6515    29.3300     33.0987      39.7828      44.7652      49.2754      55.9914      59.5443  6.591250e+01
+hum_day_median        2229.0  4.458130e+01  6.958800e+00  21.3500    29.1094     32.8340      39.6500      44.7300      49.3500      56.0820      59.7340  6.637000e+01
+hum_day_std           2229.0  3.533100e+00  1.708700e+00   0.6248     1.0668      1.4367       2.3049       3.1899       4.3548       6.7922       8.8081  1.674940e+01
+temp_day_mean         2229.0  3.842526e+05  1.313681e+07  16.2496    19.1272     20.9993      23.1984      24.6374      26.2381      28.8096      31.3792  5.242002e+08
+temp_day_median       2229.0  2.468570e+01  2.354700e+00  16.2700    19.0900     20.9620      23.1600      24.5800      26.1700      28.6700      30.6244  3.404000e+01
+temp_day_std          2229.0  3.766701e+07  1.263655e+09   0.1517     0.3079      0.4867       0.8403       1.1908       1.7398       4.6730      13.9055  4.640564e+10
+voc_day_mean          2229.0  1.338258e+02  2.562540e+01  35.6000    79.2632     96.2883     116.3959     132.3718     149.0041     177.8388     198.8366  2.988243e+02
+voc_day_median        2229.0  1.064877e+02  2.334540e+01  24.0000    56.0000     73.0000      93.0000     105.0000     118.0000     144.0000     167.7200  4.430000e+02
+voc_day_std           2229.0  9.479360e+01  2.612920e+01  10.6835    31.3422     50.2095      77.3111      95.4828     113.0370     136.8017     148.3506  1.850228e+02
+nox_day_mean          2229.0  1.422400e+00  8.459000e-01   0.6667     0.9929      0.9999       1.0667       1.1867       1.4450       2.5618       5.3756  1.337950e+01
+nox_day_median        2229.0  1.019300e+00  1.723000e-01   1.0000     1.0000      1.0000       1.0000       1.0000       1.0000       1.0000       2.0000  6.000000e+00
+nox_day_std           2229.0  1.357900e+00  3.109200e+00   0.0000     0.0088      0.0477       0.2602       0.4508       1.1034       5.3023      16.1021  4.205570e+01
+screen_day_mean       2230.0  1.800000e-03  1.650000e-02   0.0000     0.0000      0.0000       0.0001       0.0002       0.0006       0.0024       0.0216  5.200000e-01
+screen_day_median     2230.0  4.000000e-04  2.120000e-02   0.0000     0.0000      0.0000       0.0000       0.0000       0.0000       0.0000       0.0000  1.000000e+00
+screen_day_std        2230.0  2.190000e-02  3.170000e-02   0.0000     0.0000      0.0070       0.0104       0.0156       0.0236       0.0494       0.1453  4.996000e-01
+ff_day_mean           2230.0  2.441110e+01  2.804040e+01   0.5782     0.9992      1.0000       2.7358      13.7150      36.3850      88.1428     118.6794  1.200000e+02
+ff_day_median         2230.0  1.407350e+01  3.722240e+01   0.0000     1.0000      1.0000       1.0000       1.0000       1.0000     120.0000     120.0000  1.200000e+02
+ff_day_std            2230.0  3.219190e+01  2.043340e+01   0.0000     0.0000      0.0227      13.1628      34.5515      51.7663      59.0295      59.4987  5.973580e+01
+inttemp_day_mean      2230.0  2.790410e+01  2.477800e+00  19.7609    22.2495     23.9245      26.2562      27.8045      29.5128      32.0204      33.9396  3.729560e+01
+inttemp_day_median    2230.0  2.793600e+01  2.497600e+00  19.7500    22.2500     24.0000      26.2500      27.7500      29.5000      32.2500      34.0000  3.725000e+01
+inttemp_day_std       2230.0  1.258400e+00  6.215000e-01   0.2006     0.3569      0.5321       0.8275       1.1324       1.5390       2.4041       3.3926  6.045500e+00
+lch0_night_mean       2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0000       0.0001       0.0004       0.0024       0.0104           inf
+lch0_night_median     2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0000       0.0000       0.0000       0.0003       0.0033           inf
+lch0_night_std        2213.0  1.400000e-03  4.800000e-03   0.0000     0.0000      0.0000       0.0001       0.0003       0.0011       0.0055       0.0156  1.171000e-01
+lch1_night_mean       2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0000       0.0002       0.0007       0.0045       0.0245           inf
+lch1_night_median     2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0000       0.0000       0.0000       0.0005       0.0087           inf
+lch1_night_std        2213.0  2.800000e-03  9.300000e-03   0.0000     0.0000      0.0000       0.0002       0.0006       0.0019       0.0117       0.0386  2.339000e-01
+lch2_night_mean       2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0001       0.0002       0.0009       0.0059       0.0288           inf
+lch2_night_median     2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0000       0.0000       0.0000       0.0006       0.0072           inf
+lch2_night_std        2213.0  3.500000e-03  1.140000e-02   0.0000     0.0000      0.0000       0.0003       0.0008       0.0024       0.0151       0.0467  2.821000e-01
+lch3_night_mean       2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0001       0.0004       0.0014       0.0092       0.0422           inf
+lch3_night_median     2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0000       0.0000       0.0001       0.0010       0.0124           inf
+lch3_night_std        2212.0  5.400000e-03  1.610000e-02   0.0000     0.0000      0.0001       0.0004       0.0012       0.0037       0.0232       0.0725  4.018000e-01
+lch6_night_mean       2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0002       0.0006       0.0021       0.0157       0.0741           inf
+lch6_night_median     2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0000       0.0000       0.0001       0.0016       0.0197           inf
+lch6_night_std        2212.0  8.500000e-03  2.330000e-02   0.0000     0.0000      0.0001       0.0006       0.0018       0.0058       0.0389       0.1216  4.386000e-01
+lch7_night_mean       2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0003       0.0008       0.0028       0.0214       0.0863           inf
+lch7_night_median     2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0000       0.0000       0.0001       0.0021       0.0277           inf
+lch7_night_std        2212.0  1.140000e-02  2.970000e-02   0.0000     0.0000      0.0002       0.0008       0.0023       0.0079       0.0528       0.1676  4.383000e-01
+lch8_night_mean       2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0003       0.0009       0.0036       0.0257       0.1060           inf
+lch8_night_median     2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0000       0.0000       0.0000       0.0027       0.0437           inf
+lch8_night_std        2212.0  1.330000e-02  3.180000e-02   0.0000     0.0000      0.0002       0.0010       0.0031       0.0101       0.0616       0.1724  4.380000e-01
+lch9_night_mean       2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0002       0.0007       0.0025       0.0169       0.0694           inf
+lch9_night_median     2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0000       0.0000       0.0000       0.0018       0.0223           inf
+lch9_night_std        2212.0  9.700000e-03  2.550000e-02   0.0000     0.0000      0.0001       0.0007       0.0022       0.0071       0.0438       0.1114  4.369000e-01
+lch10_night_mean      2216.0           inf           NaN   0.0000     0.0000      0.0002       0.0010       0.0027       0.0083       0.0525       0.2035           inf
+lch10_night_median    2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0000       0.0002       0.0009       0.0066       0.0701           inf
+lch10_night_std       2211.0  2.620000e-02  5.110000e-02   0.0000     0.0001      0.0005       0.0028       0.0076       0.0239       0.1199       0.2722  4.296000e-01
+lch11_night_mean      2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0002       0.0006       0.0021       0.0165       0.0706           inf
+lch11_night_median    2216.0           inf           NaN   0.0000     0.0000      0.0000       0.0000       0.0000       0.0000       0.0015       0.0145           inf
+lch11_night_std       2212.0  1.060000e-02  3.220000e-02   0.0000     0.0000      0.0001       0.0006       0.0020       0.0069       0.0459       0.1690  4.555000e-01
+pm1_night_mean        2216.0  1.081030e+01  3.665080e+01   0.0000     0.3485      0.7566       1.8423       3.2563       6.4441      35.9411     159.7183  6.250853e+02
+pm1_night_median      2216.0  6.299800e+00  2.507540e+01   0.0000     0.3000      0.5000       1.4000       2.4000       4.1000      13.6500      95.4350  5.075000e+02
+pm1_night_std         2216.0  1.453020e+01  4.674920e+01   0.0000     0.2372      0.4416       1.1720       2.3663       7.2799      65.8512     233.4189  7.120046e+02
+pm2.5_night_mean      2216.0  1.162990e+01  4.065810e+01   0.0000     0.3781      0.8076       1.9590       3.4569       6.8605      38.2798     172.6489  8.091726e+02
+pm2.5_night_median    2216.0  6.691900e+00  2.691570e+01   0.0000     0.3000      0.6000       1.4000       2.5000       4.4000      14.3500     100.6400  5.577000e+02
+pm2.5_night_std       2216.0  1.603580e+01  5.429330e+01   0.0000     0.2574      0.4629       1.2534       2.5352       7.7390      71.6670     263.7591  1.016054e+03
+pm4_night_mean        2216.0  1.186060e+01  4.239910e+01   0.0000     0.3917      0.8125       1.9807       3.4853       6.8941      39.1793     178.6660  9.133095e+02
+pm4_night_median      2216.0  6.759100e+00  2.738820e+01   0.0000     0.3000      0.6000       1.5000       2.5000       4.4000      14.5250     101.2550  5.736000e+02
+pm4_night_std         2216.0  1.664450e+01  5.824420e+01   0.0000     0.2618      0.4736       1.2758       2.5429       7.9219      72.2651     282.4850  1.219874e+03
+pm10_night_mean       2216.0  1.196910e+01  4.321430e+01   0.0000     0.4002      0.8144       2.0004       3.4981       6.9109      39.6102     180.6855  9.589824e+02
+pm10_night_median     2216.0  6.790000e+00  2.760900e+01   0.0000     0.3000      0.6000       1.5000       2.5000       4.4000      14.6000     102.3600  5.806000e+02
+pm10_night_std        2216.0  1.692970e+01  6.005950e+01   0.0000     0.2619      0.4756       1.2866       2.5627       8.0047      73.2681     293.7341  1.301989e+03
+hum_night_mean        2216.0  4.497910e+01  7.069400e+00  22.7789    29.1333     33.2669      40.0379      44.9971      49.7073      56.6644      61.4323  6.879330e+01
+hum_night_median      2216.0  4.495920e+01  7.227200e+00  22.3300    29.1030     32.6675      39.9700      44.9750      49.8150      56.8800      61.6635  6.935000e+01
+hum_night_std         2216.0  3.007100e+00  1.675400e+00   0.0600     0.6632      1.0868       1.8201       2.6293       3.7521       6.3890       8.4130  1.386510e+01
+temp_night_mean       2216.0  5.137290e+01  1.172270e+03  14.7411    18.1593     20.3473      22.5591      24.1506      25.8981      28.4647      30.7064  5.504097e+04
+temp_night_median     2216.0  2.419810e+01  2.497500e+00  14.4400    18.2030     20.2175      22.5575      24.1000      25.8300      28.4000      30.3385  3.277000e+01
+temp_night_std        2216.0  1.589400e+03  6.396096e+04   0.0086     0.2081      0.3802       0.7260       1.0311       1.4876       3.7946      11.5437  2.970761e+06
+voc_night_mean        2216.0  1.149409e+02  3.491090e+01  25.0787    53.8568     68.5802      91.2126     108.8740     133.4944     179.7997     219.0297  3.365709e+02
+voc_night_median      2216.0  9.883100e+01  3.474600e+01  23.0000    40.0000     55.0000      75.0000      93.0000     116.0000     163.0000     207.0000  3.900000e+02
+voc_night_std         2216.0  6.555130e+01  2.778640e+01   0.0000    17.8987     27.0758      43.7766      61.3842      84.5242     116.3483     139.7895  1.660326e+02
+nox_night_mean        2216.0  1.105100e+00  5.326000e-01   0.8043     0.9975      0.9999       1.0000       1.0198       1.0842       1.4073       2.1421  2.025900e+01
+nox_night_median      2216.0  1.009900e+00  1.036000e-01   1.0000     1.0000      1.0000       1.0000       1.0000       1.0000       1.0000       1.0000  3.000000e+00
+nox_night_std         2216.0  4.049000e-01  2.176200e+00   0.0000     0.0000      0.0000       0.0127       0.1454       0.3132       0.9542       4.4601  7.515630e+01
+screen_night_mean     2216.0  1.500000e-03  1.890000e-02   0.0000     0.0000      0.0000       0.0000       0.0001       0.0002       0.0010       0.0080  5.330000e-01
+screen_night_median   2216.0  5.000000e-04  2.120000e-02   0.0000     0.0000      0.0000       0.0000       0.0000       0.0000       0.0000       0.0000  1.000000e+00
+screen_night_std      2216.0  1.130000e-02  3.190000e-02   0.0000     0.0000      0.0000       0.0000       0.0078       0.0136       0.0317       0.0892  4.989000e-01
+ff_night_mean         2216.0  1.321780e+01  2.184890e+01   0.0000     0.9997      1.0000       1.2388       5.0549      15.1160      54.8193     119.9881  1.200000e+02
+ff_night_median       2216.0  5.929200e+00  2.370450e+01   0.0000     1.0000      1.0000       1.0000       1.0000       1.0000       1.0000     120.0000  1.200000e+02
+ff_night_std          2216.0  2.226470e+01  1.824970e+01   0.0000     0.0000      0.0000       4.4324      20.4513      36.7474      55.0857      59.3929  5.969310e+01
+inttemp_night_mean    2216.0  2.742480e+01  2.625100e+00  18.7738    21.1690     23.2667      25.6727      27.3543      29.1914      31.8057      33.7612  3.651990e+01
+inttemp_night_median  2216.0  2.742330e+01  2.668500e+00  17.2500    21.0375     23.0000      25.7500      27.5000      29.2500      31.8125      33.7500  3.700000e+01
+inttemp_night_std     2216.0  1.072800e+00  5.629000e-01   0.1185     0.2185      0.3792       0.6960       0.9654       1.3363       2.1281       2.9356  5.152500e+00
+
+Sensor locations:
+sensor_location
+bedroom                                                                                                       767
+living room                                                                                                   706
+home office                                                                                                    74
+dining room                                                                                                    60
+family room                                                                                                    58
+den                                                                                                            45
+office                                                                                                         35
+master bedroom                                                                                                 22
+table in bedroom                                                                                               12
+bedroom nightstand                                                                                             10
+kitchen                                                                                                         9
+dining room table                                                                                               7
+study room                                                                                                      5
+table in living room                                                                                            5
+family room / den                                                                                               5
+nightstand in bedroom                                                                                           4
+living room table                                                                                               4
+bedroom (nightstand)                                                                                            4
+living/dining joint room                                                                                        4
+great room                                                                                                      4
+bedroom dresser                                                                                                 4
+living room/dining room                                                                                         3
+kitchen counter                                                                                                 3
+living room end table                                                                                           3
+table in home office                                                                                            3
+main bedroom                                                                                                    3
+location not provided                                                                                           3
+hallway                                                                                                         3
+spare bedroom                                                                                                   3
+living area                                                                                                     2
+study                                                                                                           2
+upstairs office                                                                                                 2
+desk in study                                                                                                   2
+beside the bed                                                                                                  2
+coffee table in studio apartment                                                                                2
+dresser in main bedroom                                                                                         2
+side table of living room                                                                                       2
+bedside table                                                                                                   2
+table in dining room                                                                                            2
+on piano in living room                                                                                         2
+upstairs bedroom                                                                                                2
+sunroom                                                                                                         2
+kitchen / dining room                                                                                           2
+tv room                                                                                                         2
+den/family room                                                                                                 2
+living room/family room                                                                                         2
+den/living room                                                                                                 2
+front room                                                                                                      2
+living room downstairs                                                                                          2
+on a table in the living room                                                                                   2
+living room / dining room                                                                                       2
+living room floor                                                                                               2
+living room / den                                                                                               2
+middle of living room                                                                                           1
+middle of their condo on a shelf                                                                                1
+dining room on a side table                                                                                     1
+in the computer room                                                                                            1
+living room area on a table under a lamp                                                                        1
+library/home office                                                                                             1
+living room on top of shelf next to chair                                                                       1
+on table in living room                                                                                         1
+dining room on a table in a condo.  2-3 feet away from the window                                               1
+office room on desktop desk                                                                                     1
+36 inch table in the living room                                                                                1
+living room next to air filter                                                                                  1
+corner of dining room                                                                                           1
+computer room                                                                                                   1
+bedroom (top of bookshelf)                                                                                      1
+bedroom (on top of desk)                                                                                        1
+desk at the office (not at home)                                                                                1
+bedroom (shelf)                                                                                                 1
+shelf                                                                                                           1
+home office (bookshelf next to desk)                                                                            1
+window sill (window closed) in bedroom                                                                          1
+dining room on a cabinet                                                                                        1
+home office/garden room                                                                                         1
+living room shelf                                                                                               1
+living room (nw corner)                                                                                         1
+hallway (open closet)                                                                                           1
+living room (next to bedroom door)                                                                              1
+bedroom, table near window                                                                                      1
+dining room counter next to kitchen but not directly in kitchen                                                 1
+bedroom (sitting room)                                                                                          1
+bedroom (loft)                                                                                                  1
+main bedroom, on the nightstand                                                                                 1
+by window                                                                                                       1
+living room, on top of a cabinet                                                                                1
+bedside table (bedroom)                                                                                         1
+bedroom nightstand.  moved to on top of shredder in bedroom after the power outlet next to nightstand died      1
+between dining and living rooms                                                                                 1
+living room (on top of entertainment center)                                                                    1
+half in living area/half in office                                                                              1
+living room tv stand                                                                                            1
+on the table in the living room                                                                                 1
+bedroom (under the bed)                                                                                         1
+living room/bedroom area (studio apartment)                                                                     1
+windowsill                                                                                                      1
+in our front room on top of a cabinet                                                                           1
+in bedroom, light stand area                                                                                    1
+dining room counter                                                                                             1
+table next to tv, which is in front of a window in the living room                                              1
+living room north corner                                                                                        1
+living room, 2nd floor                                                                                          1
+formal living room                                                                                              1
+living room (on desk)                                                                                           1
+lower level floor of split home - table                                                                         1
+hallway before bedroom                                                                                          1
+on my dresser drawer                                                                                            1
+living room coffee table                                                                                        1
+in my home office                                                                                               1
+north corner of living room                                                                                     1
+bedroom near computer desk                                                                                      1
+home office room                                                                                                1
+desk in second bedroom                                                                                          1
+on desk in hallway                                                                                              1
+near back of living room                                                                                        1
+left by the entrance                                                                                            1
+on the office table                                                                                             1
+living room window                                                                                              1
+bedroom, over furniture in front of bed (top shelf, nothing above)                                              1
+dresser in front of bed                                                                                         1
+hallway home                                                                                                    1
+basement                                                                                                        1
+daughter's bedroom                                                                                              1
+dining room on our buffet                                                                                       1
+office desk                                                                                                     1
+in bedroom on header                                                                                            1
+family room (near gas fireplace)                                                                                1
+in my bedroom                                                                                                   1
+upstairs bedroom / desk                                                                                         1
+living room/tv room                                                                                             1
+dining table by window                                                                                          1
+my bedroom                                                                                                      1
+bedroom (primary), 2nd floor of town home                                                                       1
+upstairs bedroom nightstand                                                                                     1
+bedroom against the wall that is between participant's closet and bathroom                                      1
+on top of cabinet between bedroom and living room                                                               1
+dresser next to bed                                                                                             1
+first floor, corner living room                                                                                 1
+upstairs home office                                                                                            1
+in the study                                                                                                    1
+den (top of bookshelf)                                                                                          1
+on a wood table in the living room                                                                              1
+work desk                                                                                                       1
+upstairs living room                                                                                            1
+living room/kitchen                                                                                             1
+beside nightstand                                                                                               1
+in the living room right by the stairs with good airflow                                                        1
+bedroom (on bookshelf)                                                                                          1
+downstairs family room of split level                                                                           1
+living room stand                                                                                               1
+bedside,  right side bed next to desk                                                                           1
+under desk in living room                                                                                       1
+behind television                                                                                               1
+foyer table                                                                                                     1
+dining room (northwest corner in open-floor plan dining room)                                                   1
+kitchen countertop                                                                                              1
+upstairs living room (near bedroom)                                                                             1
+on coffee table in the living room                                                                              1
+in living room/dining room area                                                                                 1
+tv room/office in basement                                                                                      1
+living room area in a studio apartment                                                                          1
+in the corner on nightstand bedroom                                                                             1
+living room (on top of tv stand)                                                                                1
+living room on the tv stand                                                                                     1
+bedroom (upstairs)                                                                                              1
+living room (by northern window)                                                                                1
+living room (by tv counter near window)                                                                         1
+living room center table                                                                                        1
+office in the main level of the house                                                                           1
+hallway (outside bedroom)                                                                                       1
+loft                                                                                                            1
+den adjacent to kitchen                                                                                         1
+side table of main bedroom                                                                                      1
+lounge                                                                                                          1
+table in front room                                                                                             1
+lamp table in living room                                                                                       1
+desk in home office                                                                                             1
+study/home office                                                                                               1
+bookshelf next to tv                                                                                            1
+shelf in bedroom                                                                                                1
+table near window                                                                                               1
+window sill in bedroom                                                                                          1
+on nightstand in bedroom                                                                                        1
+bedroom/computer room on dresser                                                                                1
+dining table                                                                                                    1
+on the corner on a table (far away from kitchen)                                                                1
+table between kitchen & living room                                                                             1
+home office/guest room                                                                                          1
+hallway of main room                                                                                            1
+bedroom/office                                                                                                  1
+home office/tv room                                                                                             1
+center of rv                                                                                                    1
+cabinet in living room                                                                                          1
+joint entry/living room                                                                                         1
+armoire in bedroom                                                                                              1
+dresser in spare room                                                                                           1
+front alcove hallway                                                                                            1
+on cold pellet stove in living room                                                                             1
+main bedroom by bay window                                                                                      1
+on drawer next to bed in trailer                                                                                1
+foyer                                                                                                           1
+all purpose room (living room/bedroom)                                                                          1
+near home office                                                                                                1
+on furniture                                                                                                    1
+den/tv room                                                                                                     1
+dining room window                                                                                              1
+tv stand in living room                                                                                         1
+dresser                                                                                                         1
+dressing room                                                                                                   1
+bedroom / nightstand                                                                                            1
+studio apartment, near bedside                                                                                  1
+on cabinet, next to bed                                                                                         1
+bedroom floor                                                                                                   1
+top of counter / living room                                                                                    1
+hallway / living room                                                                                           1
+upstairs den                                                                                                    1
+studio room                                                                                                     1
+workspace / office                                                                                              1
+kitchen / living room                                                                                           1
+kitchen / living room area                                                                                      1
+living room / office                                                                                            1
+study office                                                                                                    1
+bedroom/bathroom                                                                                                1
+office room                                                                                                     1
+bedroom / living room                                                                                           1
+living / great room                                                                                             1
+central hallway                                                                                                 1
+front room (on table)                                                                                           1
+home office/living room                                                                                         1
+dining area 1st floor                                                                                           1
+bedroom on bedstand                                                                                             1
+den / dining room                                                                                               1
+kitchen/dining room                                                                                             1
+den for 8 days; dining room for 2 days                                                                          1
+bathroom                                                                                                        1
+living room near window                                                                                         1
+dining area of kitchen                                                                                          1
+top of fireplace in living room                                                                                 1
+hall area                                                                                                       1
+in the front room                                                                                               1
+front/sewing room                                                                                               1
+hallway adjacent to master bedroom                                                                              1
+living room on end table                                                                                        1
+den by recliner                                                                                                 1
+bedroom / bedside table                                                                                         1
+second bedroom in front of house                                                                                1
+on art table in den                                                                                             1
+on table by chair in bedroom                                                                                    1
+left corner of den                                                                                              1
+day room                                                                                                        1
+combination living room/dining room                                                                             1
+home office / bedroom                                                                                           1
+on island in kitchen                                                                                            1
+sunroom, between the living room and kitchen                                                                    1
+music room                                                                                                      1
+on nightstand in the bedroom                                                                                    1
+dressing room / reading room                                                                                    1
+dresser in master bedroom                                                                                       1
+open area between living room and kitchen                                                                       1
+on fireplace mantle in den                                                                                      1
+on table in kitchen                                                                                             1
+office / dining room                                                                                            1
+end table next to sofa / tv                                                                                     1
+in bedroom on dresser                                                                                           1
+bedroom / office                                                                                                1
+on table next to lamp in family room                                                                            1
+kitchen area                                                                                                    1
+on bedroom dresser                                                                                              1
+on dresser in bedroom                                                                                           1
+office bedroom                                                                                                  1
+downstairs den                                                                                                  1
+great room corner (main living area)                                                                            1
+near me in the den                                                                                              1
+living room / tv room                                                                                           1
+main living room                                                                                                1
+bedroom - top of dresser                                                                                        1
+downstairs family room / theater room                                                                           1
+3rd bedroom                                                                                                     1
+dresser in bedroom                                                                                              1
+den (but forgot to plug it in for first few days)                                                               1
+living room, table in between recliner and couch                                                                1
+back bedroom                                                                                                    1
+living room side table                                                                                          1
+on dresser (side of bed)                                                                                        1
+living room book shelf                                                                                          1
+dining / family room                                                                                            1
+living room entertainment center                                                                                1
+office / studio                                                                                                 1
+kitchen / study                                                                                                 1
+next to bed in master bedroom                                                                                   1
+on floor of den                                                                                                 1
+on a chest in master bedroom                                                                                    1
+on dresser in the corner of bedroom                                                                             1
+table in the den                                                                                                1
+under computer monitor in den                                                                                   1
+main living area (den)                                                                                          1
+craft room on mdf shelf                                                                                         1
+den / living room                                                                                               1
+table in foyer                                                                                                  1
+countertop in bedroom                                                                                           1
+middle of house (dining room)                                                                                   1
+on a book shelf                                                                                                 1
+den (man cave)                                                                                                  1
+nightstand                                                                                                      1
+on desk in office                                                                                               1
+on the end table in the living room                                                                             1
+near dining room table (where primary work area)                                                                1
+upstairs in master bedroom                                                                                      1
+corner of bedroom                                                                                               1
+bedroom dresser near door to hallway                                                                            1
+living room and bedroom                                                                                         1
+screened in deck where i spend most of my time                                                                  1
+on a bookshelf in the den                                                                                       1
+in the bedroom away from the sun                                                                                1
+on floor in bedroom near window                                                                                 1
+small wait room between kitchen and bedroom                                                                     1
+kitchen/den                                                                                                     1
+counter between the living room and kitchen                                                                     1
+on my dresser by the bed                                                                                        1
+beside living room chair                                                                                        1
+living room ~ 5 ft off floor                                                                                    1
+den (tv room)                                                                                                   1
+my end table                                                                                                    1
+dining room table and bedroom                                                                                   1
+downstairs family room                                                                                          1
+den next to central hall                                                                                        1
+center of open living room                                                                                      1
+on mantle in family room                                                                                        1
+eating area - center of house                                                                                   1
+desk                                                                                                            1
+house-bedroom for 6 days; motorhome kitchen for 4 days                                                          1
+den-basement                                                                                                    1
+table beside my chair                                                                                           1
+living room (mantle) in basement                                                                                1
+on the desk in the living room                                                                                  1
+dining area near living room                                                                                    1
+in bedroom on shelf of headboard                                                                                1
+living room area                                                                                                1
+upstairs family room                                                                                            1
+in a drawer in the den                                                                                          1
+upper level den                                                                                                 1
+in dining room on a chair                                                                                       1
+hard floor, living room                                                                                         1
+dining area                                                                                                     1
+media room on the floor                                                                                         1
+living room and 2 stays in hotels                                                                               1
+master bedroom next to bed                                                                                      1
+second bedroom                                                                                                  1
+on a counter in living area                                                                                     1
+office desk top located in tv sitting room                                                                      1
+small table in living room                                                                                      1
+middle of great room on the island                                                                              1
+living room near kitchen door                                                                                   1
+living room, corner away from windows                                                                           1
+wet bar shelf by living room                                                                                    1
+on desk in master bedroom                                                                                       1
+living room, on shelf 21 inches above floor                                                                     1
+bar                                                                                                             1
+bedroom table                                                                                                   1
+nightstand in master bedroom                                                                                    1
+den, next to recliner                                                                                           1
+lounge room                                                                                                     1
+living room / family room                                                                                       1
+on bookcase                                                                                                     1
+in a bedroom                                                                                                    1
+bedroom by bed                                                                                                  1
+in the den on a box about 6 inches above the floor                                                              1
+
+=== OMOP ENVIRONMENTAL MAPPING SEARCH ===
+Matching rows: 129
+Protected_or_open-source                          FORM_NAME FIELD_TYPE FIELD_ID  FIELD_ ID_NUM          SRC_CODE SRC_CODE_ID                                                                                                                                                                                   SRC_CD_ DESCRIPTION  Choices, Calculations, OR Slider Labels From REDCap CODEBOOK  TARGET_ CONCEPT_ID  LOCAL _CONCEPT_ID                                                                                                                                                               TARGET_ CONCEPT_NAME TARGET_ DOMAIN_ID TARGET_ VOCABULARY_ ID TARGET_ CONCEPT _CLASS_ID TARGET_ STANDARD _CONCEPT TARGET_ CONCEPT_CODE   PREDICATE _ID  CONFIDENCE  qualifier_concept_id                qualifier_source_value  value_as_concept_id
+             open-source                device_distribution       text      NaN         1441.0        dvcgmstdat         NaN                                                                                                                                                                                  Date sensor inserted                                                           NaN           4260905.0                NaN                                                                                                                                                                               Date       Observation                 SNOMED           Qualifier Value                         S            410672004 skos:exactMatch        1.00          2005200592.0                       sensor inserted                  NaN
+             open-source                      device_return      yesno      NaN         1716.0         dvenvenyn         NaN                                                                                                                                                                        Environmental sensor returned?                                                           NaN        2005200589.0       2005200589.0                                                                                                                                                                    Device returned       Observation                AIREADI           Qualifier Value                         S                  NaN skos:exactMatch        1.00            45762337.0                  Environmental sensor                  NaN
+             open-source px_neighborhood_environment_survey       text      NaN         1325.0        pxnecmpdat         NaN                                                                                                                                                             PhenX Neighborhood Enviroment survey date                                                           NaN           4160030.0                NaN                                                                                                                                                                          Performed       Observation                 SNOMED           Qualifier Value                         S            398166005 skos:closeMatch        0.75          2005200585.0 PhenX Neighborhood Environment Survey                  NaN
+             open-source px_neighborhood_environment_survey       text      NaN         1345.0       pxnestartts         NaN                                                                                                                                  PhenX Neighborhood Enviroment Survey Started Timestamp (from REDCap)                                                           NaN        2005200558.0                NaN                                                                                                                                                           Survey Started Timestamp       Observation                AIREADI           Qualifier Value                         S                  NaN skos:exactMatch        1.00          2005200585.0 PhenX Neighborhood Environment Survey                  NaN
+             open-source px_neighborhood_environment_survey       text      NaN         1346.0         pxnecmpts         NaN                                                                                                                               PhenX Neighborhood Environment Survey Completed Timestamp (from REDCap)                                                           NaN        2005200559.0                NaN                                                                                                                                                         Survey Completed Timestamp       Observation                AIREADI           Qualifier Value                         S                  NaN skos:exactMatch        1.00          2005200585.0 PhenX Neighborhood Environment Survey                  NaN
+             open-source px_neighborhood_environment_survey       text      NaN         1347.0 px291201_metadata         NaN                                                                                                                                                               PhenX Neighborhood Environment MetaData                                                           NaN        2005200102.0       2005200102.0                                                                                                                                                                     PhenX MetaData       Observation                AIREADI                    Survey                         S                  NaN skos:exactMatch        1.00          2005200585.0 PhenX Neighborhood Environment Survey                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne8         2549.0                88    pxne8_88                                                                                                                                                      There are no streets or roads in my neighborhood                                                           NaN        2005200269.0       2005200269.0                                                                                                                                   There are no streets or roads in my neighborhood        Meas Value                AIREADI                    Answer                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne12         2572.0                88   pxne12_88                                                                                                                                                      There are no streets or roads in my neighborhood                                                           NaN        2005200269.0       2005200269.0                                                                                                                                   There are no streets or roads in my neighborhood        Meas Value                AIREADI                    Answer                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1335.0             pxne8         NaN                                                                There is so much traffic on the streets that it makes it difficult or unpleasant to walk in my neighborhood. Would you say that you...                                                           NaN        2005200113.0       2005200113.0                                             There is so much traffic on the streets that it makes it difficult or unpleasant to walk in my neighborhood. Would you say that you...       Observation                AIREADI                    Survey                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1336.0             pxne9         NaN                               I see many people being physically active in my neighborhood doing things like walking, jogging, cycling, or playing sports and active games. Would you say that you...                                                           NaN        2005200114.0       2005200114.0            I see many people being physically active in my neighborhood doing things like walking, jogging, cycling, or playing sports and active games. Would you say that you...       Observation                AIREADI                    Survey                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1337.0            pxne10         NaN                                                                                                   There are many interesting things to look at while walking in my neighborhood. Would you say you...                                                           NaN        2005200115.0       2005200115.0                                                                                There are many interesting things to look at while walking in my neighborhood. Would you say you...       Observation                AIREADI                    Survey                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey   dropdown      NaN         1338.0            pxne11         NaN                                                                                               How many motor vehicles in working order (e.g., cars, trucks, motorcycles) are there at your household?                                                           NaN        2005200116.0       2005200116.0                                                                            How many motor vehicles in working order (e.g., cars, trucks, motorcycles) are there at your household?       Observation                AIREADI                    Survey                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1339.0            pxne12         NaN                                                                                                                   There are many four-way intersections in my neighborhood. Would you say that you...                                                           NaN        2005200117.0       2005200117.0                                                                                                There are many four-way intersections in my neighborhood. Would you say that you...       Observation                AIREADI                    Survey                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1340.0            pxne13         NaN                                                                           The sidewalks in my neighborhood are well maintained (paved, with few cracks) and not obstructed. Would you say that you...                                                           NaN        2005200118.0       2005200118.0                                                        The sidewalks in my neighborhood are well maintained (paved, with few cracks) and not obstructed. Would you say that you...       Observation                AIREADI                    Survey                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1341.0            pxne14         NaN                                                             Places for bicycling (such as bike paths) in and around my neighborhood are well maintained and not obstructed. Would you say that you...                                                           NaN        2005200119.0       2005200119.0                                          Places for bicycling (such as bike paths) in and around my neighborhood are well maintained and not obstructed. Would you say that you...       Observation                AIREADI                    Survey                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1342.0            pxne15         NaN                                                      There is so much traffic on the streets that it makes it difficult or unpleasant to ride a bicycle in my neighborhood. Would you say that you...                                                           NaN        2005200120.0       2005200120.0                                   There is so much traffic on the streets that it makes it difficult or unpleasant to ride a bicycle in my neighborhood. Would you say that you...       Observation                AIREADI                    Survey                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1343.0            pxne16         NaN                                                                                            The crime rate in my neighborhood makes it unsafe to go on walks during the day. Would you say that you...                                                           NaN        2005200121.0       2005200121.0                                                                         The crime rate in my neighborhood makes it unsafe to go on walks during the day. Would you say that you...       Observation                AIREADI                    Survey                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1344.0            pxne17         NaN                                                                                                        There are many places to go within easy walking distance of my home. Would you say that you...                                                           NaN        2005200122.0       2005200122.0                                                                                     There are many places to go within easy walking distance of my home. Would you say that you...       Observation                AIREADI                    Survey                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne4         2523.0                88    pxne4_88                                                                                                                                                                     Does not apply to my neighborhood                                                           NaN        2005200268.0       2005200268.0                                                                                                                                                  Does not apply to my neighborhood        Meas Value                AIREADI                    Answer                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne5         2530.0                88    pxne5_88                                                                                                                                                                     Does not apply to my neighborhood                                                           NaN        2005200268.0       2005200268.0                                                                                                                                                  Does not apply to my neighborhood        Meas Value                AIREADI                    Answer                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey   dropdown   pxne11         2565.0                 6    pxne11_6                                                                                                                                                                                             6 or more                                                           NaN        2005200270.0       2005200270.0                                                                                                                                                                          6 or more        Meas Value                AIREADI                    Answer                         S                  NaN skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1328.0             pxne1         NaN                                                                                                                                                What is the main type of housing in your neighborhood?                                                           NaN          40769029.0                NaN                                                                                                                      What is the main type of housing in your neighborhood [PhenX]       Observation                  LOINC      Clinical Observation                         S              66356-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1329.0             pxne2         NaN                                                               Many shops, stores, markets or other places to buy things I need are within easy walking distance of my home. Would you say that you...                                                           NaN          40769030.0                NaN                                                              Many shops, stores, markets, or other places to buy things I need are within easy walking distance of my home [PhenX]       Observation                  LOINC      Clinical Observation                         S              66357-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1330.0             pxne3         NaN                                                                     It is within a 10-15 minute walk to a transit stop (such as bus, train, trolley, or tram) from my home. Would you say that you...                                                           NaN          40769031.0                NaN                                                                     It is within a 10-15 minute walk to a transit stop, such as bus, train, trolley, or tram, from my home [PhenX]       Observation                  LOINC      Clinical Observation                         S              66358-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1331.0             pxne4         NaN                                                                                                              There are sidewalks on most of the streets in my neighborhood. Would you say that you...                                                           NaN          40769032.0                NaN                                                                                                              There are sidewalks on most of the streets in my neighborhood [PhenX]       Observation                  LOINC      Clinical Observation                         S              66359-1 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1332.0             pxne5         NaN                   There are facilities to bicycle in or near my neighborhood, such as special lanes, separate paths or trails, shared use paths for cycles and pedestrians. Would you say that you...                                                           NaN          40769033.0                NaN                   There are facilities to bicycle in or near my neighborhood, such as special lanes, separate paths or trails, shared use paths for cycles and pedestrians [PhenX]       Observation                  LOINC      Clinical Observation                         S              66360-9 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1333.0             pxne6         NaN My neighborhood has several free or low cost recreation facilities, such as parks, walking trails, bike paths, recreation centers, playgrounds, public swimming pools, etc. Would you say that you...                                                           NaN          40769034.0                NaN My neighborhood has several free or low-cost recreation facilities, such as parks, walking trails, bike paths, recreation centers, playgrounds, public swimming pools, etc [PhenX]       Observation                  LOINC      Clinical Observation                         S              66361-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio      NaN         1334.0             pxne7         NaN                                                                                                  The crime rate in my neighborhood makes it unsafe to go on walks at night. Would you say that you...                                                           NaN          40769035.0                NaN                                                                                                  The crime rate in my neighborhood makes it unsafe to go on walks at night [PhenX]       Observation                  LOINC      Clinical Observation                         S              66362-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne1         2500.0                 1     pxne1_1                                                                                                                                                                        Detached single-family housing                                                           NaN          45877171.0                NaN                                                                                                                                                     Detached single-family housing        Meas Value                  LOINC                    Answer                         S            LA15229-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne1         2501.0                 2     pxne1_2                                                                                                                                          Townhouses, row houses, apartments, or condos of 2-3 stories                                                           NaN          45876908.0                NaN                                                                                                                 Townhouses, row houses, apartments, or condos of two-three stories        Meas Value                  LOINC                    Answer                         S            LA15230-8 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne1         2502.0                 3     pxne1_3                                                                                                                      Mix of single-family residences and townhouses, row houses, apartments or condos                                                           NaN          45878935.0                NaN                                                                                                  Mix of single-family residences and townhouses, row houses, apartments, or condos        Meas Value                  LOINC                    Answer                         S            LA15231-6 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne1         2503.0                 4     pxne1_4                                                                                                                                                                  Apartments or condos of 4-12 stories                                                           NaN          45883274.0                NaN                                                                                                                                               Apartments or condos of 4-12 stories        Meas Value                  LOINC                    Answer                         S            LA15232-4 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne1         2504.0                 5     pxne1_5                                                                                                                                                          Apartments or condos of more than 12 stories                                                           NaN          45879538.0                NaN                                                                                                                                       Apartments or condos of more than 12 stories        Meas Value                  LOINC                    Answer                         S            LA15233-2 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne1         2505.0               555   pxne1_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne1         2506.0               777   pxne1_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne2         2507.0                 1     pxne2_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne2         2508.0                 2     pxne2_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne2         2509.0                 3     pxne2_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne2         2510.0                 4     pxne2_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne2         2511.0               555   pxne2_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne2         2512.0               777   pxne2_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne3         2513.0                 1     pxne3_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne3         2514.0                 2     pxne3_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne3         2515.0                 3     pxne3_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne3         2516.0                 4     pxne3_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne3         2517.0               555   pxne3_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne3         2518.0               777   pxne3_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne4         2519.0                 1     pxne4_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne4         2520.0                 2     pxne4_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne4         2521.0                 3     pxne4_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne4         2522.0                 4     pxne4_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne4         2524.0               555   pxne4_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne4         2525.0               777   pxne4_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne5         2526.0                 1     pxne5_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne5         2527.0                 2     pxne5_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne5         2528.0                 3     pxne5_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne5         2529.0                 4     pxne5_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne5         2531.0               555   pxne5_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne5         2532.0               777   pxne5_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne6         2533.0                 1     pxne6_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne6         2534.0                 2     pxne6_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne6         2535.0                 3     pxne6_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne6         2536.0                 4     pxne6_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne6         2537.0               555   pxne6_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne6         2538.0               777   pxne6_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne7         2539.0                 1     pxne7_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne7         2540.0                 2     pxne7_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne7         2541.0                 3     pxne7_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne7         2542.0                 4     pxne7_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne7         2543.0               555   pxne7_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne7         2544.0               777   pxne7_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne8         2545.0                 1     pxne8_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne8         2546.0                 2     pxne8_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne8         2547.0                 3     pxne8_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne8         2548.0                 4     pxne8_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne8         2550.0               555   pxne8_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne8         2551.0               777   pxne8_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne9         2552.0                 1     pxne9_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne9         2553.0                 2     pxne9_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne9         2554.0                 3     pxne9_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio    pxne9         2555.0                 4     pxne9_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne9_         2556.0               555  pxne9__555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne9_         2557.0               777  pxne9__777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne10         2558.0                 1    pxne10_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne10         2559.0                 2    pxne10_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne10         2560.0                 3    pxne10_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne10         2561.0                 4    pxne10_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne10         2562.0               555  pxne10_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne10         2563.0               777  pxne10_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey   dropdown   pxne11         2564.0                 0    pxne11_0                                                                                                                                                                                                   NaN                                                           NaN          45878582.0                NaN                                                                                                                                                                                NaN        Meas Value                  LOINC                    Answer                         S              LA137-2 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne11         2566.0               555  pxne11_555                                                                                                                                                                                   Don't know / unsure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne11         2567.0               777  pxne11_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne12         2568.0                 1    pxne12_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne12         2569.0                 2    pxne12_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne12         2570.0                 3    pxne12_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne12         2571.0                 4    pxne12_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne12         2573.0               555  pxne12_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne12         2574.0               777  pxne12_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne13         2575.0                 1    pxne13_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne13         2576.0                 2    pxne13_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne13         2577.0                 3    pxne13_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne13         2578.0                 4    pxne13_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne13         2579.0               555  pxne13_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne13         2580.0               777  pxne13_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne14         2581.0                 1    pxne14_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne14         2582.0                 2    pxne14_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne14         2583.0                 3    pxne14_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne14         2584.0                 4    pxne14_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne14         2585.0               555  pxne14_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne14         2586.0               777  pxne14_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne15         2587.0                 1    pxne15_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne15         2588.0                 2    pxne15_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne15         2589.0                 3    pxne15_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne15         2590.0                 4    pxne15_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne15         2591.0               555  pxne15_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne15         2592.0               777  pxne15_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne16         2593.0                 1    pxne16_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne16         2594.0                 2    pxne16_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne16         2595.0                 3    pxne16_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne16         2596.0                 4    pxne16_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne16         2597.0               555  pxne16_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne16         2598.0               777  pxne16_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne17         2599.0                 1    pxne17_1                                                                                                                                                                                     Strongly disagree                                                           NaN          45882953.0                NaN                                                                                                                                                                  Strongly disagree        Meas Value                  LOINC                    Answer                         S            LA15236-5 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne17         2600.0                 2    pxne17_2                                                                                                                                                                                     Somewhat disagree                                                           NaN          45879539.0                NaN                                                                                                                                                                  Somewhat disagree        Meas Value                  LOINC                    Answer                         S            LA15234-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne17         2601.0                 3    pxne17_3                                                                                                                                                                                        Somewhat agree                                                           NaN          45884684.0                NaN                                                                                                                                                                     Somewhat agree        Meas Value                  LOINC                    Answer                         S            LA15235-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne17         2602.0                 4    pxne17_4                                                                                                                                                                                        Strongly agree                                                           NaN          45879208.0                NaN                                                                                                                                                                     Strongly agree        Meas Value                  LOINC                    Answer                         S            LA15237-3 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne17         2603.0               555  pxne17_555                                                                                                                                                                                   Don't know/Not sure                                                           NaN          45876636.0                NaN                                                                                                                                                                         Don't know        Meas Value                  LOINC                    Answer                         S            LA12688-0 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source px_neighborhood_environment_survey      radio   pxne17         2604.0               777  pxne17_777                                                                                                                                                                                     Prefer not to say                                                           NaN          36311156.0                NaN                                                                                                                                                                  Prefer not to say        Meas Value                  LOINC                    Answer                         S            LA28803-7 skos:exactMatch        1.00                   NaN                                   NaN                  NaN
+             open-source            px_sdoh_combined_survey   dropdown    pxed1         2284.0                16    pxed1_16                                                                                                                                      Associate Degree: Occupational, Technical, or Vocational Program                                                           NaN          45881674.0                NaN                                                                                                                   Associate degree: occupational, technical, or vocational program        Meas Value                  LOINC                    Answer                         S            LA15621-8 skos:exactMatch        1.00                   NaN                                   NaN                  NaN

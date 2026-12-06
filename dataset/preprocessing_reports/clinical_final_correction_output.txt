@@ -1,0 +1,113 @@
+=== CLINICAL CELL 2D ===
+FINAL CLINICAL CORRECTIONS AND INTEGRATION
+
+Reduced/full shared feature validation: PASSED
+
+=== LABORATORY OPERATOR SUMMARY ===
+        final_feature  operator_concept_id     operator  records
+              alp_IUL              4172703     equal_to     2233
+            c_peptide              4172703     equal_to     2228
+              calcium              4172703     equal_to     2233
+              insulin              4172703     equal_to     2228
+             ldl_mgdl              4172703     equal_to     2232
+       nt_probnp_pgmL              4171756    less_than      985
+       nt_probnp_pgmL              4172703     equal_to     1248
+       potassium_meqL              4172703     equal_to     2232
+       potassium_meqL              4172704 greater_than        1
+       troponin_t_ngL              4171756    less_than      712
+       troponin_t_ngL              4172703     equal_to     1521
+   urine_albumin_mgdl              4172703     equal_to     2226
+urine_creatinine_mgdl              4172703     equal_to     2226
+
+=== FINAL CORRECTION LOG ===
+dataset person_id      feature  original_value  corrected_value                                   reason
+reduced      1096          acr             inf              NaN Invalid ACR due to zero urine creatinine
+reduced      7167 calcium_meqL             0.0              NaN Physiologically implausible zero calcium
+   full      1096          acr             inf              NaN Invalid ACR due to zero urine creatinine
+   full      7167 calcium_meqL             0.0              NaN Physiologically implausible zero calcium
+
+=== RETAINED QUALITY FLAGS ===
+person_id        feature                                               reason                          action  retained_value
+     1095            bmi    Extreme BMI supported by source height and weight                          retain       74.531250
+     4537            bmi Unusual source height; BMI mathematically consistent retain_for_sensitivity_analysis       95.236584
+     7167 potassium_meqL           Right-censored measurement greater than 10                 retain_boundary       10.000000
+     7167        alp_IUL          Unusually low source laboratory measurement retain_for_sensitivity_analysis        2.000000
+     7222      c_peptide         Zero source measurement; validity unresolved retain_for_sensitivity_analysis        0.000000
+     4234       ldl_mgdl            Extremely low positive source measurement retain_for_sensitivity_analysis        0.072749
+
+=== LABORATORY UNIT REGISTRY ===
+original_feature final_feature               source_unit unit_status                                                         reason  numerical_conversion
+    calcium_meqL       calcium                     mEq/L  unresolved    Source reference range suggests possible unit inconsistency                 False
+   c_peptide_ngL     c_peptide                      ng/L  unresolved    Source reference range suggests possible unit inconsistency                 False
+      insulin_uL       insulin                      ng/L  unresolved              Source concept and reported unit are inconsistent                 False
+             acr           acr _g/mL for both components  unresolved Original ratio calculation retained; component units ambiguous                 False
+
+=== FINAL CLINICAL FEATURE SUMMARY ===
+                feature  nonmissing  missing  missing_pct    minimum     median     maximum
+                    bmi        2273        7     0.307018  15.954716  28.392372   95.236584
+               ag_ratio        2232       48     2.105263   0.636364   1.666667    2.875000
+            albumin_gdl        2232       48     2.105263   2.400000   4.300000    5.300000
+                alp_IUL        2232       48     2.105263   2.000000  70.000000  215.000000
+                alt_IUL        2232       48     2.105263   4.000000  19.000000  235.000000
+                ast_IUL        2232       48     2.105263   7.000000  19.000000  217.000000
+        bilirubin_total        2232       48     2.105263   0.100000   0.500000    2.900000
+               bun_mgdl        2232       48     2.105263   5.000000  15.000000   83.000000
+              c_peptide        2228       52     2.280702   0.000000   2.570000   17.270000
+                calcium        2231       49     2.149123   6.500000   9.400000   11.500000
+         co2_total_meqL        2232       48     2.105263  15.000000  26.000000   36.000000
+          chloride_meqL        2232       48     2.105263  87.000000 102.000000  113.000000
+        creatinine_mgdl        2232       48     2.105263   0.310000   0.830000    9.450000
+             crp_hs_mgL        2232       48     2.105263   0.100000   1.400000  112.300000
+           globulin_gdl        2232       48     2.105263   1.600000   2.600000    5.500000
+           glucose_mgdl        2228       52     2.280702  47.000000  96.000000  376.000000
+              hba1c_pct        2211       69     3.026316   3.800000   5.800000   17.000000
+               hdl_mgdl        2232       48     2.105263  23.000000  54.000000  130.000000
+                insulin        2228       52     2.280702   0.010000   0.600000  171.240000
+               ldl_mgdl        2231       49     2.149123   0.072749  88.717474  278.563478
+         nt_probnp_pgmL        2228       52     2.280702   6.000000  42.240000 4879.000000
+         potassium_meqL        2232       48     2.105263   3.000000   4.200000   10.000000
+      protein_total_gdl        2232       48     2.105263   4.800000   7.000000    9.000000
+            sodium_meqL        2232       48     2.105263 125.000000 140.000000  148.000000
+ total_cholesterol_mgdl        2232       48     2.105263  52.000000 170.500000  383.000000
+     triglycerides_mgdl        2229       51     2.236842  31.000000 123.000000  990.000000
+         troponin_t_ngL        2233       47     2.061404   1.770000   7.960000  407.200000
+   hemoglobin_total_gdl        2227       53     2.324561   7.800000  13.800000   21.100000
+         hematocrit_pct        2227       53     2.324561  26.000000  42.000000   58.000000
+                 mch_pg        2227       53     2.324561  16.900000  29.900000   37.300000
+               mchc_gdl        2227       53     2.324561  28.300000  32.900000   37.100000
+                 mcv_fL        2227       53     2.324561  58.000000  90.600000  111.100000
+        platelets_x10e3        2226       54     2.368421  26.100000 250.000000  686.000000
+              rbc_x10e6        2226       54     2.368421   2.620000   4.670000    7.110000
+                rdw_pct        2227       53     2.324561  10.800000  13.200000   38.800000
+              wbc_x10e3        2227       53     2.324561   2.000000   6.100000   31.270000
+ monofilament_left_foot        2268       12     0.526316   0.000000  10.000000   10.000000
+monofilament_right_foot        2268       12     0.526316   0.000000  10.000000   10.000000
+               waist_cm        2268       12     0.526316  41.000000 100.000000  194.000000
+                    acr        2225       55     2.412281   0.000000   6.995885 6010.928962
+               sbp_mean        2278        2     0.087719  75.500000 126.500000  207.000000
+               dbp_mean        2278        2     0.087719  43.000000  76.500000  125.000000
+        heart_rate_mean        2278        2     0.087719  36.000000  70.500000  122.000000
+
+=== FINAL VALIDATION ===
+dataset  participants  original_columns  final_columns  corrected_values  renamed_features  additional_missing_values  negative_ldl_values  infinite_values  unchanged_other_values validation
+reduced          2280               325            325                 2                 3                          2                    0                0                    True     PASSED
+   full          2280               636            636                 2                 3                          2                    0                0                    True     PASSED
+
+=== FINAL DATASET DIMENSIONS ===
+Reduced: (2280, 325)
+Full: (2280, 636)
+
+=== METHODOLOGICAL NOTES ===
+Previously validated clinical preprocessing retained.
+Two invalid clinical values replaced with missing values in each dataset.
+Three laboratory features renamed to unit-neutral names.
+No numerical laboratory unit conversions performed.
+Reported censored laboratory boundary values retained.
+Original operator information preserved for targeted laboratory measurements in a separate QC file.
+ACR component units remain ambiguous; clinical threshold interpretation requires verification.
+Estimated eGFR remains excluded.
+No participants removed.
+No additional predictor columns introduced.
+No imputation or scaling performed.
+Original multimodal datasets preserved.
+Clinical measurement preprocessing completed, subject to documented unresolved source limitations.

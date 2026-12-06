@@ -1,0 +1,143 @@
+source,original_feature,mapped_feature,renamed,in_original_merged,in_clinical_reconstructed,in_current_reduced,in_current_full,status
+clinical_measurement,dbp1_mmhg,dbp1_mmhg,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,sbp1_mmhg,sbp1_mmhg,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,dbp2_mmhg,dbp2_mmhg,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,sbp2_mmhg,sbp2_mmhg,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_clock,moca_clock,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,clock_visuospatial_executive_time,clock_visuospatial_executive_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_cube,moca_cube,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,cube_visuospatial_executive_time,cube_visuospatial_executive_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_delayed_recall,moca_delayed_recall,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,delayed_recall_with_no_clue_time,delayed_recall_with_no_clue_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_digitspan,moca_digitspan,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,digitspan_time,digitspan_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_fluency,moca_fluency,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,fluency_language_time,fluency_language_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,height_cm,height_cm,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,hip_cm,hip_cm,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,bun_creatinine_ratio,bun_creatinine_ratio,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,urine_albumin_mgdl,urine_albumin_mgdl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,urine_creatinine_mgdl,urine_creatinine_mgdl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,lettera,lettera,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,lettera_time,lettera_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_memory_trial1,moca_memory_trial1,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,memory_trial1_time,memory_trial1_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_memory_trial2,moca_memory_trial2,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,memory_trial2_time,memory_trial2_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,mlcsodfcl,mlcsodfcl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,mlcsodlog,mlcsodlog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,mlcsodmiss,mlcsodmiss,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,mlcsosfcl,mlcsosfcl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,mlcsoslog,mlcsoslog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,mlcsosmiss,mlcsosmiss,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_abstraction,moca_abstraction,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_abstraction_time,moca_abstraction_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_combined_mis,moca_combined_mis,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_orientation,moca_orientation,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_orientation_time,moca_orientation_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_total,moca_total,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_naming,moca_naming,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,naming_time,naming_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,plcsodfcl,plcsodfcl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,plcsodlog,plcsodlog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,plcsodmiss,plcsodmiss,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,plcsosfcl,plcsosfcl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,plcsoslog,plcsoslog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,plcsosmiss,plcsosmiss,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,heart_rate1_bpm,heart_rate1_bpm,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,heart_rate2_bpm,heart_rate2_bpm,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_repetition,moca_repetition,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,repetition_time,repetition_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_subtraction,moca_subtraction,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,subtraction_time,subtraction_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,moca_trails,moca_trails,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,trails_visuospatial_executive_time,trails_visuospatial_executive_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodaxi,viaodaxi,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodcyl,viaodcyl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodmlog,viaodmlog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodmscore,viaodmscore,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodplog,viaodplog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodpscore,viaodpscore,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaodsph,viaodsph,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaosaxi,viaosaxi,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaoscyl,viaoscyl,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaosmlog,viaosmlog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaosmscore,viaosmscore,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaosplog,viaosplog,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaospscore,viaospscore,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,viaossph,viaossph,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,weight_kg,weight_kg,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,waist_hip_ratio,waist_hip_ratio,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,egfr_estimated,egfr_estimated,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_measurement,pulse_pressure,pulse_pressure,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces1, I was bothered by things that usually don't","ces1, I was bothered by things that usually don't",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces10, I could not ""get going""","ces10, I could not ""get going""",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces2, I had trouble keeping my mind on what I was","ces2, I had trouble keeping my mind on what I was",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces3, I felt depressed","ces3, I felt depressed",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces4, I felt that everything I did was an effort","ces4, I felt that everything I did was an effort",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces5, I felt hopeful about the future","ces5, I felt hopeful about the future",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces6, I felt fearful","ces6, I felt fearful",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces7, My sleep was restless","ces7, My sleep was restless",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces8, I was happy","ces8, I was happy",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"ces9, I felt lonely","ces9, I felt lonely",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"cmtrt_a1c, Do you take pills to control your A1C ","cmtrt_a1c, Do you take pills to control your A1C ",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"cmtrt_glcs, Do you use other injections to contro","cmtrt_glcs, Do you use other injections to contro",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"cmtrt_insln, Do you inject insulin to control you","cmtrt_insln, Do you inject insulin to control you",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"cmtrt_lfst, Do you use lifestyle changes to contr","cmtrt_lfst, Do you use lifestyle changes to contr",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"mh_a1c, Elevated A1C levels (elevated blood sugar","mh_a1c, Elevated A1C levels (elevated blood sugar",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"mh_dm_age, If yes, at what age were you first dia","mh_dm_age, If yes, at what age were you first dia",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"mhterm_dm1, Type I Diabetes","mhterm_dm1, Type I Diabetes",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"mhterm_dm2, Type II Diabetes","mhterm_dm2, Type II Diabetes",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"mhterm_predm, Pre-diabetes","mhterm_predm, Pre-diabetes",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,moca_total_score_time,moca_total_score_time,False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_odd1, Cirrus-Disc Cube-200x200-OCT","rtci_odd1, Cirrus-Disc Cube-200x200-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_odd2, Cirrus-Disc 6x6-OCTA","rtci_odd2, Cirrus-Disc 6x6-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_odm1, Cirrus-Mac Cube-512x128-OCT","rtci_odm1, Cirrus-Mac Cube-512x128-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_odm2, Cirrus-Macula 6x6-OCTA","rtci_odm2, Cirrus-Macula 6x6-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_osd1, Cirrus-Disc Cube-200x200-OCT","rtci_osd1, Cirrus-Disc Cube-200x200-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_osd2, Cirrus-Disc 6x6-OCTA","rtci_osd2, Cirrus-Disc 6x6-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_osm1, Cirrus-Mac Cube-512x128-OCT","rtci_osm1, Cirrus-Mac Cube-512x128-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtci_osm2, Cirrus-Macula 6x6-OCTA","rtci_osm2, Cirrus-Macula 6x6-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtei_odfaf, Eidon-UWF Central-FAF","rtei_odfaf, Eidon-UWF Central-FAF",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtei_odir, Eidon-UWF Central-IR","rtei_odir, Eidon-UWF Central-IR",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtei_osfaf, Eidon-UWF Central-FAF","rtei_osfaf, Eidon-UWF Central-FAF",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtei_osir, Eidon-UWF Central-IR","rtei_osir, Eidon-UWF Central-IR",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtfl_od, FLIO-Mac-HS","rtfl_od, FLIO-Mac-HS",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtfl_os, FLIO-Mac-HS","rtfl_os, FLIO-Mac-HS",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtma_odm, M2-3D Macula 6x6-OCT","rtma_odm, M2-3D Macula 6x6-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtma_odm1, M2-Mac 6x6-360x360-(rep3)-OCTA","rtma_odm1, M2-Mac 6x6-360x360-(rep3)-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtma_odw, M2-3D Wide(H) 12x9-OCT","rtma_odw, M2-3D Wide(H) 12x9-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtma_osm, M2-3D Macula 6x6-OCT","rtma_osm, M2-3D Macula 6x6-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtma_osm1, M2-Mac 6x6-360x360-(rep3)-OCTA","rtma_osm1, M2-Mac 6x6-360x360-(rep3)-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtma_osw, M2-3D Wide(H) 12x9-OCT","rtma_osw, M2-3D Wide(H) 12x9-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtop_odd, OptoMed-Disc centered-CFP","rtop_odd, OptoMed-Disc centered-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtop_odm, OptoMed-Mac centered-CFP","rtop_odm, OptoMed-Mac centered-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtop_osd, OptoMed-Disc centered-CFP","rtop_osd, OptoMed-Disc centered-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtop_osm, OptoMed-Mac centered-CFP","rtop_osm, OptoMed-Mac centered-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_odc, Eidon-UWF Central-CFP","rtsm_odc, Eidon-UWF Central-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_odm, Eidon-Create Mosaic Image-CFP","rtsm_odm, Eidon-Create Mosaic Image-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_odn, Eidon-UWF Nasal-CFP","rtsm_odn, Eidon-UWF Nasal-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_odt, Eidon-UWF Temporal-CFP","rtsm_odt, Eidon-UWF Temporal-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_osc, Eidon-UWF Central-CFP","rtsm_osc, Eidon-UWF Central-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_osm, Eidon- Create Mosaic Image-CFP","rtsm_osm, Eidon- Create Mosaic Image-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_osn, Eidon-UWF Nasal-CFP","rtsm_osn, Eidon-UWF Nasal-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtsm_ost, Eidon-UWF temporal-CFP","rtsm_ost, Eidon-UWF temporal-CFP",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtso_odm, Spec-Mac-20x20-HS-512 lines-OCTA","rtso_odm, Spec-Mac-20x20-HS-512 lines-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtso_odo, Spec-ONH-RC-HR-OCT","rtso_odo, Spec-ONH-RC-HR-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtso_odp, Spec-PPole Mac-HR-61 lines-OCT","rtso_odp, Spec-PPole Mac-HR-61 lines-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtso_osm, Spec-Mac-20x20-HS-512 lines-OCTA","rtso_osm, Spec-Mac-20x20-HS-512 lines-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtso_oso, Spec-ONH-RC-HR-OCT","rtso_oso, Spec-ONH-RC-HR-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rtso_osp, Spec-PPole Mac-HR-61 lines-OCT","rtso_osp, Spec-PPole Mac-HR-61 lines-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rttr_odm1, Triton-Macula 6x6-OCTA","rttr_odm1, Triton-Macula 6x6-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rttr_odm2, Triton-Macula 12x12-OCTA","rttr_odm2, Triton-Macula 12x12-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rttr_odr, Triton-3D(H)+Radial 12x9-OCT","rttr_odr, Triton-3D(H)+Radial 12x9-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rttr_osm1, Triton-Macula 6x6-OCTA","rttr_osm1, Triton-Macula 6x6-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rttr_osm2, Triton-Macula 12x12-OCTA","rttr_osm2, Triton-Macula 12x12-OCTA",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"rttr_osr, Triton-3D(H)+Radial 12x9-OCT","rttr_osr, Triton-3D(H)+Radial 12x9-OCT",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"via1, How much difficulty, if any, do you have in","via1, How much difficulty, if any, do you have in",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"via2, How much difficulty, if any, do you have re","via2, How much difficulty, if any, do you have re",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"via3, Because of your eyesight, how much difficul","via3, Because of your eyesight, how much difficul",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"via4, When was the last time you had your eyes ex","via4, When was the last time you had your eyes ex",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"via5, You have indicated that you have not seen a","via5, You have indicated that you have not seen a",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"via6, When was the last time you had an eye exam ","via6, When was the last time you had an eye exam ",False,True,False,False,False,removed_during_clinical_preprocessing
+clinical_observation,"viaomthd, Method used to complete form","viaomthd, Method used to complete form",False,True,False,False,False,removed_during_clinical_preprocessing

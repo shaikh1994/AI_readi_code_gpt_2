@@ -1,0 +1,242 @@
+=== STEP PARTICIPANT STATUS ===
+status
+processed              2115
+file_missing            139
+no_activity_records      23
+no_valid_records          3
+
+=== ACTIVITY TYPES ===
+{'': 2486, 'sedentary': 7137287, 'walking': 1873191, 'generic': 543043, 'running': 27588}
+
+=== STEP UNITS ===
+{'steps': 9583595}
+
+=== RECORD-LEVEL QUALITY CONTROL ===
+raw_records                          9583595
+duplicates                                69
+missing_steps                           2486
+negative_steps                             0
+noninteger_steps                           0
+invalid_timestamps                         0
+nonpositive_duration                   33520
+unexpected_units                           0
+valid_records                        9549047
+overlapping_records                        0
+intervals_over_60min                   52839
+intervals_over_24h                        49
+positive_intervals_over_60min            432
+step_rate_over_200                     38249
+step_rate_over_300                      9638
+cross_midnight_intervals               33347
+cross_midnight_positive_intervals       1724
+
+=== PARTICIPANTS WITH QUALITY ISSUES ===
+duplicates: 37
+missing_steps: 1,775
+negative_steps: 0
+noninteger_steps: 0
+invalid_timestamps: 0
+nonpositive_duration: 2,118
+unexpected_units: 0
+overlapping_records: 0
+intervals_over_60min: 2,028
+intervals_over_24h: 49
+positive_intervals_over_60min: 229
+step_rate_over_200: 1,886
+step_rate_over_300: 1,260
+cross_midnight_intervals: 2,097
+cross_midnight_positive_intervals: 1,008
+
+=== EXTREME INTERVAL DURATIONS ===
+person_id  max_interval_minutes  intervals_over_24h
+     4364         461908.733333                   1
+     4340         442205.733333                   1
+     4186         349731.000000                   1
+     4193         286240.733333                   1
+     4127         270824.000000                   1
+     4094         240588.000000                   1
+     1521         220282.733333                   1
+     4086         217185.000000                   1
+     4299         187515.733333                   1
+     7393         151926.000000                   1
+
+=== EXTREME STEP RATES ===
+person_id  max_steps_per_minute  step_rate_over_300
+     1072                 862.5                   7
+     1174                 862.5                  14
+     1229                 862.5                   8
+     1251                 862.5                   6
+     1300                 862.5                  27
+     1309                 862.5                   6
+     1351                 862.5                  35
+     1410                 862.5                  31
+     1446                 862.5                   1
+     1479                 862.5                  18
+
+=== MANIFEST AGREEMENT ===
+
+Raw total vs manifest-derived total:
+raw_manifest_match
+False    1744
+True      372
+NaN       164
+
+Clean total vs manifest-derived total:
+clean_manifest_match
+False    1788
+True      327
+NaN       165
+
+Absolute manifest differences:
+       raw_manifest_difference  clean_manifest_difference
+count                 2116.000                   2115.000
+mean                     1.195                     66.462
+std                      0.771                   2285.521
+min                      0.000                      0.000
+50%                      1.030                      1.050
+95%                      2.050                    101.341
+99%                      3.908                    157.814
+max                      6.260                 105055.940
+
+=== MANIFEST DAY COUNT COMPARISON ===
+recorded_days_local: 1715/2115 matches
+recorded_days_utc: 2073/2115 matches
+
+=== DAILY RECORDING SUMMARY ===
+       steps_proportional  steps_start_date  recorded_hours  coverage_fraction  overlap_hours  hr_recorded_hours
+count           38491.000         38491.000       38491.000          38491.000        38491.0          38368.000
+mean             5401.836          5401.836          22.553              0.940            0.0             20.660
+std              6924.977          6925.662           4.153              0.173            0.0              7.302
+min                 0.000             0.000           0.014              0.001            0.0              0.000
+1%                  0.000             0.000           5.029              0.210            0.0              0.000
+5%                  0.000             0.000          12.100              0.504            0.0              0.000
+25%                 0.000             0.000          24.000              1.000            0.0             24.000
+50%              2530.000          2530.000          24.000              1.000            0.0             24.000
+75%              9034.500          9033.000          24.000              1.000            0.0             24.000
+95%             19084.000         19084.000          24.000              1.000            0.0             24.000
+99%             28998.820         28998.300          24.000              1.000            0.0             24.000
+max             58619.000         58619.000          25.000              1.000            0.0             24.000
+
+=== DAILY STEP THRESHOLDS ===
+Exactly 0: 13,889 days (36.08%)
+Below 100: 15,439 days (40.11%)
+Below 500: 16,171 days (42.01%)
+Below 1,000: 16,946 days (44.03%)
+Above 20,000: 1,667 days (4.33%)
+Above 30,000: 324 days (0.84%)
+Above 50,000: 14 days (0.04%)
+
+=== ZERO-STEP DAY POSITION ===
+zero_position
+after_positive_days      7833
+before_positive_days     2398
+all_zero_participant     1893
+between_positive_days    1765
+
+=== HEART RATE EXTRACTION STATUS ===
+hr_status
+processed        2104
+NaN               165
+no_timestamps      11
+
+=== ZERO-STEP DAYS AND HR SUPPORT ===
+                       days  mean_recorded_hours  hr_available  hr_any_hours  hr_10plus_hours
+zero_position                                                                                
+after_positive_days    7833               21.262          7825          7503             7291
+all_zero_participant   1893               22.499          1784          1450             1409
+before_positive_days   2398               22.489          2395          1990             1914
+between_positive_days  1765               23.355          1765          1191             1146
+
+=== SENSITIVITY ANALYSIS ===
+                       criterion  retained_days  zero_step_days  participants_1plus  participants_3plus  participants_5plus  mean_participant_steps_3plus  median_participant_steps_3plus
+All recorded nonoverlapping days          38491           13889                2115                2093                2085                      6233.946                        5731.267
+     Exclude first and last days          34279           11665                2093                2085                2074                      6797.701                        6200.353
+         Recorded coverage >=10h          37465           13327                2098                2092                2081                      6391.087                        5821.885
+         Recorded coverage >=16h          34284           11755                2094                2085                2076                      6778.778                        6167.750
+         Recorded coverage >=20h          33904           11543                2093                2085                2075                      6843.508                        6232.714
+   HR observations in >=10 hours          34570           11760                2087                2081                2070                      6483.180                        5875.385
+Coverage >=16h and HR >=10 hours          31140           10036                2083                2074                2065                      6917.850                        6244.597
+              Positive step days          24602               0                1994                1982                1962                      8929.919                        8197.247
+   Original >=500 step threshold          22320               0                1993                1981                1958                      9294.246                        8523.500
+
+=== SAMPLE PARTICIPANT DAILY PROFILES ===
+
+Participant: 1023
+      date  steps_proportional  recorded_hours  hr_recorded_hours  has_overlap       zero_position
+2023-08-30             10255.0          14.836               15.0        False        positive_day
+2023-08-31             11199.0          24.000               24.0        False        positive_day
+2023-09-01             12231.0          24.000               24.0        False        positive_day
+2023-09-02             17676.8          24.000               24.0        False        positive_day
+2023-09-03              2945.2          24.000               24.0        False        positive_day
+2023-09-04             14300.0          24.000               24.0        False        positive_day
+2023-09-05             13405.0          24.000               24.0        False        positive_day
+2023-09-06             18568.0          24.000               24.0        False        positive_day
+2023-09-07              9558.0          24.000               24.0        False        positive_day
+2023-09-08             11997.0          24.000               24.0        False        positive_day
+2023-09-09             11987.0          24.000               24.0        False        positive_day
+2023-09-10             12494.0          24.000               24.0        False        positive_day
+2023-09-11              1530.0          24.000               24.0        False        positive_day
+2023-09-12                 0.0          24.000               24.0        False after_positive_days
+2023-09-13                 0.0          24.000               24.0        False after_positive_days
+2023-09-14                 0.0          24.000               24.0        False after_positive_days
+2023-09-15                 0.0          24.000               24.0        False after_positive_days
+2023-09-16                 0.0          12.548               13.0        False after_positive_days
+
+Participant: 1123
+      date  steps_proportional  recorded_hours  hr_recorded_hours  has_overlap       zero_position
+2024-01-17              4886.0          11.352               12.0        False        positive_day
+2024-01-18             26290.0          24.000               24.0        False        positive_day
+2024-01-19             16570.0          24.000               24.0        False        positive_day
+2024-01-20             10820.0          24.000               24.0        False        positive_day
+2024-01-21                 0.0          24.000               24.0        False after_positive_days
+2024-01-22                 0.0          24.000               24.0        False after_positive_days
+2024-01-23                 0.0          24.000               24.0        False after_positive_days
+2024-01-24                 0.0          24.000               24.0        False after_positive_days
+2024-01-25                 0.0          24.000               24.0        False after_positive_days
+2024-01-26                 0.0          24.000               24.0        False after_positive_days
+2024-01-27                 0.0          24.000               24.0        False after_positive_days
+2024-01-28                 0.0          24.000               24.0        False after_positive_days
+2024-01-29                 0.0          24.000               24.0        False after_positive_days
+2024-01-30                 0.0          19.781               20.0        False after_positive_days
+
+Participant: 1024
+      date  steps_proportional  recorded_hours  hr_recorded_hours  has_overlap       zero_position
+2023-08-31              2044.0          13.136               14.0        False        positive_day
+2023-09-01             16775.0          24.000               24.0        False        positive_day
+2023-09-02             21695.0          24.000               24.0        False        positive_day
+2023-09-03              2286.0          24.000               24.0        False        positive_day
+2023-09-04              1506.0          24.000               24.0        False        positive_day
+2023-09-05             20329.0          24.000               24.0        False        positive_day
+2023-09-06              1960.0          24.000               24.0        False        positive_day
+2023-09-07              5248.0          24.000               24.0        False        positive_day
+2023-09-08             12967.0          24.000               24.0        False        positive_day
+2023-09-09             15684.0          24.000               24.0        False        positive_day
+2023-09-10             14402.0          24.000               24.0        False        positive_day
+2023-09-11              8359.0          24.000               24.0        False        positive_day
+2023-09-12                 0.0          24.000               24.0        False after_positive_days
+2023-09-13                 0.0          24.000               24.0        False after_positive_days
+2023-09-14                 0.0          24.000               24.0        False after_positive_days
+2023-09-15                 0.0          24.000               24.0        False after_positive_days
+2023-09-16                 0.0          24.000               24.0        False after_positive_days
+2023-09-17                 0.0          24.000               24.0        False after_positive_days
+2023-09-18                 0.0          24.000               24.0        False after_positive_days
+2023-09-19                 0.0          24.000               24.0        False after_positive_days
+2023-09-20                 0.0          24.000               24.0        False after_positive_days
+2023-09-21                 0.0          24.000               24.0        False after_positive_days
+2023-09-22                 0.0          24.000               24.0        False after_positive_days
+2023-09-23                 0.0          24.000               24.0        False after_positive_days
+2023-09-24                 0.0          24.000               24.0        False after_positive_days
+2023-09-25                 0.0          19.314               20.0        False after_positive_days
+
+=== PROCESSING ERRORS ===
+Errors: 0
+
+=== GENERATED DIAGNOSTIC FILES ===
+step_qc.csv: (2280, 35)
+step_daily_diagnostic.csv: (38491, 16)
+step_sensitivity.csv: (9, 8)
+
+=== FINAL VALIDATION ===
+Total participants: 2280
+Unique participants: 2280
+Original wearable summary remains unchanged.

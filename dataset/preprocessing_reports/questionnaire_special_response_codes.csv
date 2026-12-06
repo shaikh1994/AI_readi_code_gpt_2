@@ -1,0 +1,212 @@
+feature,candidate_code,source_count,current_count,source_code_now_missing,source_code_unchanged
+"cl_maristat, Marital Status",777,8,8,0,8
+"cl_maristat, Marital Status",888,8,8,0,8
+"cm_act, Have you taken acetaminophen medicines, s",99,11,11,0,11
+"cm_act, Have you taken acetaminophen medicines, s",777,3,3,0,3
+"cm_ant, Have you taken antihistamines, such as co",99,11,11,0,11
+"cm_ant, Have you taken antihistamines, such as co",777,1,1,0,1
+"cm_asp, Have you taken aspirin in the past 2 week",99,1,1,0,1
+"cm_asp, Have you taken aspirin in the past 2 week",777,2,2,0,2
+"cm_dcg, Have you taken decongestants, such as col",99,14,14,0,14
+"cm_dcg, Have you taken decongestants, such as col",777,3,3,0,3
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",99,14,14,0,14
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",777,1,1,0,1
+"cm_slp, Have you taken sleeping pills in the past",99,3,3,0,3
+"diet1, How many times a week did you eat fast foo",777,2,0,2,0
+"diet2, How many servings of fruit did you eat eac",777,9,0,9,0
+"diet3, How many servings of vegetables did you ea",777,6,0,6,0
+"diet4, How many regular sodas or glasses of sweet",777,10,0,10,0
+"diet5, How many times a week did you eat beans (l",777,3,0,3,0
+"diet6, How many times a week did you eat regular ",777,2,0,2,0
+"diet7, How many times a week did you eat desserts",777,3,0,3,0
+"diet8, How much margarine, butter, or meat fat do",777,3,0,3,0
+"diet9, How many servings of fruit juice did you d",777,7,0,7,0
+"dietscore, Diet score",-9,64,64,0,64
+"dietscore, Diet score",-8,31,31,0,31
+"dietscore, Diet score",-7,8,8,0,8
+"dmlact, What would you consider your typical acti",777,6,0,6,0
+"dmledu, How often would you say that you engage i",777,12,0,12,0
+"dmlfeet, How often do you inspect your feet?",777,6,0,6,0
+"dmlfrveg, In a typical day, how many servings of ",777,7,0,7,0
+"dmlgrain, In a typical day, how often do you cons",777,12,0,12,0
+"dmlhex, How often would you say that you engage i",777,5,0,5,0
+"dmlmd, Which of the following options best descri",777,117,0,117,0
+"dmlpor, When reflecting on your typical eating ha",777,14,0,14,0
+"dmlsugar, When reflecting on your typical eating ",777,5,0,5,0
+"dmlvex, In a typical week, how often do you engag",777,6,0,6,0
+"dri2, About how many miles did you personally dri",99,6,6,0,6
+"fh_dm2pt, Were either of your parents diagnosed w",777,2,2,0,2
+"fh_dm2sb, Has a sibling been diagnosed with Type ",777,2,2,0,2
+"food_insecurity_change_diet_frequency, How often ",777,2,2,0,2
+"mhoccur_ad, Dementia (Examples: Alzheimer's Disea",777,4,4,0,4
+"mhoccur_amd, Age-related macular degeneration (AM",777,29,29,0,29
+"mhoccur_ca, Cancer (any type)",777,8,8,0,8
+"mhoccur_circ, Circulation problems (Examples: art",777,5,5,0,5
+"mhoccur_clsh, High blood cholesterol",777,19,19,0,19
+"mhoccur_cns, Other neurological conditions",777,23,23,0,23
+"mhoccur_cogn, Mild cognitive impairment (known as",777,15,15,0,15
+"mhoccur_crt, Cataracts (in one or both eyes)",777,18,18,0,18
+"mhoccur_cvdot, Other heart issues (Examples: pace",777,6,6,0,6
+"mhoccur_ded, Dry eye (in one or both eyes)",777,9,9,0,9
+"mhoccur_ear, Hearing impairment",777,9,9,0,9
+"mhoccur_fall, Have you fallen in the last 12 mont",777,5,5,0,5
+"mhoccur_gi, Digestive problems (Examples: stomach",777,11,11,0,11
+"mhoccur_glc, Glaucoma (in one or both eyes)",777,18,18,0,18
+"mhoccur_hbp, High blood pressure",777,6,6,0,6
+"mhoccur_lbp, Low blood pressure",777,7,7,0,7
+"mhoccur_mi, Heart attack",777,4,4,0,4
+"mhoccur_ms, Multiple sclerosis",777,5,5,0,5
+"mhoccur_oa, Osteoporosis",777,14,14,0,14
+"mhoccur_obs, Obesity",777,34,34,0,34
+"mhoccur_pd, Parkinson's disease",777,6,6,0,6
+"mhoccur_pdr, Diabetic retinopathy (in one or both",777,14,14,0,14
+"mhoccur_plm, Chronic pulmonary (lung) problems (E",777,8,8,0,8
+"mhoccur_ra, Arthritis (joint pain)",777,11,11,0,11
+"mhoccur_rnl, Kidney problems",777,11,11,0,11
+"mhoccur_rvo, Retinal vascular occlusion (""stroke ",777,17,17,0,17
+"mhoccur_strk, Stroke",777,5,5,0,5
+"mhoccur_ua, Urinary problems (Examples: urinary t",777,9,9,0,9
+"mhoccur_yn, Have you been diagnosed with any cond",777,29,29,0,29
+"pdrx9, On a scale of 1-6, how stressful was this ",777,6,6,0,6
+"pxahc1, About how long has it been since you last",777,2,2,0,2
+"pxahc10, During the past 12 months, was there any",777,10,10,0,10
+"pxahc2, Was this a wellness visit, physical, or g",777,3,3,0,3
+"pxahc4, Is there a place that you USUALLY go to i",777,5,5,0,5
+"pxahc5, What kind of place is it/do you go to mos",777,6,6,0,6
+"pxahc7, During the past 12 months, how many times",777,5,5,0,5
+"pxahc8, During the past 12 months, have you been ",777,2,2,0,2
+"pxahc9, During the past 12 months, have you DELAY",777,7,7,0,7
+"pxdhc1, You are treated with less courtesy than o",777,13,13,0,13
+"pxdhc2, You are treated with less respect than ot",777,14,14,0,14
+"pxdhc3, You receive poorer service than others.",777,18,18,0,18
+"pxdhc4, A doctor or nurse acts as if he or she th",777,16,16,0,16
+"pxdhc5, A doctor or nurse acts as if he or she is",777,7,7,0,7
+"pxdhc6, A doctor or nurse acts as if he or she is",777,13,13,0,13
+"pxdhc7, You feel like a doctor or nurse is not li",777,7,7,0,7
+"pxed1, What is the highest grade or level of scho",777,5,5,0,5
+"pxep1, Is English your first language?",777,6,6,0,6
+"pxfi1, The first statement is, ""The food that (I/",777,17,17,0,17
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",777,14,14,0,14
+"pxfi3, In the last year, did you and/or other adu",777,16,16,0,16
+"pxfi4, In the last 12 months, did you ever eat le",777,21,21,0,21
+"pxfi5, In the last 12 months, were you ever hungr",777,16,16,0,16
+"pxhi1, What is your living situation today?",777,10,10,0,10
+"pxhi2, Think about the place you live. Do you hav",777,10,10,0,10
+"pxhic1, Insurance through a current or former emp",777,39,39,0,39
+"pxhic1, Insurance through a current or former emp",999,74,74,0,74
+"pxhic2, Insurance purchased directly from an insu",777,41,41,0,41
+"pxhic2, Insurance purchased directly from an insu",999,154,154,0,154
+"pxhic3, Medicare, for people 65 and older, or peo",777,30,30,0,30
+"pxhic3, Medicare, for people 65 and older, or peo",999,86,86,0,86
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",777,25,25,0,25
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",999,109,109,0,109
+"pxhic5, TRICARE or other military health care, in",777,30,30,0,30
+"pxhic5, TRICARE or other military health care, in",999,84,84,0,84
+"pxhic7, Any other type of health insurance covera",777,29,29,0,29
+"pxhic7, Any other type of health insurance covera",999,132,132,0,132
+"pxji1, Thinking about the next 12 months, how lik",777,26,26,0,26
+"pxji2, About how easy would it be for you to find",777,22,22,0,22
+"pxne1, What is the main type of housing in your n",777,9,9,0,9
+"pxne10, There are many interesting things to look",777,6,6,0,6
+"pxne11, How many motor vehicles in working order ",777,7,7,0,7
+"pxne12, There are many four-way intersections in ",88,12,12,0,12
+"pxne12, There are many four-way intersections in ",777,4,4,0,4
+"pxne13, The sidewalks in my neighborhood are well",777,19,19,0,19
+"pxne14, Places for bicycling (such as bike paths)",777,20,20,0,20
+"pxne15, There is so much traffic on the streets t",777,10,10,0,10
+"pxne16, The crime rate in my neighborhood makes i",777,10,10,0,10
+"pxne17, There are many places to go within easy w",777,5,5,0,5
+"pxne2, Many shops, stores, markets or other place",777,6,6,0,6
+"pxne3, It is within a 10-15 minute walk to a tran",777,11,11,0,11
+"pxne4, There are sidewalks on most of the streets",88,55,55,0,55
+"pxne4, There are sidewalks on most of the streets",777,2,2,0,2
+"pxne5, There are facilities to bicycle in or near",88,61,61,0,61
+"pxne5, There are facilities to bicycle in or near",777,3,3,0,3
+"pxne6, My neighborhood has several free or low co",777,9,9,0,9
+"pxne7, The crime rate in my neighborhood makes it",777,7,7,0,7
+"pxne8, There is so much traffic on the streets th",88,9,9,0,9
+"pxne8, There is so much traffic on the streets th",777,4,4,0,4
+"pxne9, I see many people being physically active ",777,5,5,0,5
+"pxpa1, In the last 12 months, have you delayed ge",777,9,9,0,9
+"pxpa2, Did any other person in your household del",777,10,10,0,10
+"pxpa3, In the last 12 months, was there any time ",777,16,16,0,16
+"pxpa4, In the last 12 months, was there any time ",777,20,20,0,20
+"pxrd1, How often in the past year?",777,64,64,0,64
+"pxrd10, How often in the past year?",777,42,42,0,42
+"pxrd11, How often in your entire life?",777,40,40,0,40
+"pxrd12, On a scale of 1-6, how stressful was this",777,3,3,0,3
+"pxrd13, How often in the past year?",777,34,34,0,34
+"pxrd14, How often in your entire life?",777,37,37,0,37
+"pxrd15, On a scale of 1-6, how stressful was this",777,7,7,0,7
+"pxrd16, How often in the past year?",777,35,35,0,35
+"pxrd17, How often in your entire life?",777,39,39,0,39
+"pxrd18, On a scale of 1-6, how stressful was this",777,4,4,0,4
+"pxrd19, How often in the past year?",777,35,35,0,35
+"pxrd2, How often in your entire life?",777,34,34,0,34
+"pxrd20, How often in your entire life?",777,39,39,0,39
+"pxrd21, On a scale of 1-6, how stressful was this",777,4,4,0,4
+"pxrd22, How often in the past year?",777,40,40,0,40
+"pxrd23, How often in your entire life?",777,41,41,0,41
+"pxrd24, On a scale of 1-6, how stressful was this",777,6,6,0,6
+"pxrd25, How often in the past year?",777,39,39,0,39
+"pxrd26, How often in your entire life?",777,36,36,0,36
+"pxrd27, On a scale of 1-6, how stressful was this",777,4,4,0,4
+"pxrd28, How often in the past year?",777,30,30,0,30
+"pxrd29, How often in your entire life?",777,29,29,0,29
+"pxrd3, On a scale of 1-6, how stressful was this ",777,9,9,0,9
+"pxrd30, On a scale of 1-6, how stressful was this",777,2,2,0,2
+"pxrd31, How often in the past year?",777,36,36,0,36
+"pxrd32, How often in your entire life?",777,39,39,0,39
+"pxrd33, On a scale of 1-6, how stressful was this",777,9,9,0,9
+"pxrd34, How often in the past year?",777,38,38,0,38
+"pxrd35, How often in your entire life?",777,44,44,0,44
+"pxrd36, On a scale of 1-6, how stressful was this",777,4,4,0,4
+"pxrd37, How often in the past year?",777,37,37,0,37
+"pxrd38, How often in your entire life?",777,43,43,0,43
+"pxrd39, On a scale of 1-6, how stressful was this",777,5,5,0,5
+"pxrd4, How often in the past year?",777,54,54,0,54
+"pxrd40, How often in the past year?",777,33,33,0,33
+"pxrd41, How often in your entire life?",777,32,32,0,32
+"pxrd42, On a scale of 1-6, how stressful was this",777,4,4,0,4
+"pxrd43, How often in the past year?",777,42,42,0,42
+"pxrd44, How often in your entire life?",777,45,45,0,45
+"pxrd45, On a scale of 1-6, how stressful was this",777,5,5,0,5
+"pxrd46, How often in the past year?",777,36,36,0,36
+"pxrd47, How often in your entire life?",777,39,39,0,39
+"pxrd48, On a scale of 1-6, how stressful was this",777,4,4,0,4
+"pxrd49, How often in the past year?",777,34,34,0,34
+"pxrd5, How often in your entire life?",777,42,42,0,42
+"pxrd50, How often in your entire life?",777,42,42,0,42
+"pxrd51, On a scale of 1-6, how stressful was this",777,3,3,0,3
+"pxrd52, In the Past Year?",777,141,141,0,141
+"pxrd53, In your entire life?",777,139,139,0,139
+"pxrd54, On a scale of 1-6, how stressful was this",777,9,9,0,9
+"pxrd6, On a scale of 1-6, how stressful was this ",777,7,7,0,7
+"pxrd7, How often in the past year?",777,50,50,0,50
+"pxrd8, How often in your entire life?",777,42,42,0,42
+"studyid, Participant Study ID",7777,1,1,0,1
+"sualcage, At what age did you start drinking alco",999,3,3,0,3
+"sualcdrv, Do you drive after having a drink, even",777,16,16,0,16
+"sualckncf, Have you ever consumed alcohol?",777,19,19,0,19
+"subrdosfr, During the average week, how many 12 o",999,1,1,0,1
+"subrkncf, Have you had any beer or ale in the pas",777,2,2,0,2
+"sulqdosfr, During the average week, how many 1.5 ",777,2,2,0,2
+"sulqkncf, Have you had any liquor in the past yea",777,3,3,0,3
+"sumrjcdur, Do you use marijuana now?",777,5,5,0,5
+"sumrjceddur, How many total years have you used m",999,11,11,0,11
+"sumrjfr, When you used marijuana, approximately h",777,42,42,0,42
+"sumrjkncf, Have you ever used marijuana (cannabis",777,23,23,0,23
+"sumrjstage, At what age did you start using marij",999,1,1,0,1
+"sumrjtrt, In what form do you usually use marijua",777,17,17,0,17
+"susmkcdur, Do you smoke now?",777,4,4,0,4
+"susmkdosfr, On average how many cigarettes do/did",999,4,4,0,4
+"susmkncf, Have you smoked at least 100 cigarettes",777,15,15,0,15
+"susmkstaage, At what age did you start smoking? (",999,1,1,0,1
+"susmkstoage, How many total years have you smoked",999,8,8,0,8
+"suvpcdur, Do you vape or use e-cigarettes now?",777,6,6,0,6
+"suvpdosfr, When you vaped or used e-cigarettes, a",999,9,9,0,9
+"suvpkncf1, Have you ever vaped or used e-cigarett",777,3,3,0,3
+"suvptoage, How many total years have you vaped or",999,3,3,0,3
+"suvptoyr, How many total years have you consumed ",999,8,8,0,8
+"suwndosfr, During the average week, how many 5 oz",777,1,1,0,1
+"suwnkncf, Have you had any wine in the past year?",777,2,2,0,2

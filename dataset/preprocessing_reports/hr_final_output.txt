@@ -1,0 +1,108 @@
+=== FINAL HR PROCESSING STATUS ===
+status
+processed                  1972
+no_valid_records            105
+file_missing                 96
+no_records                   80
+insufficient_valid_days      27
+
+=== FINAL RECORD-LEVEL QC ===
+raw_records                    22058258
+zero_records                    1214595
+negative_records                      0
+missing_values                        0
+invalid_timestamps                    0
+unexpected_units                      0
+outside_range_positive                2
+duplicates_removed                 9805
+conflicting_timestamps             1511
+conflicting_records_removed        3024
+clean_records                  20830832
+timezone_mismatch                     0
+
+=== DAILY ELIGIBILITY ===
+Candidate days: 24621
+Accepted days: 21590
+Excluded days: 3031
+
+=== FINAL FEATURE DISTRIBUTIONS ===
+                                      count    mean     std     min      1%      5%     25%     50%     75%     95%      99%      max
+wear_heart_rate_day_mean             1971.0  81.150   9.120  53.102  62.248  66.995  74.764  80.749  87.012  96.992  103.343  116.349
+wear_heart_rate_day_sd               1971.0  12.322   2.442   4.637   7.462   8.811  10.656  12.109  13.664  16.442   19.769   25.154
+wear_heart_rate_night_mean           1940.0  71.085  10.100  43.786  50.072  56.202  63.961  70.134  77.506  89.165   96.671  112.715
+wear_heart_rate_night_sd             1940.0   9.019   2.555   2.827   4.697   5.656   7.230   8.658  10.359  13.470   17.175   29.216
+wear_heart_rate_mean_of_daily_means  1972.0  78.077   9.083  50.289  59.548  64.154  71.693  77.411  83.951  93.799  100.899  115.915
+wear_heart_rate_sd_of_daily_means    1972.0   3.837   1.764   0.393   1.138   1.714   2.698   3.546   4.621   6.821    9.461   25.134
+wear_heart_rate_mean_of_daily_sds    1972.0  11.700   2.263   4.182   6.960   8.166  10.137  11.632  13.099  15.663   17.679   20.705
+
+=== FINAL FEATURE MISSINGNESS ===
+                                     available  missing  missing_pct
+wear_heart_rate_day_mean                  1971      309       13.553
+wear_heart_rate_day_sd                    1971      309       13.553
+wear_heart_rate_night_mean                1940      340       14.912
+wear_heart_rate_night_sd                  1940      340       14.912
+wear_heart_rate_mean_of_daily_means       1972      308       13.509
+wear_heart_rate_sd_of_daily_means         1972      308       13.509
+wear_heart_rate_mean_of_daily_sds         1972      308       13.509
+
+=== FINAL FEATURE CORRELATIONS ===
+                                     wear_heart_rate_day_mean  wear_heart_rate_day_sd  wear_heart_rate_night_mean  wear_heart_rate_night_sd  wear_heart_rate_mean_of_daily_means  wear_heart_rate_sd_of_daily_means  wear_heart_rate_mean_of_daily_sds
+wear_heart_rate_day_mean                                1.000                   0.057                       0.835                     0.176                                0.981                              0.240                              0.102
+wear_heart_rate_day_sd                                  0.057                   1.000                      -0.193                     0.369                               -0.033                              0.565                              0.873
+wear_heart_rate_night_mean                              0.835                  -0.193                       1.000                     0.225                                0.921                              0.140                             -0.280
+wear_heart_rate_night_sd                                0.176                   0.369                       0.225                     1.000                                0.193                              0.439                              0.389
+wear_heart_rate_mean_of_daily_means                     0.981                  -0.033                       0.921                     0.193                                1.000                              0.211                             -0.026
+wear_heart_rate_sd_of_daily_means                       0.240                   0.565                       0.140                     0.439                                0.211                              1.000                              0.318
+wear_heart_rate_mean_of_daily_sds                       0.102                   0.873                      -0.280                     0.389                               -0.026                              0.318                              1.000
+
+=== VALID RECORDING DAYS ===
+                                  count   mean    std  min   25%   50%   75%   95%   99%   max
+wear_hr_n_valid_days             2280.0  9.469  4.192  0.0  9.75  11.0  12.0  13.0  16.0  40.0
+wear_hr_n_valid_daytime_dates    2280.0  9.300  4.129  0.0  9.00  11.0  11.0  13.0  16.0  40.0
+wear_hr_n_valid_nighttime_dates  2280.0  8.381  3.970  0.0  8.00  10.0  11.0  12.0  15.0  39.0
+
+=== SENSITIVITY ANALYSIS ===
+                 criterion  minimum_hours  minimum_minutes  minimum_days  retained_days  participants  mean_hr  median_hr
+              Any valid HR              1                1             3          24621          1981   77.412     76.740
+              HR >=8 hours              8                1             3          22265          1973   77.960     77.259
+                   Primary             10              300             3          21590          1972   78.077     77.411
+            Minimum 5 days             10              300             5          21590          1948   78.012     77.332
+      Stricter HR coverage             10              600             3          19407          1957   78.129     77.541
+Stricter coverage + 5 days             10              600             5          19407          1920   78.010     77.375
+
+=== ORIGINAL VS CORRECTED ===
+                            feature  original_available  corrected_available  paired_participants  paired_original_mean  paired_corrected_mean  mean_difference  median_difference  mean_absolute_difference  min_difference  max_difference  paired_correlation
+           wear_heart_rate_day_mean                1998                 1971                 1971                81.119                 81.150            0.031              0.000                     0.082          -5.858           2.686               1.000
+             wear_heart_rate_day_sd                1994                 1971                 1971                12.331                 12.322           -0.009              0.000                     0.039          -3.802           0.572               0.999
+         wear_heart_rate_night_mean                1988                 1940                 1940                71.195                 71.085           -0.110             -0.062                     0.248          -3.974           1.819               0.999
+           wear_heart_rate_night_sd                1987                 1940                 1940                 9.104                  9.019           -0.085              0.010                     0.191          -8.397           0.956               0.985
+wear_heart_rate_mean_of_daily_means                1999                 1972                 1972                77.405                 78.077            0.671              0.307                     0.921          -7.748          12.705               0.989
+  wear_heart_rate_sd_of_daily_means                1989                 1972                 1972                 4.925                  3.837           -1.088             -0.353                     1.137         -16.628           1.647               0.691
+  wear_heart_rate_mean_of_daily_sds                1994                 1972                 1972                11.322                 11.700            0.378              0.205                     0.405          -1.119           3.419               0.972
+
+=== MANIFEST MEAN VALIDATION ===
+count    2104.0000
+mean        0.0024
+std         0.0015
+min         0.0000
+50%         0.0023
+95%         0.0047
+99%         0.0050
+max         0.0056
+
+=== PROCESSING ERRORS ===
+Number of errors: 0
+
+=== OUTPUT FILES ===
+hr_summary.csv (2280, 11)
+hr_daily_clean.csv (24621, 15)
+hr_qc_final.csv (2280, 22)
+hr_sensitivity_final.csv (6, 8)
+hr_comparison_final.csv (7, 12)
+
+=== FINAL VALIDATION ===
+Total participants: 2280
+Unique participants: 2280
+All structural assertions passed.
+Original wearable summary unchanged.
+Merged dataset unchanged.

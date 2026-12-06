@@ -1,0 +1,44 @@
+=== MULTIMODAL CGM INTEGRATION ===
+Reduced CGM source validation: PASSED
+
+=== REDUCED DATASET ===
+Baseline: multimodal_after_wearable_preprocessing.csv
+Baseline shape: (2280, 429)
+Original CGM features removed: 14
+Corrected CGM features added: 13
+Final shape: (2280, 428)
+Wearable features: 25
+Participants with any CGM: 2163
+Participants with complete CGM: 2163
+Participants without CGM: 117
+CGM missingness (%): 5.1316
+Overall feature missingness (%): 9.8825
+
+Participant uniqueness: PASSED
+Participant order preservation: PASSED
+Non-CGM values unchanged: PASSED
+CGM source-value validation: PASSED
+Saved-file validation: PASSED
+
+Saved: multimodal_after_cgm_preprocessing.csv
+
+=== FULL DATASET ===
+Baseline: multimodal_after_wearable_preprocessing_full.csv
+Baseline shape: (2280, 434)
+Original CGM features removed: 14
+Corrected CGM features added: 18
+Final shape: (2280, 438)
+Wearable features: 30
+Participants with any CGM: 2163
+Participants with complete CGM: 2163
+Participants without CGM: 117
+CGM missingness (%): 5.1316
+Overall feature missingness (%): 9.9666
+
+Participant uniqueness: PASSED
+Participant order preservation: PASSED
+Non-CGM values unchanged: PASSED
+CGM source-value validation: PASSED
+Saved-file validation: PASSED
+
+Saved: multimodal_after_cgm_preprocessing_full.csv

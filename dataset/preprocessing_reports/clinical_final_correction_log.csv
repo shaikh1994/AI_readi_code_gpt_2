@@ -1,0 +1,5 @@
+dataset,person_id,feature,original_value,corrected_value,reason
+reduced,1096,acr,inf,,Invalid ACR due to zero urine creatinine
+reduced,7167,calcium_meqL,0.0,,Physiologically implausible zero calcium
+full,1096,acr,inf,,Invalid ACR due to zero urine creatinine
+full,7167,calcium_meqL,0.0,,Physiologically implausible zero calcium

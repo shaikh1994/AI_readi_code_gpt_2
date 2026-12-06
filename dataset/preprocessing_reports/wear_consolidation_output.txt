@@ -1,0 +1,404 @@
+=== WEARABLE FEATURE CONSOLIDATION ===
+
+=== SOURCE FILE VALIDATION ===
+         modality             source_file  rows  columns  unique_ids  missing_ids  unexpected_ids  reference_available  expected_available unexpected_columns
+            sleep sleep_summary_final.csv  2280        5        2280            0               0                 1973                1973                   
+            steps        step_summary.csv  2280        5        2280            0               0                 1964                1964                   
+       heart_rate          hr_summary.csv  2280       11        2280            0               0                 1972                1972                   
+ respiratory_rate          rr_summary.csv  2280       11        2280            0               0                 1958                1958                   
+oxygen_saturation        spo2_summary.csv  2280        7        2280            0               0                 1503                1503                   
+           stress      stress_summary.csv  2280       11        2280            0               0                 1958                1958                   
+
+=== DATASET STRUCTURE ===
+Original summary: (2280, 36)
+Corrected summary: (2280, 30)
+QC summary: (2280, 15)
+Candidate summary: (2280, 2)
+Primary features: 29
+QC variables: 14
+Additional candidates: 1
+
+=== FEATURE REGISTRY ===
+                                  feature          modality       role             source_file  present_in_original
+              wear_sleep_mean_nightly_min             sleep    primary sleep_summary_final.csv                 True
+                wear_sleep_sd_nightly_min             sleep    primary sleep_summary_final.csv                 True
+                     wear_sleep_total_min             sleep         qc sleep_summary_final.csv                 True
+                wear_sleep_n_valid_nights             sleep         qc sleep_summary_final.csv                False
+                    wear_steps_mean_daily             steps    primary        step_summary.csv                 True
+                         wear_total_steps             steps         qc        step_summary.csv                 True
+                  wear_steps_n_valid_days             steps         qc        step_summary.csv                False
+                      wear_steps_sd_daily             steps candidates        step_summary.csv                False
+                 wear_heart_rate_day_mean        heart_rate    primary          hr_summary.csv                 True
+                   wear_heart_rate_day_sd        heart_rate    primary          hr_summary.csv                 True
+               wear_heart_rate_night_mean        heart_rate    primary          hr_summary.csv                 True
+                 wear_heart_rate_night_sd        heart_rate    primary          hr_summary.csv                 True
+      wear_heart_rate_mean_of_daily_means        heart_rate    primary          hr_summary.csv                 True
+        wear_heart_rate_sd_of_daily_means        heart_rate    primary          hr_summary.csv                 True
+        wear_heart_rate_mean_of_daily_sds        heart_rate    primary          hr_summary.csv                 True
+                     wear_hr_n_valid_days        heart_rate         qc          hr_summary.csv                False
+            wear_hr_n_valid_daytime_dates        heart_rate         qc          hr_summary.csv                False
+          wear_hr_n_valid_nighttime_dates        heart_rate         qc          hr_summary.csv                False
+           wear_respiratory_rate_day_mean  respiratory_rate    primary          rr_summary.csv                 True
+             wear_respiratory_rate_day_sd  respiratory_rate    primary          rr_summary.csv                 True
+         wear_respiratory_rate_night_mean  respiratory_rate    primary          rr_summary.csv                 True
+           wear_respiratory_rate_night_sd  respiratory_rate    primary          rr_summary.csv                 True
+wear_respiratory_rate_mean_of_daily_means  respiratory_rate    primary          rr_summary.csv                 True
+  wear_respiratory_rate_sd_of_daily_means  respiratory_rate    primary          rr_summary.csv                 True
+  wear_respiratory_rate_mean_of_daily_sds  respiratory_rate    primary          rr_summary.csv                 True
+                     wear_rr_n_valid_days  respiratory_rate         qc          rr_summary.csv                False
+            wear_rr_n_valid_daytime_dates  respiratory_rate         qc          rr_summary.csv                False
+          wear_rr_n_valid_nighttime_dates  respiratory_rate         qc          rr_summary.csv                False
+               wear_oxygen_sat_night_mean oxygen_saturation    primary        spo2_summary.csv                 True
+                 wear_oxygen_sat_night_sd oxygen_saturation    primary        spo2_summary.csv                 True
+    wear_oxygen_sat_mean_of_nightly_means oxygen_saturation    primary        spo2_summary.csv                 True
+      wear_oxygen_sat_sd_of_nightly_means oxygen_saturation    primary        spo2_summary.csv                 True
+      wear_oxygen_sat_mean_of_nightly_sds oxygen_saturation    primary        spo2_summary.csv                 True
+                 wear_spo2_n_valid_nights oxygen_saturation         qc        spo2_summary.csv                False
+                     wear_stress_day_mean            stress    primary      stress_summary.csv                 True
+                       wear_stress_day_sd            stress    primary      stress_summary.csv                 True
+                   wear_stress_night_mean            stress    primary      stress_summary.csv                 True
+                     wear_stress_night_sd            stress    primary      stress_summary.csv                 True
+          wear_stress_mean_of_daily_means            stress    primary      stress_summary.csv                 True
+            wear_stress_sd_of_daily_means            stress    primary      stress_summary.csv                 True
+            wear_stress_mean_of_daily_sds            stress    primary      stress_summary.csv                 True
+                 wear_stress_n_valid_days            stress         qc      stress_summary.csv                False
+        wear_stress_n_valid_daytime_dates            stress         qc      stress_summary.csv                False
+      wear_stress_n_valid_nighttime_dates            stress         qc      stress_summary.csv                False
+
+=== REMOVED ORIGINAL FEATURES ===
+                       feature                                       reason
+  wear_calories_day_mean_daily     Unresolved calorie measurement semantics
+wear_calories_night_mean_daily     Unresolved calorie measurement semantics
+      wear_calories_mean_daily     Unresolved calorie measurement semantics
+              wear_total_steps Recording duration dependent; retained as QC
+              wear_n_wear_days     Original recording availability variable
+          wear_sleep_total_min Recording duration dependent; retained as QC
+
+=== ADDED PRIMARY FEATURES ===
+[]
+
+=== PRIMARY FEATURE DISTRIBUTIONS ===
+                                  feature  count     mean      std      min       1%       5%      25%      50%       75%       95%       99%       max
+              wear_sleep_mean_nightly_min 1973.0  349.323   70.181   60.250  176.916  230.758  302.500  351.000   396.909   459.682   515.730   582.667
+                wear_sleep_sd_nightly_min 1973.0   94.673   36.554    4.573   31.916   45.238   68.837   89.184   115.032   162.500   205.052   301.225
+                    wear_steps_mean_daily 1964.0 9720.019 4504.013 1170.900 2346.405 4121.757 6662.977 8940.950 11824.727 18323.914 25199.777 32783.593
+                 wear_heart_rate_day_mean 1971.0   81.150    9.120   53.102   62.248   66.995   74.764   80.749    87.012    96.992   103.343   116.349
+                   wear_heart_rate_day_sd 1971.0   12.322    2.442    4.637    7.462    8.811   10.656   12.109    13.664    16.442    19.769    25.154
+               wear_heart_rate_night_mean 1940.0   71.085   10.100   43.786   50.072   56.202   63.961   70.134    77.506    89.165    96.671   112.715
+                 wear_heart_rate_night_sd 1940.0    9.019    2.555    2.827    4.697    5.656    7.230    8.658    10.359    13.470    17.175    29.216
+      wear_heart_rate_mean_of_daily_means 1972.0   78.077    9.083   50.289   59.548   64.154   71.693   77.411    83.951    93.799   100.899   115.915
+        wear_heart_rate_sd_of_daily_means 1972.0    3.837    1.764    0.393    1.138    1.714    2.698    3.546     4.621     6.821     9.461    25.134
+        wear_heart_rate_mean_of_daily_sds 1972.0   11.700    2.263    4.182    6.960    8.166   10.137   11.632    13.099    15.663    17.679    20.705
+           wear_respiratory_rate_day_mean 1957.0   14.593    0.738   12.292   13.363   13.722   14.117   14.444    14.900    16.008    17.222    18.795
+             wear_respiratory_rate_day_sd 1957.0    1.704    0.589    0.753    0.880    0.997    1.261    1.578     2.021     2.824     3.510     4.410
+         wear_respiratory_rate_night_mean 1923.0   15.058    1.624   11.626   12.270   12.878   13.911   14.794    15.949    18.121    19.936    22.306
+           wear_respiratory_rate_night_sd 1923.0    1.805    0.646    0.754    0.903    1.074    1.350    1.659     2.074     3.046     3.945     6.022
+wear_respiratory_rate_mean_of_daily_means 1958.0   14.786    0.995   12.596   13.022   13.473   14.101   14.614    15.290    16.648    17.828    19.996
+  wear_respiratory_rate_sd_of_daily_means 1958.0    0.422    0.241    0.070    0.120    0.165    0.258    0.367     0.516     0.877     1.252     2.245
+  wear_respiratory_rate_mean_of_daily_sds 1958.0    1.787    0.608    0.824    0.967    1.084    1.347    1.640     2.084     2.988     3.845     4.452
+               wear_oxygen_sat_night_mean 1503.0   91.351    1.829   82.291   86.585   88.290   90.146   91.484    92.583    94.166    95.253    96.612
+                 wear_oxygen_sat_night_sd 1503.0    3.554    0.808    1.189    1.893    2.281    3.006    3.517     4.052     4.982     5.753     6.734
+    wear_oxygen_sat_mean_of_nightly_means 1503.0   91.343    1.822   82.433   86.665   88.268   90.132   91.479    92.585    94.157    95.255    96.630
+      wear_oxygen_sat_sd_of_nightly_means 1503.0    1.480    0.601    0.136    0.480    0.674    1.066    1.400     1.778     2.549     3.496     4.509
+      wear_oxygen_sat_mean_of_nightly_sds 1503.0    3.172    0.721    1.041    1.636    2.023    2.685    3.144     3.635     4.396     5.017     5.874
+                     wear_stress_day_mean 1957.0   59.118   17.194   12.758   19.436   29.560   46.657   59.715    72.517    85.886    92.108    96.396
+                       wear_stress_day_sd 1957.0   20.131    5.847    2.117    5.052    8.681   16.597   20.988    24.544    28.059    30.480    44.685
+                   wear_stress_night_mean 1925.0   41.459   21.825    4.034    7.183   11.717   22.139   39.958    57.771    80.598    90.696    97.565
+                     wear_stress_night_sd 1925.0   17.276    5.253    1.699    4.577    8.200   13.977   17.477    20.477    25.864    29.547    46.481
+          wear_stress_mean_of_daily_means 1958.0   52.199   18.477   10.000   15.467   23.105   37.934   51.640    66.256    82.811    91.028    97.396
+            wear_stress_sd_of_daily_means 1958.0    7.402    3.420    0.706    1.646    2.730    5.094    6.924     9.212    13.570    17.219    43.696
+            wear_stress_mean_of_daily_sds 1958.0   19.914    5.557    1.218    4.411    8.791   16.821   20.706    23.939    27.405    30.124    34.093
+
+=== FEATURE MISSINGNESS ===
+                                  feature  available  missing  missing_pct          modality
+               wear_oxygen_sat_night_mean       1503      777       34.079 oxygen_saturation
+                 wear_oxygen_sat_night_sd       1503      777       34.079 oxygen_saturation
+    wear_oxygen_sat_mean_of_nightly_means       1503      777       34.079 oxygen_saturation
+      wear_oxygen_sat_sd_of_nightly_means       1503      777       34.079 oxygen_saturation
+      wear_oxygen_sat_mean_of_nightly_sds       1503      777       34.079 oxygen_saturation
+         wear_respiratory_rate_night_mean       1923      357       15.658  respiratory_rate
+           wear_respiratory_rate_night_sd       1923      357       15.658  respiratory_rate
+                   wear_stress_night_mean       1925      355       15.570            stress
+                     wear_stress_night_sd       1925      355       15.570            stress
+               wear_heart_rate_night_mean       1940      340       14.912        heart_rate
+                 wear_heart_rate_night_sd       1940      340       14.912        heart_rate
+           wear_respiratory_rate_day_mean       1957      323       14.167  respiratory_rate
+             wear_respiratory_rate_day_sd       1957      323       14.167  respiratory_rate
+                     wear_stress_day_mean       1957      323       14.167            stress
+                       wear_stress_day_sd       1957      323       14.167            stress
+wear_respiratory_rate_mean_of_daily_means       1958      322       14.123  respiratory_rate
+  wear_respiratory_rate_sd_of_daily_means       1958      322       14.123  respiratory_rate
+  wear_respiratory_rate_mean_of_daily_sds       1958      322       14.123  respiratory_rate
+          wear_stress_mean_of_daily_means       1958      322       14.123            stress
+            wear_stress_sd_of_daily_means       1958      322       14.123            stress
+            wear_stress_mean_of_daily_sds       1958      322       14.123            stress
+                    wear_steps_mean_daily       1964      316       13.860             steps
+                 wear_heart_rate_day_mean       1971      309       13.553        heart_rate
+                   wear_heart_rate_day_sd       1971      309       13.553        heart_rate
+      wear_heart_rate_mean_of_daily_means       1972      308       13.509        heart_rate
+        wear_heart_rate_sd_of_daily_means       1972      308       13.509        heart_rate
+        wear_heart_rate_mean_of_daily_sds       1972      308       13.509        heart_rate
+              wear_sleep_mean_nightly_min       1973      307       13.465             sleep
+                wear_sleep_sd_nightly_min       1973      307       13.465             sleep
+
+=== MODALITY COVERAGE ===
+         modality  n_features  any_feature_available  all_features_available  reference_available  no_features_available  mean_feature_missing_pct
+            sleep           2                   1973                    1973                 1973                    307                    13.465
+            steps           1                   1964                    1964                 1964                    316                    13.860
+       heart_rate           7                   1972                    1940                 1972                    308                    13.922
+ respiratory_rate           7                   1958                    1923                 1958                    322                    14.574
+oxygen_saturation           5                   1503                    1503                 1503                    777                    34.079
+           stress           7                   1958                    1924                 1958                    322                    14.549
+
+=== PARTICIPANT MODALITY AVAILABILITY ===
+ n_modalities_available  participants  percentage
+                      0           248      10.877
+                      1            62       2.719
+                      2             3       0.132
+                      3             8       0.351
+                      4            42       1.842
+                      5           434      19.035
+                      6          1483      65.044
+
+=== OVERALL PARTICIPANT COVERAGE ===
+Participants with at least one wearable feature: 2032
+Participants without any wearable features: 248
+Participants with all six modalities available: 1483
+Participants with all six modalities complete: 1479
+Participants with all 29 features complete: 1479
+
+=== NUMBER OF AVAILABLE FEATURES ===
+count    2280.000
+mean       23.875
+std         9.654
+min         0.000
+1%          0.000
+5%          0.000
+25%        24.000
+50%        29.000
+75%        29.000
+95%        29.000
+99%        29.000
+max        29.000
+
+=== MOST COMMON AVAILABILITY PATTERNS ===
+                                                      available_modalities  participants  percentage
+sleep + steps + heart_rate + respiratory_rate + oxygen_saturation + stress          1483      65.044
+                    sleep + steps + heart_rate + respiratory_rate + stress           427      18.728
+                                                    No wearable modalities           248      10.877
+                                                                     sleep            53       2.325
+                            steps + heart_rate + respiratory_rate + stress            32       1.404
+        steps + heart_rate + respiratory_rate + oxygen_saturation + stress             7       0.307
+                                                         oxygen_saturation             6       0.263
+                                       sleep + steps + heart_rate + stress             4       0.175
+                                    steps + heart_rate + oxygen_saturation             4       0.175
+                                                                heart_rate             3       0.132
+                                                        steps + heart_rate             2       0.088
+                            sleep + heart_rate + respiratory_rate + stress             2       0.088
+                                    heart_rate + respiratory_rate + stress             2       0.088
+                 steps + heart_rate + respiratory_rate + oxygen_saturation             2       0.088
+                             sleep + steps + heart_rate + respiratory_rate             2       0.088
+                                               steps + heart_rate + stress             1       0.044
+                                     sleep + heart_rate + respiratory_rate             1       0.044
+                                                 sleep + oxygen_saturation             1       0.044
+
+=== PAIRWISE MODALITY OVERLAP ===
+                   sleep  steps  heart_rate  respiratory_rate  oxygen_saturation  stress
+sleep               1973   1916        1919              1915               1484    1916
+steps               1916   1964        1964              1953               1496    1954
+heart_rate          1919   1964        1972              1958               1496    1958
+respiratory_rate    1915   1953        1958              1958               1492    1953
+oxygen_saturation   1484   1496        1496              1492               1503    1490
+stress              1916   1954        1958              1953               1490    1958
+
+=== CONSTANT FEATURE DIAGNOSTICS ===
+                                  feature  available  unique_values  constant  most_common_value_pct
+              wear_sleep_mean_nightly_min       1973           1778     False                  0.203
+                wear_sleep_sd_nightly_min       1973           1970     False                  0.101
+                    wear_steps_mean_daily       1964           1953     False                  0.153
+                 wear_heart_rate_day_mean       1971           1966     False                  0.152
+                   wear_heart_rate_day_sd       1971           1966     False                  0.152
+               wear_heart_rate_night_mean       1940           1935     False                  0.155
+                 wear_heart_rate_night_sd       1940           1935     False                  0.155
+      wear_heart_rate_mean_of_daily_means       1972           1967     False                  0.152
+        wear_heart_rate_sd_of_daily_means       1972           1967     False                  0.152
+        wear_heart_rate_mean_of_daily_sds       1972           1967     False                  0.152
+           wear_respiratory_rate_day_mean       1957           1952     False                  0.153
+             wear_respiratory_rate_day_sd       1957           1952     False                  0.153
+         wear_respiratory_rate_night_mean       1923           1918     False                  0.156
+           wear_respiratory_rate_night_sd       1923           1918     False                  0.156
+wear_respiratory_rate_mean_of_daily_means       1958           1953     False                  0.153
+  wear_respiratory_rate_sd_of_daily_means       1958           1953     False                  0.153
+  wear_respiratory_rate_mean_of_daily_sds       1958           1953     False                  0.153
+               wear_oxygen_sat_night_mean       1503           1490     False                  0.599
+                 wear_oxygen_sat_night_sd       1503           1490     False                  0.599
+    wear_oxygen_sat_mean_of_nightly_means       1503           1490     False                  0.599
+      wear_oxygen_sat_sd_of_nightly_means       1503           1490     False                  0.599
+      wear_oxygen_sat_mean_of_nightly_sds       1503           1490     False                  0.599
+                     wear_stress_day_mean       1957           1952     False                  0.153
+                       wear_stress_day_sd       1957           1952     False                  0.153
+                   wear_stress_night_mean       1925           1920     False                  0.156
+                     wear_stress_night_sd       1925           1920     False                  0.156
+          wear_stress_mean_of_daily_means       1958           1953     False                  0.153
+            wear_stress_sd_of_daily_means       1958           1953     False                  0.153
+            wear_stress_mean_of_daily_sds       1958           1953     False                  0.153
+
+=== HIGHLY CORRELATED FEATURE PAIRS ===
+Absolute Pearson or Spearman threshold: 0.9
+Number of highly correlated pairs: 7
+                       feature_1                                 feature_2        modality_1        modality_2  same_modality  paired_participants  pearson_r  abs_pearson_r  spearman_r  abs_spearman_r
+      wear_oxygen_sat_night_mean     wear_oxygen_sat_mean_of_nightly_means oxygen_saturation oxygen_saturation           True                 1503     0.9988         0.9988      0.9985          0.9985
+        wear_heart_rate_day_mean       wear_heart_rate_mean_of_daily_means        heart_rate        heart_rate           True                 1971     0.9805         0.9805      0.9783          0.9783
+            wear_stress_day_mean           wear_stress_mean_of_daily_means            stress            stress           True                 1957     0.9623         0.9623      0.9628          0.9628
+        wear_oxygen_sat_night_sd       wear_oxygen_sat_mean_of_nightly_sds oxygen_saturation oxygen_saturation           True                 1503     0.9580         0.9580      0.9614          0.9614
+          wear_stress_night_mean           wear_stress_mean_of_daily_means            stress            stress           True                 1925     0.9472         0.9472      0.9471          0.9471
+wear_respiratory_rate_night_mean wear_respiratory_rate_mean_of_daily_means  respiratory_rate  respiratory_rate           True                 1923     0.9372         0.9372      0.9451          0.9451
+      wear_heart_rate_night_mean       wear_heart_rate_mean_of_daily_means        heart_rate        heart_rate           True                 1940     0.9210         0.9210      0.9099          0.9099
+
+=== TOP 25 CROSS-MODALITY CORRELATIONS ===
+                          feature_1                           feature_2 modality_1 modality_2  same_modality  paired_participants  pearson_r  abs_pearson_r  spearman_r  abs_spearman_r
+         wear_heart_rate_night_mean              wear_stress_night_mean heart_rate     stress          False                 1925     0.8739         0.8739      0.8730          0.8730
+wear_heart_rate_mean_of_daily_means     wear_stress_mean_of_daily_means heart_rate     stress          False                 1958     0.8532         0.8532      0.8483          0.8483
+           wear_heart_rate_day_mean                wear_stress_day_mean heart_rate     stress          False                 1957     0.8473         0.8473      0.8465          0.8465
+wear_heart_rate_mean_of_daily_means                wear_stress_day_mean heart_rate     stress          False                 1957     0.8346         0.8346      0.8349          0.8349
+         wear_heart_rate_night_mean     wear_stress_mean_of_daily_means heart_rate     stress          False                 1929     0.8242         0.8242      0.8156          0.8156
+           wear_heart_rate_day_mean     wear_stress_mean_of_daily_means heart_rate     stress          False                 1958     0.8191         0.8191      0.8110          0.8110
+wear_heart_rate_mean_of_daily_means              wear_stress_night_mean heart_rate     stress          False                 1925     0.8020         0.8020      0.7924          0.7924
+           wear_heart_rate_day_mean              wear_stress_night_mean heart_rate     stress          False                 1925     0.7258         0.7258      0.7110          0.7110
+         wear_heart_rate_night_mean                wear_stress_day_mean heart_rate     stress          False                 1928     0.7178         0.7178      0.7104          0.7104
+              wear_steps_mean_daily            wear_heart_rate_day_mean      steps heart_rate          False                 1964     0.7142         0.7142      0.6684          0.6684
+              wear_steps_mean_daily wear_heart_rate_mean_of_daily_means      steps heart_rate          False                 1964     0.6805         0.6805      0.6189          0.6189
+         wear_heart_rate_night_mean       wear_stress_mean_of_daily_sds heart_rate     stress          False                 1929    -0.6224         0.6224     -0.5609          0.5609
+wear_heart_rate_mean_of_daily_means                  wear_stress_day_sd heart_rate     stress          False                 1957    -0.6022         0.6022     -0.5718          0.5718
+         wear_heart_rate_night_mean                  wear_stress_day_sd heart_rate     stress          False                 1928    -0.5840         0.5840     -0.5481          0.5481
+  wear_heart_rate_sd_of_daily_means       wear_stress_sd_of_daily_means heart_rate     stress          False                 1958     0.5811         0.5811      0.4949          0.4949
+           wear_heart_rate_day_mean                  wear_stress_day_sd heart_rate     stress          False                 1957    -0.5749         0.5749     -0.5464          0.5464
+           wear_heart_rate_night_sd                wear_stress_night_sd heart_rate     stress          False                 1925     0.5455         0.5455      0.5452          0.5452
+              wear_steps_mean_daily          wear_heart_rate_night_mean      steps heart_rate          False                 1937     0.5410         0.5410      0.4544          0.4544
+  wear_heart_rate_mean_of_daily_sds       wear_stress_mean_of_daily_sds heart_rate     stress          False                 1958     0.5209         0.5209      0.5448          0.5448
+              wear_steps_mean_daily                wear_stress_day_mean      steps     stress          False                 1953     0.5182         0.5182      0.5001          0.5001
+wear_heart_rate_mean_of_daily_means       wear_stress_mean_of_daily_sds heart_rate     stress          False                 1958    -0.5106         0.5106     -0.4361          0.4361
+              wear_steps_mean_daily     wear_stress_mean_of_daily_means      steps     stress          False                 1954     0.4853         0.4853      0.4391          0.4391
+              wear_steps_mean_daily              wear_stress_night_mean      steps     stress          False                 1924     0.4349         0.4349      0.3652          0.3652
+           wear_heart_rate_day_mean       wear_stress_mean_of_daily_sds heart_rate     stress          False                 1958    -0.4242         0.4242     -0.3462          0.3462
+             wear_heart_rate_day_sd                  wear_stress_day_sd heart_rate     stress          False                 1957     0.3988         0.3988      0.3977          0.3977
+
+=== ADDITIONAL STEP VARIABILITY FEATURE ===
+                      count      mean      std      min       1%        5%       25%       50%       75%       95%        99%        max
+wear_steps_sd_daily  1964.0  5002.751  2649.75  492.024  958.633  1650.422  3094.624  4527.592  6401.709  9801.057  13965.961  20923.347
+
+Candidate feature correlations:
+          candidate                           primary_feature  paired_participants  pearson_r  spearman_r  abs_pearson_r
+wear_steps_sd_daily                     wear_steps_mean_daily                 1964     0.7093      0.7036         0.7093
+wear_steps_sd_daily                  wear_heart_rate_day_mean                 1964     0.5709      0.5481         0.5709
+wear_steps_sd_daily       wear_heart_rate_mean_of_daily_means                 1964     0.5214      0.4911         0.5214
+wear_steps_sd_daily                      wear_stress_day_mean                 1953     0.4106      0.4000         0.4106
+wear_steps_sd_daily                wear_heart_rate_night_mean                 1937     0.3668      0.3247         0.3668
+wear_steps_sd_daily           wear_stress_mean_of_daily_means                 1954     0.3638      0.3385         0.3638
+wear_steps_sd_daily         wear_heart_rate_sd_of_daily_means                 1964     0.3635      0.3807         0.3635
+wear_steps_sd_daily         wear_heart_rate_mean_of_daily_sds                 1964     0.2966      0.3297         0.2966
+wear_steps_sd_daily                    wear_heart_rate_day_sd                 1964     0.2950      0.3417         0.2950
+wear_steps_sd_daily                    wear_stress_night_mean                 1924     0.2946      0.2549         0.2946
+wear_steps_sd_daily                        wear_stress_day_sd                 1953    -0.2243     -0.1710         0.2243
+wear_steps_sd_daily                  wear_heart_rate_night_sd                 1937     0.2158      0.2184         0.2158
+wear_steps_sd_daily             wear_stress_mean_of_daily_sds                 1954    -0.1389     -0.0556         0.1389
+wear_steps_sd_daily               wear_sleep_mean_nightly_min                 1916    -0.1145     -0.0761         0.1145
+wear_steps_sd_daily   wear_respiratory_rate_sd_of_daily_means                 1953     0.0797      0.0384         0.0797
+wear_steps_sd_daily          wear_respiratory_rate_night_mean                 1922     0.0694      0.0315         0.0694
+wear_steps_sd_daily       wear_oxygen_sat_sd_of_nightly_means                 1496    -0.0516     -0.0468         0.0516
+wear_steps_sd_daily            wear_respiratory_rate_night_sd                 1922     0.0466     -0.0090         0.0466
+wear_steps_sd_daily            wear_respiratory_rate_day_mean                 1953    -0.0428     -0.0364         0.0428
+wear_steps_sd_daily   wear_respiratory_rate_mean_of_daily_sds                 1953     0.0376     -0.0041         0.0376
+wear_steps_sd_daily wear_respiratory_rate_mean_of_daily_means                 1953     0.0261      0.0091         0.0261
+wear_steps_sd_daily                  wear_oxygen_sat_night_sd                 1496    -0.0240     -0.0145         0.0240
+wear_steps_sd_daily                      wear_stress_night_sd                 1924    -0.0198      0.0184         0.0198
+wear_steps_sd_daily                 wear_sleep_sd_nightly_min                 1916     0.0167     -0.0211         0.0167
+wear_steps_sd_daily     wear_oxygen_sat_mean_of_nightly_means                 1496    -0.0090      0.0069         0.0090
+wear_steps_sd_daily       wear_oxygen_sat_mean_of_nightly_sds                 1496    -0.0083     -0.0005         0.0083
+wear_steps_sd_daily                wear_oxygen_sat_night_mean                 1496    -0.0082      0.0072         0.0082
+wear_steps_sd_daily             wear_stress_sd_of_daily_means                 1954     0.0073      0.0095         0.0073
+wear_steps_sd_daily              wear_respiratory_rate_day_sd                 1953    -0.0060     -0.0227         0.0060
+
+=== ORIGINAL VS CORRECTED FEATURES ===
+                                  feature          modality  original_available  corrected_available  lost_availability  gained_availability  paired_participants  original_paired_mean  corrected_paired_mean  mean_difference  mean_absolute_difference  correlation
+              wear_sleep_mean_nightly_min             sleep                2109                 1973                136                    0                 1973              497.0743               349.3229        -147.7515                  147.8371       0.2442
+                wear_sleep_sd_nightly_min             sleep                2002                 1973                 29                    0                 1973              416.7621                94.6732        -322.0889                  323.2710       0.0022
+                    wear_steps_mean_daily             steps                1993                 1964                 29                    0                 1964             9294.8582              9720.0186         425.1604                  667.0471       0.9823
+                 wear_heart_rate_day_mean        heart_rate                1998                 1971                 27                    0                 1971               81.1191                81.1500           0.0308                    0.0821       0.9997
+                   wear_heart_rate_day_sd        heart_rate                1994                 1971                 23                    0                 1971               12.3308                12.3223          -0.0085                    0.0386       0.9988
+               wear_heart_rate_night_mean        heart_rate                1988                 1940                 48                    0                 1940               71.1948                71.0852          -0.1096                    0.2479       0.9992
+                 wear_heart_rate_night_sd        heart_rate                1987                 1940                 47                    0                 1940                9.1040                 9.0187          -0.0852                    0.1906       0.9847
+      wear_heart_rate_mean_of_daily_means        heart_rate                1999                 1972                 27                    0                 1972               77.4053                78.0765           0.6713                    0.9208       0.9889
+        wear_heart_rate_sd_of_daily_means        heart_rate                1989                 1972                 17                    0                 1972                4.9252                 3.8370          -1.0882                    1.1371       0.6912
+        wear_heart_rate_mean_of_daily_sds        heart_rate                1994                 1972                 22                    0                 1972               11.3224                11.7004           0.3780                    0.4048       0.9722
+           wear_respiratory_rate_day_mean  respiratory_rate                1994                 1957                 37                    0                 1957               14.5945                14.5929          -0.0016                    0.0104       0.9995
+             wear_respiratory_rate_day_sd  respiratory_rate                1991                 1957                 34                    0                 1957                1.7112                 1.7044          -0.0068                    0.0120       0.9989
+         wear_respiratory_rate_night_mean  respiratory_rate                1981                 1923                 58                    0                 1923               15.0610                15.0577          -0.0033                    0.0342       0.9994
+           wear_respiratory_rate_night_sd  respiratory_rate                1981                 1923                 58                    0                 1923                1.8136                 1.8048          -0.0088                    0.0265       0.9971
+wear_respiratory_rate_mean_of_daily_means  respiratory_rate                1995                 1958                 37                    0                 1958               14.8523                14.7862          -0.0661                    0.1523       0.9625
+  wear_respiratory_rate_sd_of_daily_means  respiratory_rate                1985                 1958                 27                    0                 1958                0.7103                 0.4218          -0.2884                    0.2934       0.4211
+  wear_respiratory_rate_mean_of_daily_sds  respiratory_rate                1992                 1958                 34                    0                 1958                1.7609                 1.7870           0.0261                    0.0540       0.9892
+               wear_oxygen_sat_night_mean oxygen_saturation                1608                 1503                105                    0                 1503               91.3704                91.3512          -0.0193                    0.0944       0.9938
+                 wear_oxygen_sat_night_sd oxygen_saturation                1599                 1503                 96                    0                 1503                3.5741                 3.5536          -0.0205                    0.0591       0.9835
+    wear_oxygen_sat_mean_of_nightly_means oxygen_saturation                1608                 1503                105                    0                 1503               91.3931                91.3433          -0.0498                    0.1781       0.9802
+      wear_oxygen_sat_sd_of_nightly_means oxygen_saturation                1593                 1503                 90                    0                 1503                1.5568                 1.4795          -0.0773                    0.1513       0.8535
+      wear_oxygen_sat_mean_of_nightly_sds oxygen_saturation                1599                 1503                 96                    0                 1503                3.1352                 3.1723           0.0372                    0.0996       0.9585
+                     wear_stress_day_mean            stress                1996                 1957                 39                    0                 1957               59.0795                59.1181           0.0386                    0.2090       0.9997
+                       wear_stress_day_sd            stress                1994                 1957                 37                    0                 1957               20.1937                20.1311          -0.0626                    0.1135       0.9987
+                   wear_stress_night_mean            stress                1983                 1925                 58                    0                 1925               41.6407                41.4585          -0.1822                    0.4653       0.9994
+                     wear_stress_night_sd            stress                1983                 1925                 58                    0                 1925               17.3719                17.2761          -0.0958                    0.2622       0.9959
+          wear_stress_mean_of_daily_means            stress                1996                 1958                 38                    0                 1958               51.5644                52.1994           0.6351                    1.7028       0.9887
+            wear_stress_sd_of_daily_means            stress                1986                 1958                 28                    0                 1958                9.7320                 7.4022          -2.3298                    2.4240       0.6155
+            wear_stress_mean_of_daily_sds            stress                1994                 1958                 36                    0                 1958               19.4355                19.9145           0.4790                    0.6108       0.9865
+
+=== QC VARIABLE DISTRIBUTIONS ===
+                                      count       mean        std     min         1%        5%        25%      50%       75%       95%         99%       max
+wear_sleep_total_min                 1973.0   3444.405   1066.066   241.0    817.805   1586.00   2810.000   3482.0    4104.0    5016.8    5786.240   14202.0
+wear_sleep_n_valid_nights            2280.0      8.580      3.869     0.0      0.000      0.00      7.000     10.0      11.0      12.0      15.210      39.0
+wear_total_steps                     1964.0  98870.358  48942.030  8937.0  20849.820  38816.25  66323.598  89988.5  121271.0  191007.3  272104.167  440184.0
+wear_steps_n_valid_days              2280.0      8.825      3.984     0.0      0.000      0.00      9.000     10.0      11.0      12.0      16.000      39.0
+wear_hr_n_valid_days                 2280.0      9.469      4.192     0.0      0.000      0.00      9.750     11.0      12.0      13.0      16.000      40.0
+wear_hr_n_valid_daytime_dates        2280.0      9.300      4.129     0.0      0.000      0.00      9.000     11.0      11.0      13.0      16.000      40.0
+wear_hr_n_valid_nighttime_dates      2280.0      8.381      3.970     0.0      0.000      0.00      8.000     10.0      11.0      12.0      15.000      39.0
+wear_rr_n_valid_days                 2280.0      9.411      4.253     0.0      0.000      0.00      9.000     11.0      12.0      13.0      16.000      41.0
+wear_rr_n_valid_daytime_dates        2280.0      9.217      4.181     0.0      0.000      0.00      9.000     11.0      11.0      12.0      16.000      40.0
+wear_rr_n_valid_nighttime_dates      2280.0      8.329      4.019     0.0      0.000      0.00      8.000     10.0      11.0      12.0      15.000      40.0
+wear_spo2_n_valid_nights             2280.0      5.880      4.576     0.0      0.000      0.00      0.000      7.5      10.0      11.0      12.000      28.0
+wear_stress_n_valid_days             2280.0      9.382      4.237     0.0      0.000      0.00      9.000     11.0      12.0      13.0      16.210      41.0
+wear_stress_n_valid_daytime_dates    2280.0      9.153      4.161     0.0      0.000      0.00      9.000     11.0      11.0      12.0      16.000      40.0
+wear_stress_n_valid_nighttime_dates  2280.0      8.314      4.010     0.0      0.000      0.00      8.000     10.0      11.0      12.0      15.000      40.0
+
+=== GENERATED FILES ===
+wear_summary_corrected.csv (2280, 30)
+wear_summary_qc.csv (2280, 15)
+wear_summary_candidates.csv (2280, 2)
+wear_feature_registry.csv (44, 5)
+wear_source_validation.csv (6, 10)
+wear_feature_missingness.csv (29, 5)
+wear_modality_availability.csv (2280, 25)
+wear_modality_coverage.csv (6, 7)
+wear_modality_count_distribution.csv (7, 3)
+wear_missingness_patterns.csv (18, 3)
+wear_modality_overlap.csv (6, 7)
+wear_feature_distributions.csv (29, 13)
+wear_constant_diagnostic.csv (29, 5)
+wear_correlation_pairs.csv (406, 10)
+wear_high_correlations.csv (7, 10)
+wear_candidate_correlations.csv (29, 6)
+wear_original_comparison.csv (29, 12)
+wear_removed_features.csv (6, 2)
+wear_pearson_correlation.csv (29, 29)
+wear_spearman_correlation.csv (29, 29)
+wear_pairwise_sample_sizes.csv (29, 29)
+
+=== FINAL VALIDATION ===
+Total participants: 2280
+Unique participants: 2280
+All source participant IDs matched.
+All source feature values preserved exactly.
+All structural assertions passed.
+No imputation performed.
+No participants removed.
+No redundancy-based feature removal performed.
+Original wearable summary hash unchanged.
+Merged multimodal dataset not modified.

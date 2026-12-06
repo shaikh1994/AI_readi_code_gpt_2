@@ -1,0 +1,213 @@
+feature,field_id,mapping_rows,form,field_type,mapping_status
+"cestl, CESD-10 Score",cestl,1,cesd10_survey,calc,matched
+"cl_maristat, Marital Status",cl_maristat,9,demographics_survey,radio,matched
+"cm_act, Have you taken acetaminophen medicines, s",cm_act,8,meds_assessment,radio,matched
+"cm_ant, Have you taken antihistamines, such as co",cm_ant,8,meds_assessment,radio,matched
+"cm_asp, Have you taken aspirin in the past 2 week",cm_asp,8,meds_assessment,radio,matched
+"cm_dcg, Have you taken decongestants, such as col",cm_dcg,8,meds_assessment,radio,matched
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",cm_ibp,8,meds_assessment,radio,matched
+"cm_slp, Have you taken sleeping pills in the past",cm_slp,8,meds_assessment,radio,matched
+"diet1, How many times a week did you eat fast foo",diet1,5,dietary_survey,radio,matched
+"diet2, How many servings of fruit did you eat eac",diet2,5,dietary_survey,radio,matched
+"diet3, How many servings of vegetables did you ea",diet3,5,dietary_survey,radio,matched
+"diet4, How many regular sodas or glasses of sweet",diet4,5,dietary_survey,radio,matched
+"diet5, How many times a week did you eat beans (l",diet5,5,dietary_survey,radio,matched
+"diet6, How many times a week did you eat regular ",diet6,5,dietary_survey,radio,matched
+"diet7, How many times a week did you eat desserts",diet7,5,dietary_survey,radio,matched
+"diet8, How much margarine, butter, or meat fat do",diet8,5,dietary_survey,radio,matched
+"diet9, How many servings of fruit juice did you d",diet9,5,dietary_survey,radio,matched
+"dietscore, Diet score",dietscore,1,dietary_survey,calc,matched
+"dmlact, What would you consider your typical acti",dmlact,5,diabetes_survey,radio,matched
+"dmledu, How often would you say that you engage i",dmledu,5,diabetes_survey,radio,matched
+"dmlfeet, How often do you inspect your feet?",dmlfeet,5,diabetes_survey,radio,matched
+"dmlfrveg, In a typical day, how many servings of ",dmlfrveg,5,diabetes_survey,radio,matched
+"dmlgrain, In a typical day, how often do you cons",dmlgrain,5,diabetes_survey,radio,matched
+"dmlhex, How often would you say that you engage i",dmlhex,5,diabetes_survey,radio,matched
+"dmlmd, Which of the following options best descri",dmlmd,5,diabetes_survey,radio,matched
+"dmlpor, When reflecting on your typical eating ha",dmlpor,5,diabetes_survey,radio,matched
+"dmlsugar, When reflecting on your typical eating ",dmlsugar,5,diabetes_survey,radio,matched
+"dmlvex, In a typical week, how often do you engag",dmlvex,5,diabetes_survey,radio,matched
+"dri1, In an average week, how many days per week ",dri1,1,driving_record,text,matched
+"dri2, About how many miles did you personally dri",dri2,7,driving_record,radio,matched
+"eos_ds, Did the subject complete the study?",eos_ds,1,disposition,yesno,matched
+"fh_dm2pt, Were either of your parents diagnosed w",fh_dm2pt,5,health_survey,radio,matched
+"fh_dm2sb, Has a sibling been diagnosed with Type ",fh_dm2sb,5,health_survey,radio,matched
+"food_insecurity_change_diet_frequency, How often ",food_insecurity_change_diet_frequency,6,px_food_insecurity_survey,radio,matched
+"mhoccur_ad, Dementia (Examples: Alzheimer's Disea",mhoccur_ad,5,health_survey,radio,matched
+"mhoccur_amd, Age-related macular degeneration (AM",mhoccur_amd,5,health_survey,radio,matched
+"mhoccur_ca, Cancer (any type)",mhoccur_ca,5,health_survey,radio,matched
+"mhoccur_circ, Circulation problems (Examples: art",mhoccur_circ,5,health_survey,radio,matched
+"mhoccur_clsh, High blood cholesterol",mhoccur_clsh,5,health_survey,radio,matched
+"mhoccur_cns, Other neurological conditions",mhoccur_cns,5,health_survey,radio,matched
+"mhoccur_cogn, Mild cognitive impairment (known as",mhoccur_cogn,5,health_survey,radio,matched
+"mhoccur_crt, Cataracts (in one or both eyes)",mhoccur_crt,5,health_survey,radio,matched
+"mhoccur_cvdot, Other heart issues (Examples: pace",mhoccur_cvdot,5,health_survey,radio,matched
+"mhoccur_ded, Dry eye (in one or both eyes)",mhoccur_ded,5,health_survey,radio,matched
+"mhoccur_ear, Hearing impairment",mhoccur_ear,5,health_survey,radio,matched
+"mhoccur_fall, Have you fallen in the last 12 mont",mhoccur_fall,4,health_survey,radio,matched
+"mhoccur_fallot, If so, how many times in the last",mhoccur_fallot,1,health_survey,text,matched
+"mhoccur_gi, Digestive problems (Examples: stomach",mhoccur_gi,5,health_survey,radio,matched
+"mhoccur_glc, Glaucoma (in one or both eyes)",mhoccur_glc,5,health_survey,radio,matched
+"mhoccur_hbp, High blood pressure",mhoccur_hbp,5,health_survey,radio,matched
+"mhoccur_lbp, Low blood pressure",mhoccur_lbp,5,health_survey,radio,matched
+"mhoccur_mi, Heart attack",mhoccur_mi,5,health_survey,radio,matched
+"mhoccur_ms, Multiple sclerosis",mhoccur_ms,5,health_survey,radio,matched
+"mhoccur_oa, Osteoporosis",mhoccur_oa,5,health_survey,radio,matched
+"mhoccur_obs, Obesity",mhoccur_obs,5,health_survey,radio,matched
+"mhoccur_pd, Parkinson's disease",mhoccur_pd,5,health_survey,radio,matched
+"mhoccur_pdr, Diabetic retinopathy (in one or both",mhoccur_pdr,5,health_survey,radio,matched
+"mhoccur_plm, Chronic pulmonary (lung) problems (E",mhoccur_plm,5,health_survey,radio,matched
+"mhoccur_ra, Arthritis (joint pain)",mhoccur_ra,5,health_survey,radio,matched
+"mhoccur_rnl, Kidney problems",mhoccur_rnl,5,health_survey,radio,matched
+"mhoccur_rvo, Retinal vascular occlusion (""stroke ",mhoccur_rvo,5,health_survey,radio,matched
+"mhoccur_strk, Stroke",mhoccur_strk,5,health_survey,radio,matched
+"mhoccur_ua, Urinary problems (Examples: urinary t",mhoccur_ua,5,health_survey,radio,matched
+"mhoccur_yn, Have you been diagnosed with any cond",mhoccur_yn,5,health_survey,radio,matched
+"paate, How many hours since you last ate? (number",paate,1,physical_assessment,text,matched
+"paid_cml, Coping with complications of diabetes",paid_cml,6,paid5_dm_survey,radio,matched
+"paid_dpr, Feeling depressed when you think about ",paid_dpr,6,paid5_dm_survey,radio,matched
+"paid_eng, Feeling that diabetes is taking up too ",paid_eng,6,paid5_dm_survey,radio,matched
+"paid_scrd, Feeling scared when you think about li",paid_scrd,6,paid5_dm_survey,radio,matched
+"paid_wr, Worrying about the future and the possib",paid_wr,6,paid5_dm_survey,radio,matched
+"paidscore, PAID score",paidscore,1,paid5_dm_survey,calc,matched
+"pdrx9, On a scale of 1-6, how stressful was this ",pdrx9,1,px_racial_ethnic_discrimination_survey,radio,matched
+"pxahc1, About how long has it been since you last",pxahc1,10,px_sdoh_combined_survey,radio,matched
+"pxahc10, During the past 12 months, was there any",pxahc10,5,px_sdoh_combined_survey,radio,matched
+"pxahc2, Was this a wellness visit, physical, or g",pxahc2,5,px_sdoh_combined_survey,radio,matched
+"pxahc3, About how long has it been since you last",pxahc3,10,px_sdoh_combined_survey,radio,matched
+"pxahc4, Is there a place that you USUALLY go to i",pxahc4,6,px_sdoh_combined_survey,radio,matched
+"pxahc5, What kind of place is it/do you go to mos",pxahc5,9,px_sdoh_combined_survey,radio,matched
+"pxahc7, During the past 12 months, how many times",pxahc7,10,px_sdoh_combined_survey,dropdown,matched
+"pxahc8, During the past 12 months, have you been ",pxahc8,5,px_sdoh_combined_survey,radio,matched
+"pxahc9, During the past 12 months, have you DELAY",pxahc9,5,px_sdoh_combined_survey,radio,matched
+"pxdhc1, You are treated with less courtesy than o",pxdhc1,7,px_sdoh_combined_survey,radio,matched
+"pxdhc2, You are treated with less respect than ot",pxdhc2,7,px_sdoh_combined_survey,radio,matched
+"pxdhc3, You receive poorer service than others.",pxdhc3,7,px_sdoh_combined_survey,radio,matched
+"pxdhc4, A doctor or nurse acts as if he or she th",pxdhc4,7,px_sdoh_combined_survey,radio,matched
+"pxdhc5, A doctor or nurse acts as if he or she is",pxdhc5,7,px_sdoh_combined_survey,radio,matched
+"pxdhc6, A doctor or nurse acts as if he or she is",pxdhc6,7,px_sdoh_combined_survey,radio,matched
+"pxdhc7, You feel like a doctor or nurse is not li",pxdhc7,7,px_sdoh_combined_survey,radio,matched
+"pxed1, What is the highest grade or level of scho",pxed1,25,px_sdoh_combined_survey,dropdown,matched
+"pxep1, Is English your first language?",pxep1,4,px_sdoh_combined_survey,radio,matched
+"pxep2, Do you speak another language at home?",pxep2,4,px_sdoh_combined_survey,radio,matched
+"pxep3, Since you speak a language other than Engl",pxep3,7,px_sdoh_combined_survey,radio,matched
+"pxfi1, The first statement is, ""The food that (I/",pxfi1,6,px_food_insecurity_survey,radio,matched
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",pxfi2,6,px_food_insecurity_survey,radio,matched
+"pxfi3, In the last year, did you and/or other adu",pxfi3,5,px_food_insecurity_survey,radio,matched
+"pxfi4, In the last 12 months, did you ever eat le",pxfi4,5,px_food_insecurity_survey,radio,matched
+"pxfi5, In the last 12 months, were you ever hungr",pxfi5,5,px_food_insecurity_survey,radio,matched
+"pxhi1, What is your living situation today?",pxhi1,5,px_sdoh_combined_survey,radio,matched
+"pxhi2, Think about the place you live. Do you hav",pxhi2,10,px_sdoh_combined_survey,checkbox,matched
+"pxhic1, Insurance through a current or former emp",pxhic1,5,px_sdoh_combined_survey,radio,matched
+"pxhic2, Insurance purchased directly from an insu",pxhic2,5,px_sdoh_combined_survey,radio,matched
+"pxhic3, Medicare, for people 65 and older, or peo",pxhic3,5,px_sdoh_combined_survey,radio,matched
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",pxhic4,5,px_sdoh_combined_survey,radio,matched
+"pxhic5, TRICARE or other military health care, in",pxhic5,5,px_sdoh_combined_survey,radio,matched
+"pxhic7, Any other type of health insurance covera",pxhic7,5,px_sdoh_combined_survey,radio,matched
+"pxji1, Thinking about the next 12 months, how lik",pxji1,9,px_sdoh_combined_survey,radio,matched
+"pxji2, About how easy would it be for you to find",pxji2,7,px_sdoh_combined_survey,radio,matched
+"pxne1, What is the main type of housing in your n",pxne1,8,px_neighborhood_environment_survey,radio,matched
+"pxne10, There are many interesting things to look",pxne10,7,px_neighborhood_environment_survey,radio,matched
+"pxne11, How many motor vehicles in working order ",pxne11,5,px_neighborhood_environment_survey,dropdown | radio,matched
+"pxne12, There are many four-way intersections in ",pxne12,8,px_neighborhood_environment_survey,radio,matched
+"pxne13, The sidewalks in my neighborhood are well",pxne13,7,px_neighborhood_environment_survey,radio,matched
+"pxne14, Places for bicycling (such as bike paths)",pxne14,7,px_neighborhood_environment_survey,radio,matched
+"pxne15, There is so much traffic on the streets t",pxne15,7,px_neighborhood_environment_survey,radio,matched
+"pxne16, The crime rate in my neighborhood makes i",pxne16,7,px_neighborhood_environment_survey,radio,matched
+"pxne17, There are many places to go within easy w",pxne17,7,px_neighborhood_environment_survey,radio,matched
+"pxne2, Many shops, stores, markets or other place",pxne2,7,px_neighborhood_environment_survey,radio,matched
+"pxne3, It is within a 10-15 minute walk to a tran",pxne3,7,px_neighborhood_environment_survey,radio,matched
+"pxne4, There are sidewalks on most of the streets",pxne4,8,px_neighborhood_environment_survey,radio,matched
+"pxne5, There are facilities to bicycle in or near",pxne5,8,px_neighborhood_environment_survey,radio,matched
+"pxne6, My neighborhood has several free or low co",pxne6,7,px_neighborhood_environment_survey,radio,matched
+"pxne7, The crime rate in my neighborhood makes it",pxne7,7,px_neighborhood_environment_survey,radio,matched
+"pxne8, There is so much traffic on the streets th",pxne8,8,px_neighborhood_environment_survey,radio,matched
+"pxne9, I see many people being physically active ",pxne9,5,px_neighborhood_environment_survey,radio,matched
+"pxpa1, In the last 12 months, have you delayed ge",pxpa1,5,px_sdoh_combined_survey,radio,matched
+"pxpa2, Did any other person in your household del",pxpa2,5,px_sdoh_combined_survey,radio,matched
+"pxpa3, In the last 12 months, was there any time ",pxpa3,5,px_sdoh_combined_survey,radio,matched
+"pxpa4, In the last 12 months, was there any time ",pxpa4,5,px_sdoh_combined_survey,radio,matched
+"pxrd1, How often in the past year?",pxrd1,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd10, How often in the past year?",pxrd10,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd11, How often in your entire life?",pxrd11,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd12, On a scale of 1-6, how stressful was this",pxrd12,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd13, How often in the past year?",pxrd13,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd14, How often in your entire life?",pxrd14,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd15, On a scale of 1-6, how stressful was this",pxrd15,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd16, How often in the past year?",pxrd16,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd17, How often in your entire life?",pxrd17,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd18, On a scale of 1-6, how stressful was this",pxrd18,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd19, How often in the past year?",pxrd19,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd2, How often in your entire life?",pxrd2,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd20, How often in your entire life?",pxrd20,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd21, On a scale of 1-6, how stressful was this",pxrd21,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd22, How often in the past year?",pxrd22,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd23, How often in your entire life?",pxrd23,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd24, On a scale of 1-6, how stressful was this",pxrd24,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd25, How often in the past year?",pxrd25,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd26, How often in your entire life?",pxrd26,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd27, On a scale of 1-6, how stressful was this",pxrd27,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd28, How often in the past year?",pxrd28,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd29, How often in your entire life?",pxrd29,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd3, On a scale of 1-6, how stressful was this ",pxrd3,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd30, On a scale of 1-6, how stressful was this",pxrd30,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd31, How often in the past year?",pxrd31,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd32, How often in your entire life?",pxrd32,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd33, On a scale of 1-6, how stressful was this",pxrd33,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd34, How often in the past year?",pxrd34,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd35, How often in your entire life?",pxrd35,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd36, On a scale of 1-6, how stressful was this",pxrd36,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd37, How often in the past year?",pxrd37,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd38, How often in your entire life?",pxrd38,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd39, On a scale of 1-6, how stressful was this",pxrd39,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd4, How often in the past year?",pxrd4,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd40, How often in the past year?",pxrd40,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd41, How often in your entire life?",pxrd41,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd42, On a scale of 1-6, how stressful was this",pxrd42,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd43, How often in the past year?",pxrd43,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd44, How often in your entire life?",pxrd44,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd45, On a scale of 1-6, how stressful was this",pxrd45,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd46, How often in the past year?",pxrd46,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd47, How often in your entire life?",pxrd47,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd48, On a scale of 1-6, how stressful was this",pxrd48,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd49, How often in the past year?",pxrd49,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd5, How often in your entire life?",pxrd5,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd50, How often in your entire life?",pxrd50,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd51, On a scale of 1-6, how stressful was this",pxrd51,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd52, In the Past Year?",pxrd52,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd53, In your entire life?",pxrd53,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd54, On a scale of 1-6, how stressful was this",pxrd54,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd6, On a scale of 1-6, how stressful was this ",pxrd6,4,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd7, How often in the past year?",pxrd7,8,px_racial_ethnic_discrimination_survey,radio,matched
+"pxrd8, How often in your entire life?",pxrd8,8,px_racial_ethnic_discrimination_survey,radio,matched
+"studyid, Participant Study ID",studyid,1,study_enrollment,text,matched
+"sualcage, At what age did you start drinking alco",sualcage,4,substance_use_survey,dropdown,matched
+"sualcdrv, Do you drive after having a drink, even",sualcdrv,7,substance_use_survey,radio,matched
+"sualckncf, Have you ever consumed alcohol?",sualckncf,4,substance_use_survey,radio,matched
+"subrdosfr, During the average week, how many 12 o",subrdosfr,6,substance_use_survey,dropdown,matched
+"subrkncf, Have you had any beer or ale in the pas",subrkncf,4,substance_use_survey,radio,matched
+"sulqdosfr, During the average week, how many 1.5 ",sulqdosfr,6,substance_use_survey,dropdown,matched
+"sulqkncf, Have you had any liquor in the past yea",sulqkncf,4,substance_use_survey,radio,matched
+"sumrjcdur, Do you use marijuana now?",sumrjcdur,1,substance_use_survey,radio,matched
+"sumrjceddur, How many total years have you used m",sumrjceddur,2,substance_use_survey,dropdown,matched
+"sumrjfr, When you used marijuana, approximately h",sumrjfr,1,substance_use_survey,dropdown,matched
+"sumrjkncf, Have you ever used marijuana (cannabis",sumrjkncf,1,substance_use_survey,radio,matched
+"sumrjstage, At what age did you start using marij",sumrjstage,1,substance_use_survey,dropdown,matched
+"sumrjtrt, In what form do you usually use marijua",sumrjtrt,1,substance_use_survey,checkbox,matched
+"susmkcdur, Do you smoke now?",susmkcdur,4,substance_use_survey,radio,matched
+"susmkdosfr, On average how many cigarettes do/did",susmkdosfr,6,substance_use_survey,dropdown,matched
+"susmkncf, Have you smoked at least 100 cigarettes",susmkncf,4,substance_use_survey,radio,matched
+"susmkstaage, At what age did you start smoking? (",susmkstaage,3,substance_use_survey,dropdown,matched
+"susmkstoage, How many total years have you smoked",susmkstoage,4,substance_use_survey,dropdown,matched
+"suvpcdur, Do you vape or use e-cigarettes now?",suvpcdur,3,substance_use_survey,radio,matched
+"suvpdosfr, When you vaped or used e-cigarettes, a",suvpdosfr,1,substance_use_survey,dropdown,matched
+"suvpkncf1, Have you ever vaped or used e-cigarett",suvpkncf1,4,substance_use_survey,radio,matched
+"suvpstage, At what age did you start vaping or us",suvpstage,3,substance_use_survey,dropdown,matched
+"suvptoage, How many total years have you vaped or",suvptoage,2,substance_use_survey,dropdown,matched
+"suvptoyr, How many total years have you consumed ",suvptoyr,4,substance_use_survey,dropdown,matched
+"suwndosfr, During the average week, how many 5 oz",suwndosfr,7,substance_use_survey,dropdown,matched
+"suwnkncf, Have you had any wine in the past year?",suwnkncf,4,substance_use_survey,radio,matched
+test_upload_date,test_upload_date,0,,,unmatched
+years_of_education,years_of_education,0,,,unmatched
+"dvamwstdat, Date device given to participant",dvamwstdat,1,device_distribution,text,matched
+"dvenvstdat, Date device given to participant",dvenvstdat,1,device_distribution,text,matched

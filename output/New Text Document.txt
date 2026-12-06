@@ -1,0 +1,363 @@
+                                                     dtype  missing_pct  n_unique                                                 sample_value
+person_id                                            int64          0.0      2280                                                         1001
+age_years_at_interview                             float64          0.7         1                                                          0.0
+brthyy, Year (e.g. 1967)                           float64          0.0        54                                                       1954.0
+c184390, Paper consent obtained                    float64         98.4         1                                                          NaN
+cage, Age (in years)                               float64          0.0        55                                                         69.0
+ces1, I was bothered by things that usually don't  float64          0.3         4                                                          0.0
+ces10, I could not "get going"                     float64          0.2         4                                                          0.0
+ces2, I had trouble keeping my mind on what I was  float64          0.4         4                                                          0.0
+ces3, I felt depressed                             float64          0.3         4                                                          0.0
+ces4, I felt that everything I did was an effort   float64          0.4         4                                                          0.0
+ces5, I felt hopeful about the future              float64          0.6         4                                                          0.0
+ces6, I felt fearful                               float64          0.5         4                                                          1.0
+ces7, My sleep was restless                        float64          0.4         4                                                          1.0
+ces8, I was happy                                  float64          0.2         4                                                          0.0
+ces9, I felt lonely                                float64          0.7         4                                                          0.0
+cestl, CESD-10 Score                               float64          0.1        29                                                          2.0
+cl_maristat, Marital Status                            str          0.0         8                                                       C51773
+cm_act, Have you taken acetaminophen medicines, s  float64          2.1         7                                                          3.0
+cm_ant, Have you taken antihistamines, such as co  float64          2.1         7                                                          0.0
+cm_asp, Have you taken aspirin in the past 2 week  float64          2.1         7                                                          0.0
+cm_dcg, Have you taken decongestants, such as col  float64          2.1         7                                                          0.0
+cm_ibp, Have you taken ibuprofen or ibuprofen-con  float64          2.2         7                                                          0.0
+cm_slp, Have you taken sleeping pills in the past  float64          2.1         6                                                          0.0
+cmtrt_a1c, Do you take pills to control your A1C   float64         33.0         2                                                          0.0
+cmtrt_glcs, Do you use other injections to contro  float64         33.0         2                                                          0.0
+cmtrt_insln, Do you inject insulin to control you  float64         33.0         2                                                          0.0
+cmtrt_lfst, Do you use lifestyle changes to contr  float64         33.1         2                                                          1.0
+diet1, How many times a week did you eat fast foo  float64          3.4         4                                                          1.0
+diet2, How many servings of fruit did you eat eac  float64          4.5         4                                                          2.0
+diet3, How many servings of vegetables did you ea  float64          3.4         4                                                          1.0
+diet4, How many regular sodas or glasses of sweet  float64          3.4         4                                                          0.0
+diet5, How many times a week did you eat beans (l  float64          3.4         4                                                          1.0
+diet6, How many times a week did you eat regular   float64          3.4         4                                                          0.0
+diet7, How many times a week did you eat desserts  float64          3.4         4                                                          2.0
+diet8, How much margarine, butter, or meat fat do  float64          3.4         4                                                          0.0
+diet9, How many servings of fruit juice did you d  float64          3.4         4                                                          0.0
+dietscore, Diet score                              float64          4.6        34                                                        -13.0
+dmlact, What would you consider your typical acti  float64          0.0         4                                                         10.0
+dmledu, How often would you say that you engage i  float64          0.0         4                                                          0.0
+dmlfeet, How often do you inspect your feet?       float64          0.0         4                                                          0.0
+dmlfrveg, In a typical day, how many servings of   float64          0.0         4                                                         10.0
+dmlgrain, In a typical day, how often do you cons  float64          0.0         4                                                         10.0
+dmlhex, How often would you say that you engage i  float64          0.0         4                                                         10.0
+dmlmd, Which of the following options best descri  float64          0.0         4                                                         10.0
+dmlpor, When reflecting on your typical eating ha  float64          0.0         4                                                         10.0
+dmlsugar, When reflecting on your typical eating   float64          0.0         4                                                          0.0
+dmlvex, In a typical week, how often do you engag  float64          0.0         4                                                         10.0
+dri1, In an average week, how many days per week   float64          2.6         8                                                          3.0
+dri2, About how many miles did you personally dri  float64          2.6         6                                                          1.0
+eos_ds, Did the subject complete the study?        float64          0.4         2                                                          1.0
+eos_dsdecod, What was the primary reason the subj  float64         99.7         2                                                          NaN
+eos_dsvst, Provide the last study visit/stage com  float64         99.7         2                                                          NaN
+fh_dm2pt, Were either of your parents diagnosed w  float64          0.0         4                                                          0.0
+fh_dm2ptsp, If yes, which parent?                  float64         60.0         2                                                          NaN
+fh_dm2sb, Has a sibling been diagnosed with Type   float64          0.0         4                                                          0.0
+fh_dm2sbsp, If yes, please check all that apply:   float64         73.9         4                                                          NaN
+food_insecurity_change_diet_frequency, How often   float64         92.1         5                                                          NaN
+mh_a1c, Elevated A1C levels (elevated blood sugar  float64          0.0         2                                                          1.0
+mh_dm_age, If yes, at what age were you first dia  float64         60.6        83                                                          NaN
+mhcat_adot, If yes, please choose between:         float64         99.8         3                                                          NaN
+mhoccur_ad, Dementia (Examples: Alzheimer's Disea  float64          0.0         3                                                          0.0
+mhoccur_amd, Age-related macular degeneration (AM  float64          0.0         3                                                          0.0
+mhoccur_ca, Cancer (any type)                      float64          0.0         3                                                          0.0
+mhoccur_circ, Circulation problems (Examples: art  float64          0.0         3                                                          0.0
+mhoccur_clsh, High blood cholesterol               float64          0.0         3                                                          0.0
+mhoccur_cns, Other neurological conditions         float64          0.0         3                                                          0.0
+mhoccur_cogn, Mild cognitive impairment (known as  float64          0.0         3                                                          0.0
+mhoccur_crt, Cataracts (in one or both eyes)       float64          0.0         3                                                          0.0
+mhoccur_cvdot, Other heart issues (Examples: pace  float64          0.0         3                                                          0.0
+mhoccur_ded, Dry eye (in one or both eyes)         float64          0.0         3                                                          0.0
+mhoccur_ear, Hearing impairment                    float64          0.0         3                                                          0.0
+mhoccur_fall, Have you fallen in the last 12 mont  float64          0.0         3                                                          1.0
+mhoccur_fallot, If so, how many times in the last  float64         83.9        12                                                          2.0
+mhoccur_gi, Digestive problems (Examples: stomach  float64          0.0         3                                                          0.0
+mhoccur_glc, Glaucoma (in one or both eyes)        float64          0.0         3                                                          0.0
+mhoccur_hbp, High blood pressure                   float64          0.0         3                                                          0.0
+mhoccur_lbp, Low blood pressure                    float64          0.0         3                                                          0.0
+mhoccur_mi, Heart attack                           float64          0.0         3                                                          0.0
+mhoccur_ms, Multiple sclerosis                     float64          0.0         3                                                          0.0
+mhoccur_oa, Osteoporosis                           float64          0.0         3                                                          1.0
+mhoccur_obs, Obesity                               float64          0.0         3                                                          0.0
+mhoccur_pd, Parkinson's disease                    float64          0.0         3                                                          0.0
+mhoccur_pdr, Diabetic retinopathy (in one or both  float64          0.0         3                                                          0.0
+mhoccur_plm, Chronic pulmonary (lung) problems (E  float64          0.0         3                                                          0.0
+mhoccur_ra, Arthritis (joint pain)                 float64          0.0         3                                                          1.0
+mhoccur_rnl, Kidney problems                       float64          0.0         3                                                          0.0
+mhoccur_rvo, Retinal vascular occlusion ("stroke   float64          0.0         3                                                          0.0
+mhoccur_strk, Stroke                               float64          0.0         3                                                          0.0
+mhoccur_ua, Urinary problems (Examples: urinary t  float64          0.0         3                                                          0.0
+mhoccur_yn, Have you been diagnosed with any cond  float64          0.0         3                                                          0.0
+mhterm_dm1, Type I Diabetes                        float64          0.0         1                                                          0.0
+mhterm_dm2, Type II Diabetes                       float64          0.0         2                                                          0.0
+mhterm_predm, Pre-diabetes                         float64         39.4         2                                                          0.0
+moca_total_score_time                              float64          3.2       606                                                        539.0
+paate, How many hours since you last ate? (number  float64          0.5        26                                                          2.0
+paid_cml, Coping with complications of diabetes    float64          2.6         5                                                          NaN
+paid_dpr, Feeling depressed when you think about   float64          2.5         5                                                          0.0
+paid_eng, Feeling that diabetes is taking up too   float64          2.6         5                                                          0.0
+paid_scrd, Feeling scared when you think about li  float64          2.3         5                                                          0.0
+paid_wr, Worrying about the future and the possib  float64          2.4         5                                                          0.0
+paidscore, PAID score                              float64          2.2        21                                                          0.0
+pdrx9, On a scale of 1-6, how stressful was this   float64         47.8         7                                                          NaN
+pxahc1, About how long has it been since you last  float64          9.5         6                                                          1.0
+pxahc10, During the past 12 months, was there any  float64          9.5         4                                                          0.0
+pxahc2, Was this a wellness visit, physical, or g  float64         10.0         4                                                          0.0
+pxahc3, About how long has it been since you last  float64         88.6         8                                                          5.0
+pxahc4, Is there a place that you USUALLY go to i  float64         20.9         5                                                          NaN
+pxahc5, What kind of place is it/do you go to mos  float64         10.8         8                                                          1.0
+pxahc6, During the past 12 months, how many times  float64         98.7         2                                                          NaN
+pxahc7, During the past 12 months, how many times  float64          9.5         6                                                          0.0
+pxahc8, During the past 12 months, have you been   float64          9.5         4                                                          0.0
+pxahc9, During the past 12 months, have you DELAY  float64          9.5         4                                                          0.0
+pxdhc1, You are treated with less courtesy than o  float64          9.5         6                                                          1.0
+pxdhc2, You are treated with less respect than ot  float64          9.5         6                                                          1.0
+pxdhc3, You receive poorer service than others.    float64          9.5         6                                                          1.0
+pxdhc4, A doctor or nurse acts as if he or she th  float64          9.5         6                                                          1.0
+pxdhc5, A doctor or nurse acts as if he or she is  float64          9.5         5                                                          1.0
+pxdhc6, A doctor or nurse acts as if he or she is  float64          9.5         6                                                          1.0
+pxdhc7, You feel like a doctor or nurse is not li  float64          9.5         6                                                          1.0
+pxed1, What is the highest grade or level of scho  float64          9.5        19                                                         20.0
+pxep1, Is English your first language?             float64          9.5         3                                                          1.0
+pxep2, Do you speak another language at home?      float64         81.2         2                                                          NaN
+pxep3, Since you speak a language other than Engl  float64         85.4         5                                                          NaN
+pxfi1, The first statement is, "The food that (I/  float64          0.0         5                                                          0.0
+pxfi2, "(I/we) couldn't afford to eat balanced me  float64          0.0         5                                                          0.0
+pxfi3, In the last year, did you and/or other adu  float64          0.0         4                                                          0.0
+pxfi4, In the last 12 months, did you ever eat le  float64          0.0         4                                                          0.0
+pxfi5, In the last 12 months, were you ever hungr  float64          0.0         4                                                          0.0
+pxhi1, What is your living situation today?        float64          9.5         4                                                          1.0
+pxhi2, Think about the place you live. Do you hav  float64          9.5         9                                                          8.0
+pxhic1, Insurance through a current or former emp  float64          9.5         4                                                          0.0
+pxhic2, Insurance purchased directly from an insu  float64          9.5         4                                                          1.0
+pxhic3, Medicare, for people 65 and older, or peo  float64          9.5         4                                                          1.0
+pxhic4, Medicaid, Medical Assistance (MA), the Ch  float64          9.5         4                                                          0.0
+pxhic5, TRICARE or other military health care, in  float64          9.5         4                                                          0.0
+pxhic7, Any other type of health insurance covera  float64          9.5         4                                                          0.0
+pxhic8, Does this mean you currently have no heal  float64         98.6         3                                                          NaN
+pxji1, Thinking about the next 12 months, how lik  float64          9.5         8                                                          0.0
+pxji2, About how easy would it be for you to find  float64          9.5         6                                                          0.0
+pxne1, What is the main type of housing in your n  float64          5.5         7                                                          1.0
+pxne10, There are many interesting things to look  float64          5.5         6                                                          4.0
+pxne11, How many motor vehicles in working order   float64          5.5         9                                                          1.0
+pxne12, There are many four-way intersections in   float64          5.5         7                                                          4.0
+pxne13, The sidewalks in my neighborhood are well  float64          5.5         6                                                          2.0
+pxne14, Places for bicycling (such as bike paths)  float64          5.5         6                                                          3.0
+pxne15, There is so much traffic on the streets t  float64          5.5         6                                                          2.0
+pxne16, The crime rate in my neighborhood makes i  float64          5.5         6                                                          1.0
+pxne17, There are many places to go within easy w  float64          5.5         6                                                          4.0
+pxne2, Many shops, stores, markets or other place  float64          5.5         6                                                          4.0
+pxne3, It is within a 10-15 minute walk to a tran  float64          5.5         6                                                          4.0
+pxne4, There are sidewalks on most of the streets  float64          5.5         7                                                          4.0
+pxne5, There are facilities to bicycle in or near  float64          5.5         7                                                          4.0
+pxne6, My neighborhood has several free or low co  float64          5.5         6                                                          4.0
+pxne7, The crime rate in my neighborhood makes it  float64          5.5         6                                                          1.0
+pxne8, There is so much traffic on the streets th  float64          5.5         7                                                          1.0
+pxne9, I see many people being physically active   float64          5.5         6                                                          4.0
+pxpa1, In the last 12 months, have you delayed ge  float64          9.5         4                                                          0.0
+pxpa2, Did any other person in your household del  float64          9.5         4                                                          0.0
+pxpa3, In the last 12 months, was there any time   float64          9.5         4                                                          0.0
+pxpa4, In the last 12 months, was there any time   float64          9.5         4                                                          0.0
+pxrd1, How often in the past year?                 float64          0.0         7                                                          1.0
+pxrd10, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd11, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd12, On a scale of 1-6, how stressful was this  float64         44.9         7                                                          NaN
+pxrd13, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd14, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd15, On a scale of 1-6, how stressful was this  float64         39.1         7                                                          NaN
+pxrd16, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd17, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd18, On a scale of 1-6, how stressful was this  float64         65.3         7                                                          NaN
+pxrd19, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd2, How often in your entire life?              float64          0.0         7                                                          1.0
+pxrd20, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd21, On a scale of 1-6, how stressful was this  float64         62.6         7                                                          NaN
+pxrd22, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd23, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd24, On a scale of 1-6, how stressful was this  float64         63.7         7                                                          NaN
+pxrd25, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd26, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd27, On a scale of 1-6, how stressful was this  float64         65.4         7                                                          NaN
+pxrd28, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd29, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd3, On a scale of 1-6, how stressful was this   float64         52.0         7                                                          NaN
+pxrd30, On a scale of 1-6, how stressful was this  float64         75.0         7                                                          NaN
+pxrd31, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd32, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd33, On a scale of 1-6, how stressful was this  float64         57.5         7                                                          NaN
+pxrd34, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd35, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd36, On a scale of 1-6, how stressful was this  float64         51.3         7                                                          NaN
+pxrd37, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd38, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd39, On a scale of 1-6, how stressful was this  float64         52.9         7                                                          NaN
+pxrd4, How often in the past year?                 float64          0.0         7                                                          1.0
+pxrd40, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd41, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd42, On a scale of 1-6, how stressful was this  float64         77.5         7                                                          NaN
+pxrd43, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd44, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd45, On a scale of 1-6, how stressful was this  float64         54.2         7                                                          NaN
+pxrd46, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd47, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd48, On a scale of 1-6, how stressful was this  float64         70.6         7                                                          NaN
+pxrd49, How often in the past year?                float64          0.0         7                                                          1.0
+pxrd5, How often in your entire life?              float64          0.0         7                                                          1.0
+pxrd50, How often in your entire life?             float64          0.0         7                                                          1.0
+pxrd51, On a scale of 1-6, how stressful was this  float64         68.0         7                                                          NaN
+pxrd52, In the Past Year?                          float64          0.0         7                                                          1.0
+pxrd53, In your entire life?                       float64          0.0         7                                                          1.0
+pxrd54, On a scale of 1-6, how stressful was this  float64         68.1         7                                                          NaN
+pxrd6, On a scale of 1-6, how stressful was this   float64         48.6         7                                                          NaN
+pxrd7, How often in the past year?                 float64          0.0         7                                                          1.0
+pxrd8, How often in your entire life?              float64          0.0         7                                                          1.0
+rtci_odd1, Cirrus-Disc Cube-200x200-OCT            float64          1.4         2                                                          1.0
+rtci_odd2, Cirrus-Disc 6x6-OCTA                    float64          1.4         2                                                          1.0
+rtci_odm1, Cirrus-Mac Cube-512x128-OCT             float64          1.4         2                                                          1.0
+rtci_odm2, Cirrus-Macula 6x6-OCTA                  float64          1.4         2                                                          1.0
+rtci_osd1, Cirrus-Disc Cube-200x200-OCT            float64          1.4         2                                                          1.0
+rtci_osd2, Cirrus-Disc 6x6-OCTA                    float64          1.4         2                                                          1.0
+rtci_osm1, Cirrus-Mac Cube-512x128-OCT             float64          1.4         2                                                          1.0
+rtci_osm2, Cirrus-Macula 6x6-OCTA                  float64          1.4         2                                                          1.0
+rtei_odfaf, Eidon-UWF Central-FAF                  float64          1.4         2                                                          1.0
+rtei_odir, Eidon-UWF Central-IR                    float64          1.4         2                                                          1.0
+rtei_osfaf, Eidon-UWF Central-FAF                  float64          1.4         2                                                          1.0
+rtei_osir, Eidon-UWF Central-IR                    float64          1.4         2                                                          1.0
+rtfl_od, FLIO-Mac-HS                               float64          1.4         2                                                          1.0
+rtfl_os, FLIO-Mac-HS                               float64          1.4         2                                                          1.0
+rtma_odm, M2-3D Macula 6x6-OCT                     float64          1.4         2                                                          1.0
+rtma_odm1, M2-Mac 6x6-360x360-(rep3)-OCTA          float64          1.4         2                                                          1.0
+rtma_odw, M2-3D Wide(H) 12x9-OCT                   float64          1.5         2                                                          1.0
+rtma_osm, M2-3D Macula 6x6-OCT                     float64          1.4         2                                                          1.0
+rtma_osm1, M2-Mac 6x6-360x360-(rep3)-OCTA          float64          1.4         2                                                          1.0
+rtma_osw, M2-3D Wide(H) 12x9-OCT                   float64          1.4         2                                                          1.0
+rtop_odd, OptoMed-Disc centered-CFP                float64          1.4         2                                                          1.0
+rtop_odm, OptoMed-Mac centered-CFP                 float64          1.4         2                                                          1.0
+rtop_osd, OptoMed-Disc centered-CFP                float64          1.4         2                                                          1.0
+rtop_osm, OptoMed-Mac centered-CFP                 float64          1.4         2                                                          1.0
+rtsm_odc, Eidon-UWF Central-CFP                    float64          1.4         2                                                          1.0
+rtsm_odm, Eidon-Create Mosaic Image-CFP            float64          1.4         2                                                          1.0
+rtsm_odn, Eidon-UWF Nasal-CFP                      float64          1.4         2                                                          1.0
+rtsm_odt, Eidon-UWF Temporal-CFP                   float64          1.4         2                                                          1.0
+rtsm_osc, Eidon-UWF Central-CFP                    float64          1.4         2                                                          1.0
+rtsm_osm, Eidon- Create Mosaic Image-CFP           float64          1.4         2                                                          1.0
+rtsm_osn, Eidon-UWF Nasal-CFP                      float64          1.4         2                                                          1.0
+rtsm_ost, Eidon-UWF temporal-CFP                   float64          1.4         2                                                          1.0
+rtso_odm, Spec-Mac-20x20-HS-512 lines-OCTA         float64          1.4         2                                                          1.0
+rtso_odo, Spec-ONH-RC-HR-OCT                       float64          1.4         2                                                          1.0
+rtso_odp, Spec-PPole Mac-HR-61 lines-OCT           float64          1.4         2                                                          1.0
+rtso_osm, Spec-Mac-20x20-HS-512 lines-OCTA         float64          1.4         2                                                          1.0
+rtso_oso, Spec-ONH-RC-HR-OCT                       float64          1.4         2                                                          1.0
+rtso_osp, Spec-PPole Mac-HR-61 lines-OCT           float64          1.4         2                                                          1.0
+rttr_odm1, Triton-Macula 6x6-OCTA                  float64          1.4         2                                                          1.0
+rttr_odm2, Triton-Macula 12x12-OCTA                float64          1.4         2                                                          1.0
+rttr_odr, Triton-3D(H)+Radial 12x9-OCT             float64          1.4         2                                                          1.0
+rttr_osm1, Triton-Macula 6x6-OCTA                  float64          1.4         2                                                          1.0
+rttr_osm2, Triton-Macula 12x12-OCTA                float64          1.4         2                                                          1.0
+rttr_osr, Triton-3D(H)+Radial 12x9-OCT             float64          1.4         2                                                          1.0
+studyid, Participant Study ID                      float64          0.0      2280                                                       1001.0
+sualcage, At what age did you start drinking alco  float64         19.7        47                                                         18.0
+sualcdrv, Do you drive after having a drink, even  float64         36.4         6                                                          0.0
+sualckncf, Have you ever consumed alcohol?         float64          0.0         3                                                          1.0
+subrdosfr, During the average week, how many 12 o  float64         56.1        23                                                          0.0
+subrkncf, Have you had any beer or ale in the pas  float64         19.7         3                                                          1.0
+sulqdosfr, During the average week, how many 1.5   float64         50.0        19                                                          1.0
+sulqkncf, Have you had any liquor in the past yea  float64         19.7         3                                                          1.0
+sumrjcdur, Do you use marijuana now?               float64         72.4         3                                                          0.0
+sumrjceddur, How many total years have you used m  float64         72.4        50                                                          3.0
+sumrjfr, When you used marijuana, approximately h  float64         72.5         8                                                          1.0
+sumrjkncf, Have you ever used marijuana (cannabis  float64         35.0         3                                                          1.0
+sumrjstage, At what age did you start using marij  float64         72.4        53                                                         18.0
+sumrjtrt, In what form do you usually use marijua  float64         72.4         4                                                          1.0
+susmkcdur, Do you smoke now?                       float64         69.6         3                                                          0.0
+susmkdosfr, On average how many cigarettes do/did  float64         69.6        24                                                         20.0
+susmkncf, Have you smoked at least 100 cigarettes  float64          0.0         3                                                          1.0
+susmkstaage, At what age did you start smoking? (  float64         69.6        37                                                         20.0
+susmkstoage, How many total years have you smoked  float64         69.6        59                                                          6.0
+suvpcdur, Do you vape or use e-cigarettes now?     float64         94.4         3                                                          NaN
+suvpdosfr, When you vaped or used e-cigarettes, a  float64         94.4         8                                                          NaN
+suvpkncf1, Have you ever vaped or used e-cigarett  float64          0.0         3                                                          0.0
+suvpstage, At what age did you start vaping or us  float64         94.4        37                                                          NaN
+suvptoage, How many total years have you vaped or  float64         94.4        13                                                          NaN
+suvptoyr, How many total years have you consumed   float64         19.7        62                                                         51.0
+suwndosfr, During the average week, how many 5 oz  float64         47.3        20                                                          2.0
+suwnkncf, Have you had any wine in the past year?  float64         19.7         3                                                          1.0
+test_upload_date                                   float64          0.7         1                                                          0.0
+via1, How much difficulty, if any, do you have in  float64          0.0         6                                                          1.0
+via2, How much difficulty, if any, do you have re  float64          0.0         6                                                          1.0
+via3, Because of your eyesight, how much difficul  float64          0.0         6                                                          1.0
+via4, When was the last time you had your eyes ex  float64          0.0         5                                                          2.0
+via5, You have indicated that you have not seen a  float64         76.6         8                                                          NaN
+via6, When was the last time you had an eye exam   float64          0.0         6                                                          2.0
+viaomthd, Method used to complete form             float64          0.7         2                                                          1.0
+years_of_education                                 float64          0.7        31                                                         28.0
+c184390_dat, Date paper consent completed              str         98.4        37                                                          NaN
+cesmpdat, CES-D-10 survey date                         str          0.0       429                                                      7/19/23
+cesstartts, CES-D-10 Survey Started Timestamp (fr      str          2.0      2211                                                7/19/23 13:36
+cmcmpdat, Date medications assessment conducted        str          0.3       434                                                      7/27/23
+dietstartts, Dietary Survey Start Timestamp (from      str          3.4      2184                                                7/19/23 13:39
+dmgcmpdat, Demographic survey date (date survey/f      str          0.0       424                                                      7/19/23
+dmgcmpts, Demograhics Survey Completed Timestamp       str          2.0      2210                                                7/19/23 13:31
+dmgstartts, Demographics Survey Started Timestamp      str          2.7      2193                                                7/19/23 13:31
+dmlcmpdat, Diabetes survey date                        str          0.0       432                                                      7/19/23
+dmlcmpts, Diabetes Survey Completed Timestamp (fr      str          2.1      2210                                                7/19/23 13:39
+dmlstartts, Diabetes Survey Started Timestamp (fr      str          3.8      2180                                                7/19/23 13:37
+dricmpdat, Date driving record assessment conduct      str          2.5       433                                                      7/27/23
+dvamwstdat, Date device given to participant           str          3.0       406                                                          NaN
+dvenvstdat, Date device given to participant           str          3.0       406                                                          NaN
+eos_dsstdat, What was the study discontinuation o      str          0.3       421                                                       8/9/23
+faqcmpts, FAQ Survey Completed Timestamp (from RE      str         92.5       169                                                          NaN
+faqstartts, FAQ Survey Started Timestamp (from RE      str         92.5       169                                                          NaN
+icfcmpts, Consent Survey Completed Timestamp           str        100.0         1                                                          NaN
+icfsvyts, Consent Survey Start Timestamp               str        100.0         1                                                          NaN
+lbdattim1, Date & time clinical labs performed         str          2.3      2176                                                7/27/23 15:10
+mhcmpdat, Health survey date                           str          0.0       426                                                      7/19/23
+mhcmpts, Heath Survey Completed Timestamp (from R      str          2.0      2205                                                7/19/23 13:34
+mhstartts, Health Survey Started Timestamp (from       str         10.0      2033                                                7/19/23 13:31
+mlcscmpdat, Date procedure performed                   str          0.6       434                                                      7/27/23
+mocacmpdattim, Date time MoCA performed                str          0.5      2258                                                7/27/23 14:39
+msscmpdat, Date monofilament performed                 str          0.5       434                                                      7/27/23
+pacmpdat, Date Assessment Performed --- Populated      str          0.0       434                                                      7/27/23
+paidcmpts, PAID-5 DM Survey Completed Timestamp (      str          2.1      2218                                                7/19/23 13:37
+paidstartts, PAID-5 DM Survey Start Timestamp (fr      str          2.1      2214                                                7/19/23 13:37
+plcscmpdat, Date procedure performed                   str          0.4       434                                                      7/27/23
+preconcmpdat, Pre-consent survey/form date (date       str          0.7       360                                                      7/19/23
+preconcmpts, Pre-consent Survey Completed Timesta      str          1.6      2206                                                7/19/23 13:26
+preconstartts, Pre-consent Survey Started Timesta      str          2.5      2191                                                7/19/23 13:24
+prtcmpdat, Participant contact survey/form date (      str          0.1       422                                                      7/19/23
+px011002_metadata, PhenX Education Attainment Met      str          9.5         1                       Interviewer-administered questionnaire
+px11502_metadata, PhenX Health Insurance MetaData      str          9.5         1  Interviewer-administered questionnaire, raw value for not c
+px270101_metadata, PhenX Health Care Access MetaD      str          9.5         1  Interviewer-administered questionnaire, raw value for no op
+px270201_metadata, PhenX English Proficiency Meta      str          9.5         1  self-administered questionnaire, modified by adding  questi
+px270301_metadata, PhenX MetaData                      str          0.0         1  interviewer-administered questionnaire, raw value for never
+px280301_metadata, PhenX Job Security MetaData         str          9.5         1                       Interviewer-administered questionnaire
+px280801_metadata, PhenX Prescriptions Affordabil      str          9.5         1                       Interviewer-administered questionnaire
+px280901_metadata, PhenX Healthcare Discriminatio      str          9.5         1                              Self-administered questionnaire
+px281401_metadata, PhenX Housing Insecurity MetaD      str          9.5         1                       Interviewer-administered questionnaire
+px281501_metadata, PhenX Racial/Ethnic MetaData        str          0.0         1                              self-administered questionnaire
+pxfistartts, PhenX Food Insecurity Survey Started      str          4.3      2163                                                7/19/23 13:45
+pxnecmpts, PhenX Neighborhood Environment Survey       str          5.5      2137                                                7/19/23 13:47
+pxnestartts, PhenX Neighborhood Enviroment Survey      str          5.5      2137                                                7/19/23 13:47
+pxrdcmpdat, PhenX Racial/Ethnic Discrimination su      str          0.0       446                                                      7/19/23
+pxrdcmpts, PhenX Racial/Ethnic Discrimination Sur      str          2.2      2212                                                7/19/23 13:50
+pxrdstartts, PhenX Racial/Ethnic Discrimination S      str          8.2      2079                                                          NaN
+pxsdohcmpdat, PhenX SDOH survey date                   str          9.5       411                                                      7/19/23
+pxsdohstartts, PhenX SDOH Survey Started Timestam      str          9.5      2042                                                7/19/23 13:45
+pxsficmpdat, PhenX Food Insecurity survey date         str          0.0       439                                                      7/19/23
+pxsficmpts, PhenX Food Insecurity Survey Complete      str          2.2      2210                                                7/19/23 13:45
+reccmpdat, Recruitment survey date (date survey/f      str          2.2       332                                                      7/19/23
+reccmpts, Recruitment Survey Completed Timestamp       str          3.2      2169                                                7/19/23 13:20
+recstartts, Recruitment Survey Started Timestamp       str          3.9      2130                                                7/19/23 13:20
+rt_dat, Assessment Date                                str          1.4       429                                                      7/27/23
+scrcmpdat, Screening survey date (date survey/for      str          0.0       354                                                      7/19/23
+scrcmpts, Screening Survey Completed Timestamp (f      str          2.1      2192                                                7/19/23 13:24
+scrstartts, Screening Survey Started Timestamp (f      str         10.4      2011                                                7/19/23 13:20
+sucmpdat, Substance use survey date                    str          0.0       427                                                      7/19/23
+sucmpts, Substance Use Survey Completed Timestamp      str          2.0      2213                                                7/19/23 13:36
+sustartts, Substance Use Survey Started Timestamp      str          8.0      2072                                                7/19/23 13:34
+viacmpdat, Ophthalmic survey date                      str          0.0       436                                                      7/19/23
+viacmpts, Ophthalmic Survey Completed Timestamp (      str          2.1      2215                                                7/19/23 13:41
+viaocmpdat, Date BCVA performed                        str          0.7      2251                                                7/27/23 16:11
+viastartts, Ophthalmic Survey Started Timestamp (      str          3.4      2186                                                7/19/23 13:41
+visdat, Planned date & time of in-person visit         str          0.0      1931                                                7/27/23 14:00

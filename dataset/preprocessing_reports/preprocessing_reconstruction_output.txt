@@ -1,0 +1,222 @@
+Starting shape: (2280, 589)
+MoCA features found: 31
+Shape after MoCA removal: (2280, 558)
+Redundant vital features found: 6
+sbp1_mmhg
+sbp2_mmhg
+dbp1_mmhg
+dbp2_mmhg
+heart_rate1_bpm
+heart_rate2_bpm
+
+Shape after redundant vital removal: (2280, 552)
+
+Summary vital features retained:
+sbp_mean -> True
+dbp_mean -> True
+heart_rate_mean -> True
+Anthropometric features to remove:
+height_cm
+weight_kg
+hip_cm
+waist_hip_ratio
+
+Retained:
+bmi -> True
+waist_cm -> True
+
+Shape after anthropometric preprocessing: (2280, 548)
+Kidney features to remove:
+egfr_estimated
+bun_creatinine_ratio
+urine_albumin_mgdl
+urine_creatinine_mgdl
+
+Kidney features retained:
+creatinine_mgdl -> True
+bun_mgdl -> True
+acr -> True
+
+Shape after kidney preprocessing: (2280, 544)
+Eye / ophthalmic features found: 77
+mlcsodfcl
+mlcsodlog
+mlcsodmiss
+mlcsosfcl
+mlcsoslog
+mlcsosmiss
+plcsodfcl
+plcsodlog
+plcsodmiss
+plcsosfcl
+plcsoslog
+plcsosmiss
+viaodaxi
+viaodcyl
+viaodmlog
+viaodmscore
+viaodplog
+viaodpscore
+viaodsph
+viaosaxi
+viaoscyl
+viaosmlog
+viaosmscore
+viaosplog
+viaospscore
+viaossph
+rtci_odd1, Cirrus-Disc Cube-200x200-OCT
+rtci_odd2, Cirrus-Disc 6x6-OCTA
+rtci_odm1, Cirrus-Mac Cube-512x128-OCT
+rtci_odm2, Cirrus-Macula 6x6-OCTA
+rtci_osd1, Cirrus-Disc Cube-200x200-OCT
+rtci_osd2, Cirrus-Disc 6x6-OCTA
+rtci_osm1, Cirrus-Mac Cube-512x128-OCT
+rtci_osm2, Cirrus-Macula 6x6-OCTA
+rtei_odfaf, Eidon-UWF Central-FAF
+rtei_odir, Eidon-UWF Central-IR
+rtei_osfaf, Eidon-UWF Central-FAF
+rtei_osir, Eidon-UWF Central-IR
+rtfl_od, FLIO-Mac-HS
+rtfl_os, FLIO-Mac-HS
+rtma_odm, M2-3D Macula 6x6-OCT
+rtma_odm1, M2-Mac 6x6-360x360-(rep3)-OCTA
+rtma_odw, M2-3D Wide(H) 12x9-OCT
+rtma_osm, M2-3D Macula 6x6-OCT
+rtma_osm1, M2-Mac 6x6-360x360-(rep3)-OCTA
+rtma_osw, M2-3D Wide(H) 12x9-OCT
+rtop_odd, OptoMed-Disc centered-CFP
+rtop_odm, OptoMed-Mac centered-CFP
+rtop_osd, OptoMed-Disc centered-CFP
+rtop_osm, OptoMed-Mac centered-CFP
+rtsm_odc, Eidon-UWF Central-CFP
+rtsm_odm, Eidon-Create Mosaic Image-CFP
+rtsm_odn, Eidon-UWF Nasal-CFP
+rtsm_odt, Eidon-UWF Temporal-CFP
+rtsm_osc, Eidon-UWF Central-CFP
+rtsm_osm, Eidon- Create Mosaic Image-CFP
+rtsm_osn, Eidon-UWF Nasal-CFP
+rtsm_ost, Eidon-UWF temporal-CFP
+rtso_odm, Spec-Mac-20x20-HS-512 lines-OCTA
+rtso_odo, Spec-ONH-RC-HR-OCT
+rtso_odp, Spec-PPole Mac-HR-61 lines-OCT
+rtso_osm, Spec-Mac-20x20-HS-512 lines-OCTA
+rtso_oso, Spec-ONH-RC-HR-OCT
+rtso_osp, Spec-PPole Mac-HR-61 lines-OCT
+rttr_odm1, Triton-Macula 6x6-OCTA
+rttr_odm2, Triton-Macula 12x12-OCTA
+rttr_odr, Triton-3D(H)+Radial 12x9-OCT
+rttr_osm1, Triton-Macula 6x6-OCTA
+rttr_osm2, Triton-Macula 12x12-OCTA
+rttr_osr, Triton-3D(H)+Radial 12x9-OCT
+via1, How much difficulty, if any, do you have in
+via2, How much difficulty, if any, do you have re
+via3, Because of your eyesight, how much difficul
+via4, When was the last time you had your eyes ex
+via5, You have indicated that you have not seen a
+via6, When was the last time you had an eye exam 
+viaomthd, Method used to complete form
+
+Shape after eye feature removal: (2280, 467)
+Removing: pulse_pressure
+Shape after pulse pressure removal: (2280, 466)
+Survey leakage features found: 9
+Removing: cmtrt_a1c, Do you take pills to control your A1C 
+Removing: cmtrt_glcs, Do you use other injections to contro
+Removing: cmtrt_insln, Do you inject insulin to control you
+Removing: cmtrt_lfst, Do you use lifestyle changes to contr
+Removing: mh_a1c, Elevated A1C levels (elevated blood sugar
+Removing: mh_dm_age, If yes, at what age were you first dia
+Removing: mhterm_dm1, Type I Diabetes
+Removing: mhterm_dm2, Type II Diabetes
+Removing: mhterm_predm, Pre-diabetes
+Shape after leakage removal: (2280, 457)
+Removed 10 CES-D individual items.
+Retained CES-D total score (cestl).
+DML features processed: 10
+Prefer-not-to-say responses converted to NaN: 190
+Diet features processed: 9
+777 responses converted to NaN: 45
+CGM features removed: 8
+Removing: cgm_n_readings
+Removing: cgm_n_days
+Removing: cgm_mean_manifest
+Removing: cgm_mean_match
+Removing: cgm_gmi
+Removing: cgm_mean_of_daily_means
+Removing: cgm_t_gt180
+Removing: cgm_t_140_180
+
+CGM features retained: 14
+Keeping: cgm_mean
+Keeping: cgm_std
+Keeping: cgm_cv
+Keeping: cgm_min
+Keeping: cgm_max
+Keeping: cgm_sd_of_daily_means
+Keeping: cgm_mean_of_daily_sds
+Keeping: cgm_day_mean_abs_diff
+Keeping: cgm_tbr_lt54
+Keeping: cgm_tbr_54_69
+Keeping: cgm_tir_70_180
+Keeping: cgm_tar_181_250
+Keeping: cgm_tar_gt250
+Keeping: cgm_titr_70_140
+Wearable features removed: 3
+Removing: wear_n_wear_days
+Removing: wear_total_steps
+Removing: wear_sleep_total_min
+
+Wearable features retained: 32
+Keeping: wear_heart_rate_day_mean
+Keeping: wear_heart_rate_day_sd
+Keeping: wear_heart_rate_night_mean
+Keeping: wear_heart_rate_night_sd
+Keeping: wear_heart_rate_mean_of_daily_means
+Keeping: wear_heart_rate_sd_of_daily_means
+Keeping: wear_heart_rate_mean_of_daily_sds
+Keeping: wear_respiratory_rate_day_mean
+Keeping: wear_respiratory_rate_day_sd
+Keeping: wear_respiratory_rate_night_mean
+Keeping: wear_respiratory_rate_night_sd
+Keeping: wear_respiratory_rate_mean_of_daily_means
+Keeping: wear_respiratory_rate_sd_of_daily_means
+Keeping: wear_respiratory_rate_mean_of_daily_sds
+Keeping: wear_stress_day_mean
+Keeping: wear_stress_day_sd
+Keeping: wear_stress_night_mean
+Keeping: wear_stress_night_sd
+Keeping: wear_stress_mean_of_daily_means
+Keeping: wear_stress_sd_of_daily_means
+Keeping: wear_stress_mean_of_daily_sds
+Keeping: wear_oxygen_sat_night_mean
+Keeping: wear_oxygen_sat_night_sd
+Keeping: wear_oxygen_sat_mean_of_nightly_means
+Keeping: wear_oxygen_sat_sd_of_nightly_means
+Keeping: wear_oxygen_sat_mean_of_nightly_sds
+Keeping: wear_calories_day_mean_daily
+Keeping: wear_calories_night_mean_daily
+Keeping: wear_calories_mean_daily
+Keeping: wear_steps_mean_daily
+Keeping: wear_sleep_mean_nightly_min
+Keeping: wear_sleep_sd_nightly_min
+
+Shape after wearable preprocessing: (2280, 436)
+
+Final shape: (2280, 436)
+Total columns removed: 153
+
+=== PREPROCESSING RECONSTRUCTION ===
+Original shape: (2280, 436)
+Reconstructed shape: (2280, 436)
+Dataset comparison: FAILED
+DataFrame.iloc[:, 56] (column name="diet1, How many times a week did you eat fast foo") are different
+
+DataFrame.iloc[:, 56] (column name="diet1, How many times a week did you eat fast foo") values are different (0.08772 %)
+[index]: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, ...]
+[left]:  [1.0, 0.0, 0.0, 0.0, nan, nan, 1.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, nan, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 1.0, 2.0, 2.0, 1.0, 1.0, 0.0, 1.0, 1.0, 2.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 2.0, 0.0, 0.0, 1.0, 0.0, 0.0, nan, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, ...]
+[right]: [1.0, 0.0, 0.0, 0.0, nan, nan, 1.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, nan, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 1.0, 2.0, 2.0, 1.0, 1.0, 0.0, 1.0, 1.0, 2.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 2.0, 0.0, 0.0, 1.0, 0.0, 0.0, nan, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, ...]
+At positional index 193, first diff: 777.0 != nan
+
+Saved: dataset\processed\multimodal_after_clinical_preprocessing_reconstructed.csv
+Original datasets unchanged.

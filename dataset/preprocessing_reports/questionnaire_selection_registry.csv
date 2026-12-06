@@ -1,0 +1,213 @@
+feature,field_id,retained_full,retained_reduced,decision
+"cestl, CESD-10 Score",cestl,True,True,Retained for subsequent assessment
+"cl_maristat, Marital Status",cl_maristat,True,True,Retained for subsequent assessment
+"cm_act, Have you taken acetaminophen medicines, s",cm_act,True,True,Retained for subsequent assessment
+"cm_ant, Have you taken antihistamines, such as co",cm_ant,True,True,Retained for subsequent assessment
+"cm_asp, Have you taken aspirin in the past 2 week",cm_asp,True,True,Retained for subsequent assessment
+"cm_dcg, Have you taken decongestants, such as col",cm_dcg,True,True,Retained for subsequent assessment
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",cm_ibp,True,True,Retained for subsequent assessment
+"cm_slp, Have you taken sleeping pills in the past",cm_slp,True,True,Retained for subsequent assessment
+"diet1, How many times a week did you eat fast foo",diet1,True,True,Retained for subsequent assessment
+"diet2, How many servings of fruit did you eat eac",diet2,True,True,Retained for subsequent assessment
+"diet3, How many servings of vegetables did you ea",diet3,True,True,Retained for subsequent assessment
+"diet4, How many regular sodas or glasses of sweet",diet4,True,True,Retained for subsequent assessment
+"diet5, How many times a week did you eat beans (l",diet5,True,True,Retained for subsequent assessment
+"diet6, How many times a week did you eat regular ",diet6,True,True,Retained for subsequent assessment
+"diet7, How many times a week did you eat desserts",diet7,True,True,Retained for subsequent assessment
+"diet8, How much margarine, butter, or meat fat do",diet8,True,True,Retained for subsequent assessment
+"diet9, How many servings of fruit juice did you d",diet9,True,True,Retained for subsequent assessment
+"dietscore, Diet score",dietscore,True,False,Unverified dietary scoring formula
+"dmlact, What would you consider your typical acti",dmlact,True,True,Retained for subsequent assessment
+"dmledu, How often would you say that you engage i",dmledu,True,True,Retained for subsequent assessment
+"dmlfeet, How often do you inspect your feet?",dmlfeet,True,True,Retained for subsequent assessment
+"dmlfrveg, In a typical day, how many servings of ",dmlfrveg,True,True,Retained for subsequent assessment
+"dmlgrain, In a typical day, how often do you cons",dmlgrain,True,True,Retained for subsequent assessment
+"dmlhex, How often would you say that you engage i",dmlhex,True,True,Retained for subsequent assessment
+"dmlmd, Which of the following options best descri",dmlmd,True,True,Retained for subsequent assessment
+"dmlpor, When reflecting on your typical eating ha",dmlpor,True,True,Retained for subsequent assessment
+"dmlsugar, When reflecting on your typical eating ",dmlsugar,True,True,Retained for subsequent assessment
+"dmlvex, In a typical week, how often do you engag",dmlvex,True,True,Retained for subsequent assessment
+"dri1, In an average week, how many days per week ",dri1,True,True,Retained for subsequent assessment
+"dri2, About how many miles did you personally dri",dri2,True,True,Retained for subsequent assessment
+"eos_ds, Did the subject complete the study?",eos_ds,True,False,Administrative study completion indicator
+"fh_dm2pt, Were either of your parents diagnosed w",fh_dm2pt,True,True,Retained for subsequent assessment
+"fh_dm2sb, Has a sibling been diagnosed with Type ",fh_dm2sb,True,True,Retained for subsequent assessment
+"food_insecurity_change_diet_frequency, How often ",food_insecurity_change_diet_frequency,True,True,Retained for subsequent assessment
+"mhoccur_ad, Dementia (Examples: Alzheimer's Disea",mhoccur_ad,True,True,Retained for subsequent assessment
+"mhoccur_amd, Age-related macular degeneration (AM",mhoccur_amd,True,True,Retained for subsequent assessment
+"mhoccur_ca, Cancer (any type)",mhoccur_ca,True,True,Retained for subsequent assessment
+"mhoccur_circ, Circulation problems (Examples: art",mhoccur_circ,True,True,Retained for subsequent assessment
+"mhoccur_clsh, High blood cholesterol",mhoccur_clsh,True,True,Retained for subsequent assessment
+"mhoccur_cns, Other neurological conditions",mhoccur_cns,True,True,Retained for subsequent assessment
+"mhoccur_cogn, Mild cognitive impairment (known as",mhoccur_cogn,True,True,Retained for subsequent assessment
+"mhoccur_crt, Cataracts (in one or both eyes)",mhoccur_crt,True,True,Retained for subsequent assessment
+"mhoccur_cvdot, Other heart issues (Examples: pace",mhoccur_cvdot,True,True,Retained for subsequent assessment
+"mhoccur_ded, Dry eye (in one or both eyes)",mhoccur_ded,True,True,Retained for subsequent assessment
+"mhoccur_ear, Hearing impairment",mhoccur_ear,True,True,Retained for subsequent assessment
+"mhoccur_fall, Have you fallen in the last 12 mont",mhoccur_fall,True,True,Retained for subsequent assessment
+"mhoccur_fallot, If so, how many times in the last",mhoccur_fallot,True,True,Retained for subsequent assessment
+"mhoccur_gi, Digestive problems (Examples: stomach",mhoccur_gi,True,True,Retained for subsequent assessment
+"mhoccur_glc, Glaucoma (in one or both eyes)",mhoccur_glc,True,True,Retained for subsequent assessment
+"mhoccur_hbp, High blood pressure",mhoccur_hbp,True,True,Retained for subsequent assessment
+"mhoccur_lbp, Low blood pressure",mhoccur_lbp,True,True,Retained for subsequent assessment
+"mhoccur_mi, Heart attack",mhoccur_mi,True,True,Retained for subsequent assessment
+"mhoccur_ms, Multiple sclerosis",mhoccur_ms,True,True,Retained for subsequent assessment
+"mhoccur_oa, Osteoporosis",mhoccur_oa,True,True,Retained for subsequent assessment
+"mhoccur_obs, Obesity",mhoccur_obs,True,True,Retained for subsequent assessment
+"mhoccur_pd, Parkinson's disease",mhoccur_pd,True,True,Retained for subsequent assessment
+"mhoccur_pdr, Diabetic retinopathy (in one or both",mhoccur_pdr,True,True,Retained for subsequent assessment
+"mhoccur_plm, Chronic pulmonary (lung) problems (E",mhoccur_plm,True,True,Retained for subsequent assessment
+"mhoccur_ra, Arthritis (joint pain)",mhoccur_ra,True,True,Retained for subsequent assessment
+"mhoccur_rnl, Kidney problems",mhoccur_rnl,True,True,Retained for subsequent assessment
+"mhoccur_rvo, Retinal vascular occlusion (""stroke ",mhoccur_rvo,True,True,Retained for subsequent assessment
+"mhoccur_strk, Stroke",mhoccur_strk,True,True,Retained for subsequent assessment
+"mhoccur_ua, Urinary problems (Examples: urinary t",mhoccur_ua,True,True,Retained for subsequent assessment
+"mhoccur_yn, Have you been diagnosed with any cond",mhoccur_yn,True,True,Retained for subsequent assessment
+"paate, How many hours since you last ate? (number",paate,True,True,Retained for subsequent assessment
+"paid_cml, Coping with complications of diabetes",paid_cml,True,False,Redundant with verified PAID-5 score
+"paid_dpr, Feeling depressed when you think about ",paid_dpr,True,False,Redundant with verified PAID-5 score
+"paid_eng, Feeling that diabetes is taking up too ",paid_eng,True,False,Redundant with verified PAID-5 score
+"paid_scrd, Feeling scared when you think about li",paid_scrd,True,False,Redundant with verified PAID-5 score
+"paid_wr, Worrying about the future and the possib",paid_wr,True,False,Redundant with verified PAID-5 score
+"paidscore, PAID score",paidscore,True,True,Retained for subsequent assessment
+"pdrx9, On a scale of 1-6, how stressful was this ",pdrx9,True,True,Retained for subsequent assessment
+"pxahc1, About how long has it been since you last",pxahc1,True,True,Retained for subsequent assessment
+"pxahc10, During the past 12 months, was there any",pxahc10,True,True,Retained for subsequent assessment
+"pxahc2, Was this a wellness visit, physical, or g",pxahc2,True,True,Retained for subsequent assessment
+"pxahc3, About how long has it been since you last",pxahc3,True,True,Retained for subsequent assessment
+"pxahc4, Is there a place that you USUALLY go to i",pxahc4,True,True,Retained for subsequent assessment
+"pxahc5, What kind of place is it/do you go to mos",pxahc5,True,True,Retained for subsequent assessment
+"pxahc7, During the past 12 months, how many times",pxahc7,True,True,Retained for subsequent assessment
+"pxahc8, During the past 12 months, have you been ",pxahc8,True,True,Retained for subsequent assessment
+"pxahc9, During the past 12 months, have you DELAY",pxahc9,True,True,Retained for subsequent assessment
+"pxdhc1, You are treated with less courtesy than o",pxdhc1,True,True,Retained for subsequent assessment
+"pxdhc2, You are treated with less respect than ot",pxdhc2,True,True,Retained for subsequent assessment
+"pxdhc3, You receive poorer service than others.",pxdhc3,True,True,Retained for subsequent assessment
+"pxdhc4, A doctor or nurse acts as if he or she th",pxdhc4,True,True,Retained for subsequent assessment
+"pxdhc5, A doctor or nurse acts as if he or she is",pxdhc5,True,True,Retained for subsequent assessment
+"pxdhc6, A doctor or nurse acts as if he or she is",pxdhc6,True,True,Retained for subsequent assessment
+"pxdhc7, You feel like a doctor or nurse is not li",pxdhc7,True,True,Retained for subsequent assessment
+"pxed1, What is the highest grade or level of scho",pxed1,True,True,Retained for subsequent assessment
+"pxep1, Is English your first language?",pxep1,True,True,Retained for subsequent assessment
+"pxep2, Do you speak another language at home?",pxep2,True,True,Retained for subsequent assessment
+"pxep3, Since you speak a language other than Engl",pxep3,True,True,Retained for subsequent assessment
+"pxfi1, The first statement is, ""The food that (I/",pxfi1,True,True,Retained for subsequent assessment
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",pxfi2,True,True,Retained for subsequent assessment
+"pxfi3, In the last year, did you and/or other adu",pxfi3,True,True,Retained for subsequent assessment
+"pxfi4, In the last 12 months, did you ever eat le",pxfi4,True,True,Retained for subsequent assessment
+"pxfi5, In the last 12 months, were you ever hungr",pxfi5,True,True,Retained for subsequent assessment
+"pxhi1, What is your living situation today?",pxhi1,True,True,Retained for subsequent assessment
+"pxhi2, Think about the place you live. Do you hav",pxhi2,True,True,Retained for subsequent assessment
+"pxhic1, Insurance through a current or former emp",pxhic1,True,True,Retained for subsequent assessment
+"pxhic2, Insurance purchased directly from an insu",pxhic2,True,True,Retained for subsequent assessment
+"pxhic3, Medicare, for people 65 and older, or peo",pxhic3,True,True,Retained for subsequent assessment
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",pxhic4,True,True,Retained for subsequent assessment
+"pxhic5, TRICARE or other military health care, in",pxhic5,True,True,Retained for subsequent assessment
+"pxhic7, Any other type of health insurance covera",pxhic7,True,True,Retained for subsequent assessment
+"pxji1, Thinking about the next 12 months, how lik",pxji1,True,True,Retained for subsequent assessment
+"pxji2, About how easy would it be for you to find",pxji2,True,True,Retained for subsequent assessment
+"pxne1, What is the main type of housing in your n",pxne1,True,True,Retained for subsequent assessment
+"pxne10, There are many interesting things to look",pxne10,True,True,Retained for subsequent assessment
+"pxne11, How many motor vehicles in working order ",pxne11,True,True,Retained for subsequent assessment
+"pxne12, There are many four-way intersections in ",pxne12,True,True,Retained for subsequent assessment
+"pxne13, The sidewalks in my neighborhood are well",pxne13,True,True,Retained for subsequent assessment
+"pxne14, Places for bicycling (such as bike paths)",pxne14,True,True,Retained for subsequent assessment
+"pxne15, There is so much traffic on the streets t",pxne15,True,True,Retained for subsequent assessment
+"pxne16, The crime rate in my neighborhood makes i",pxne16,True,True,Retained for subsequent assessment
+"pxne17, There are many places to go within easy w",pxne17,True,True,Retained for subsequent assessment
+"pxne2, Many shops, stores, markets or other place",pxne2,True,True,Retained for subsequent assessment
+"pxne3, It is within a 10-15 minute walk to a tran",pxne3,True,True,Retained for subsequent assessment
+"pxne4, There are sidewalks on most of the streets",pxne4,True,True,Retained for subsequent assessment
+"pxne5, There are facilities to bicycle in or near",pxne5,True,True,Retained for subsequent assessment
+"pxne6, My neighborhood has several free or low co",pxne6,True,True,Retained for subsequent assessment
+"pxne7, The crime rate in my neighborhood makes it",pxne7,True,True,Retained for subsequent assessment
+"pxne8, There is so much traffic on the streets th",pxne8,True,True,Retained for subsequent assessment
+"pxne9, I see many people being physically active ",pxne9,True,True,Retained for subsequent assessment
+"pxpa1, In the last 12 months, have you delayed ge",pxpa1,True,True,Retained for subsequent assessment
+"pxpa2, Did any other person in your household del",pxpa2,True,True,Retained for subsequent assessment
+"pxpa3, In the last 12 months, was there any time ",pxpa3,True,True,Retained for subsequent assessment
+"pxpa4, In the last 12 months, was there any time ",pxpa4,True,True,Retained for subsequent assessment
+"pxrd1, How often in the past year?",pxrd1,True,True,Retained for subsequent assessment
+"pxrd10, How often in the past year?",pxrd10,True,True,Retained for subsequent assessment
+"pxrd11, How often in your entire life?",pxrd11,True,True,Retained for subsequent assessment
+"pxrd12, On a scale of 1-6, how stressful was this",pxrd12,True,True,Retained for subsequent assessment
+"pxrd13, How often in the past year?",pxrd13,True,True,Retained for subsequent assessment
+"pxrd14, How often in your entire life?",pxrd14,True,True,Retained for subsequent assessment
+"pxrd15, On a scale of 1-6, how stressful was this",pxrd15,True,True,Retained for subsequent assessment
+"pxrd16, How often in the past year?",pxrd16,True,True,Retained for subsequent assessment
+"pxrd17, How often in your entire life?",pxrd17,True,True,Retained for subsequent assessment
+"pxrd18, On a scale of 1-6, how stressful was this",pxrd18,True,True,Retained for subsequent assessment
+"pxrd19, How often in the past year?",pxrd19,True,True,Retained for subsequent assessment
+"pxrd2, How often in your entire life?",pxrd2,True,True,Retained for subsequent assessment
+"pxrd20, How often in your entire life?",pxrd20,True,True,Retained for subsequent assessment
+"pxrd21, On a scale of 1-6, how stressful was this",pxrd21,True,True,Retained for subsequent assessment
+"pxrd22, How often in the past year?",pxrd22,True,True,Retained for subsequent assessment
+"pxrd23, How often in your entire life?",pxrd23,True,True,Retained for subsequent assessment
+"pxrd24, On a scale of 1-6, how stressful was this",pxrd24,True,True,Retained for subsequent assessment
+"pxrd25, How often in the past year?",pxrd25,True,True,Retained for subsequent assessment
+"pxrd26, How often in your entire life?",pxrd26,True,True,Retained for subsequent assessment
+"pxrd27, On a scale of 1-6, how stressful was this",pxrd27,True,True,Retained for subsequent assessment
+"pxrd28, How often in the past year?",pxrd28,True,True,Retained for subsequent assessment
+"pxrd29, How often in your entire life?",pxrd29,True,True,Retained for subsequent assessment
+"pxrd3, On a scale of 1-6, how stressful was this ",pxrd3,True,True,Retained for subsequent assessment
+"pxrd30, On a scale of 1-6, how stressful was this",pxrd30,True,True,Retained for subsequent assessment
+"pxrd31, How often in the past year?",pxrd31,True,True,Retained for subsequent assessment
+"pxrd32, How often in your entire life?",pxrd32,True,True,Retained for subsequent assessment
+"pxrd33, On a scale of 1-6, how stressful was this",pxrd33,True,True,Retained for subsequent assessment
+"pxrd34, How often in the past year?",pxrd34,True,True,Retained for subsequent assessment
+"pxrd35, How often in your entire life?",pxrd35,True,True,Retained for subsequent assessment
+"pxrd36, On a scale of 1-6, how stressful was this",pxrd36,True,True,Retained for subsequent assessment
+"pxrd37, How often in the past year?",pxrd37,True,True,Retained for subsequent assessment
+"pxrd38, How often in your entire life?",pxrd38,True,True,Retained for subsequent assessment
+"pxrd39, On a scale of 1-6, how stressful was this",pxrd39,True,True,Retained for subsequent assessment
+"pxrd4, How often in the past year?",pxrd4,True,True,Retained for subsequent assessment
+"pxrd40, How often in the past year?",pxrd40,True,True,Retained for subsequent assessment
+"pxrd41, How often in your entire life?",pxrd41,True,True,Retained for subsequent assessment
+"pxrd42, On a scale of 1-6, how stressful was this",pxrd42,True,True,Retained for subsequent assessment
+"pxrd43, How often in the past year?",pxrd43,True,True,Retained for subsequent assessment
+"pxrd44, How often in your entire life?",pxrd44,True,True,Retained for subsequent assessment
+"pxrd45, On a scale of 1-6, how stressful was this",pxrd45,True,True,Retained for subsequent assessment
+"pxrd46, How often in the past year?",pxrd46,True,True,Retained for subsequent assessment
+"pxrd47, How often in your entire life?",pxrd47,True,True,Retained for subsequent assessment
+"pxrd48, On a scale of 1-6, how stressful was this",pxrd48,True,True,Retained for subsequent assessment
+"pxrd49, How often in the past year?",pxrd49,True,True,Retained for subsequent assessment
+"pxrd5, How often in your entire life?",pxrd5,True,True,Retained for subsequent assessment
+"pxrd50, How often in your entire life?",pxrd50,True,True,Retained for subsequent assessment
+"pxrd51, On a scale of 1-6, how stressful was this",pxrd51,True,True,Retained for subsequent assessment
+"pxrd52, In the Past Year?",pxrd52,True,True,Retained for subsequent assessment
+"pxrd53, In your entire life?",pxrd53,True,True,Retained for subsequent assessment
+"pxrd54, On a scale of 1-6, how stressful was this",pxrd54,True,True,Retained for subsequent assessment
+"pxrd6, On a scale of 1-6, how stressful was this ",pxrd6,True,True,Retained for subsequent assessment
+"pxrd7, How often in the past year?",pxrd7,True,True,Retained for subsequent assessment
+"pxrd8, How often in your entire life?",pxrd8,True,True,Retained for subsequent assessment
+"studyid, Participant Study ID",studyid,True,False,Administrative participant identifier
+"sualcage, At what age did you start drinking alco",sualcage,True,True,Retained for subsequent assessment
+"sualcdrv, Do you drive after having a drink, even",sualcdrv,True,True,Retained for subsequent assessment
+"sualckncf, Have you ever consumed alcohol?",sualckncf,True,True,Retained for subsequent assessment
+"subrdosfr, During the average week, how many 12 o",subrdosfr,True,True,Retained for subsequent assessment
+"subrkncf, Have you had any beer or ale in the pas",subrkncf,True,True,Retained for subsequent assessment
+"sulqdosfr, During the average week, how many 1.5 ",sulqdosfr,True,True,Retained for subsequent assessment
+"sulqkncf, Have you had any liquor in the past yea",sulqkncf,True,True,Retained for subsequent assessment
+"sumrjcdur, Do you use marijuana now?",sumrjcdur,True,True,Retained for subsequent assessment
+"sumrjceddur, How many total years have you used m",sumrjceddur,True,True,Retained for subsequent assessment
+"sumrjfr, When you used marijuana, approximately h",sumrjfr,True,True,Retained for subsequent assessment
+"sumrjkncf, Have you ever used marijuana (cannabis",sumrjkncf,True,True,Retained for subsequent assessment
+"sumrjstage, At what age did you start using marij",sumrjstage,True,True,Retained for subsequent assessment
+"sumrjtrt, In what form do you usually use marijua",sumrjtrt,True,True,Retained for subsequent assessment
+"susmkcdur, Do you smoke now?",susmkcdur,True,True,Retained for subsequent assessment
+"susmkdosfr, On average how many cigarettes do/did",susmkdosfr,True,True,Retained for subsequent assessment
+"susmkncf, Have you smoked at least 100 cigarettes",susmkncf,True,True,Retained for subsequent assessment
+"susmkstaage, At what age did you start smoking? (",susmkstaage,True,True,Retained for subsequent assessment
+"susmkstoage, How many total years have you smoked",susmkstoage,True,True,Retained for subsequent assessment
+"suvpcdur, Do you vape or use e-cigarettes now?",suvpcdur,True,True,Retained for subsequent assessment
+"suvpdosfr, When you vaped or used e-cigarettes, a",suvpdosfr,True,True,Retained for subsequent assessment
+"suvpkncf1, Have you ever vaped or used e-cigarett",suvpkncf1,True,True,Retained for subsequent assessment
+"suvpstage, At what age did you start vaping or us",suvpstage,True,True,Retained for subsequent assessment
+"suvptoage, How many total years have you vaped or",suvptoage,True,True,Retained for subsequent assessment
+"suvptoyr, How many total years have you consumed ",suvptoyr,True,True,Retained for subsequent assessment
+"suwndosfr, During the average week, how many 5 oz",suwndosfr,True,True,Retained for subsequent assessment
+"suwnkncf, Have you had any wine in the past year?",suwnkncf,True,True,Retained for subsequent assessment
+test_upload_date,test_upload_date,True,True,Retained for subsequent assessment
+years_of_education,years_of_education,True,True,Retained for subsequent assessment
+"dvamwstdat, Date device given to participant",dvamwstdat,True,True,Retained for subsequent assessment
+"dvenvstdat, Date device given to participant",dvenvstdat,True,True,Retained for subsequent assessment

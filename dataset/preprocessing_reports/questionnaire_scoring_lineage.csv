@@ -1,0 +1,171 @@
+cell,cell_type,source
+37,code,"def remove_cesd_individual_items(df):
+    """"""
+    Remove the 10 individual CES-D questionnaire items,
+    retaining the original CES-D-10 total score (cestl).
+    """"""
+    df = df.copy()
+
+    ces_item_names = {f""ces{i}"" for i in range(1, 11)}
+
+    cols_to_drop = [
+        col for col in df.columns
+        if col.split("","")[0].strip() in ces_item_names
+    ]
+
+    df = df.drop(columns=cols_to_drop)
+
+    print(f""Removed {len(cols_to_drop)} CES-D individual items."")
+    print(""Retained CES-D total score (cestl)."")
+
+    return df"
+39,markdown,"### PAID-5 Questionnaire Preprocessing
+
+- Retained 5 individual items and `paidscore`.
+- Verified valid item responses (`0–4`) and total score (`0–20`).
+- Confirmed `paidscore` matches the five-item sum for all 2,207 complete records.
+- No `777` codes detected; missing values already represented as `NaN`.
+- Identified a likely duplicate-item error in the OMOP mapping formula; recorded scores are correct.
+- Flagged all PAID-5 features for exclusion from early T2D detection models due to potential diagnosis-related leakage."
+40,code,"def remove_paid_features(df):
+    """"""Remove PAID-5 items and total score for diabetes-status prediction.""""""
+    df = df.copy()
+
+    paid_names = {
+        ""paid_cml"",
+        ""paid_dpr"",
+        ""paid_eng"",
+        ""paid_scrd"",
+        ""paid_wr"",
+        ""paidscore"",
+    }
+
+    cols_to_drop = [
+        col for col in df.columns
+        if col.split("","")[0].strip() in paid_names
+    ]
+
+    return df.drop(columns=cols_to_drop)"
+63,code,"import numpy as np
+import pandas as pd
+
+diet_cols = [f""diet{i}"" for i in range(1, 10)]
+
+substance_cols = [
+    ""susmkcdur"",
+    ""subrkncf"",
+    ""suwnkncf"",
+    ""sulqkncf"",
+    ""suvpkncf1""
+]
+
+# Check whether the required variables are available
+required = diet_cols + substance_cols + [""dietscore""]
+
+col_map = {
+    col.split("","")[0].strip(): col
+    for col in processed.columns
+}
+
+missing = [col for col in required if col not in col_map]
+
+print(""Missing variables:"", missing)
+
+if not missing:
+    d = processed[[col_map[c] for c in required]].copy()
+    d.columns = required
+
+    complete = d[d[diet_cols + [""dietscore""]].notna().all(axis=1)].copy()
+
+    raw_sum = complete[diet_cols].sum(axis=1)
+
+    adjustment = (
+        complete[substance_cols].eq(1).any(axis=1)
+    ).astype(int) * 20
+
+    expected_score = raw_sum - adjustment
+
+    print(""Complete diet records:"", len(complete))
+    print(""Matches documented formula:"",
+          (complete[""dietscore""] == expected_score).sum())
+    print(""Mismatches:"",
+          (complete[""dietscore""] != expected_score).sum())
+
+    print(""\nAdjustment distribution:"")
+    print(adjustment.value_counts().sort_index())"
+64,code,"# Examine the score before and after adjustment
+diet_check = pd.DataFrame({
+    ""raw_diet_sum"": raw_sum,
+    ""adjustment"": adjustment,
+    ""recorded_dietscore"": complete[""dietscore""]
+})
+
+print(""Score ranges:"")
+print(diet_check.agg([""min"", ""max"", ""mean""]).round(2))
+
+print(""\nRecorded diet scores by adjustment:"")
+print(
+    diet_check.groupby(""adjustment"")[""recorded_dietscore""]
+    .agg([""count"", ""min"", ""max"", ""mean""])
+    .round(2)
+)"
+66,code,"# PAID-5 score validation
+paid_items = [
+    ""paid_scrd"",
+    ""paid_dpr"",
+    ""paid_wr"",
+    ""paid_eng"",
+    ""paid_cml""
+]
+
+required = paid_items + [""paidscore""]
+
+# Match column names, including descriptive labels
+col_map = {
+    col.split("","")[0].strip(): col
+    for col in processed.columns
+}
+
+missing = [c for c in required if c not in col_map]
+print(""Missing variables:"", missing)
+
+if not missing:
+    paid = processed[[col_map[c] for c in required]].copy()
+    paid.columns = required
+
+    # Only evaluate records with all five items and score available
+    complete = paid.dropna(subset=required).copy()
+
+    # Exclude refusal codes from validation
+    complete = complete[
+        ~complete[required].eq(777).any(axis=1)
+    ].copy()
+
+    # Correct five-item formula
+    complete[""sum_5""] = complete[paid_items].sum(axis=1)
+
+    # Formula shown in OMOP mapping table (paid_dpr duplicated)
+    complete[""sum_omop""] = (
+        complete[""sum_5""] + complete[""paid_dpr""]
+    )
+
+    print(""\nComplete valid records:"", len(complete))
+
+    print(""\nMatches correct 5-item sum:"",
+          complete[""paidscore""].eq(complete[""sum_5""]).sum())
+
+    print(""Matches documented OMOP formula:"",
+          complete[""paidscore""].eq(complete[""sum_omop""]).sum())
+
+    print(""\nScore differences from correct 5-item sum:"")
+    print(
+        (complete[""paidscore""] - complete[""sum_5""])
+        .value_counts()
+        .sort_index()
+    )"
+67,code,"print(""PAID-5 response distributions:\n"")
+
+for col in paid_items + [""paidscore""]:
+    print(f""{col}:"")
+    print(paid[col].value_counts(dropna=False).sort_index())
+    print()"

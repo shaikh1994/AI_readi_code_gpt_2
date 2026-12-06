@@ -1,0 +1,10 @@
+child_field,candidate_exclusion_conditions,total_missing,candidate_structural_missing,remaining_missing,nonapplicable_answered,candidate_structural_pct
+pxep3,"[('pxep1', 1), ('pxep2', 0)]",1949,1725,224,0,88.50692662904054
+subrdosfr,"[('sualckncf', 0), ('subrkncf', 0)]",1280,1258,22,0,98.28125
+sulqdosfr,"[('sualckncf', 0), ('sulqkncf', 0)]",1142,1118,24,0,97.8984238178634
+suwndosfr,"[('sualckncf', 0), ('suwnkncf', 0)]",1080,1058,22,0,97.96296296296296
+sumrjcdur,"[('sumrjkncf', 0)]",1651,829,822,0,50.21199273167777
+sumrjceddur,"[('sumrjkncf', 0)]",1651,829,822,0,50.21199273167777
+sumrjfr,"[('sumrjkncf', 0)]",1652,829,823,0,50.181598062953995
+sumrjstage,"[('sumrjkncf', 0)]",1651,829,822,0,50.21199273167777
+sumrjtrt,"[('sumrjkncf', 0)]",1651,829,822,0,50.21199273167777

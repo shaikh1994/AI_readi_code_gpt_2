@@ -1,0 +1,129 @@
+=== CORRECTED CGM PREPROCESSING ===
+Coverage threshold: 70%
+Minimum qualifying days: 7
+Summary shape: (2280, 19)
+Daily shape: (24028, 12)
+QC shape: (2280, 25)
+
+=== PARTICIPANT STATUS ===
+status
+eligible                 2163
+insufficient_coverage      82
+no_file                    35
+
+=== RECORD CLEANING TOTALS ===
+n_raw                    6194153.0
+n_invalid                      2.0
+n_duplicates_removed          40.0
+n_conflicting_records       1840.0
+n_clean                  6192271.0
+n_high                     34449.0
+n_low                       5183.0
+n_numeric                6152639.0
+
+=== DAILY COVERAGE ===
+       n_readings  unique_slots  expected_slots  coverage_pct  censored_pct
+count  24028.0000     24028.000      24028.0000    24028.0000    24028.0000
+mean     257.7106       257.710        287.9930       89.4848        0.7160
+std       62.8653        62.865          0.9354       21.8262        5.8135
+min        2.0000         2.000        276.0000        0.6944        0.0000
+25%      287.0000       287.000        288.0000       99.6528        0.0000
+50%      288.0000       288.000        288.0000      100.0000        0.0000
+75%      288.0000       288.000        288.0000      100.0000        0.0000
+max      288.0000       288.000        300.0000      100.0000      100.0000
+
+=== COVERAGE SENSITIVITY ===
+ coverage_threshold  min_3_days  min_5_days  min_7_days  min_10_days
+                 50        2230        2212        2174         1147
+                 60        2226        2204        2166          137
+                 70        2225        2204        2163            9
+                 80        2225        2202        2158            8
+                 90        2222        2201        2140            6
+                 95        2220        2191        2118            3
+                100        2204        2137        1962            3
+
+=== ELIGIBLE PARTICIPANT QC ===
+         n_clean  n_recorded_days  n_qualifying_days  recording_span_days  max_gap_hours  censored_pct
+count  2163.0000        2163.0000          2163.0000            2163.0000      2163.0000     2163.0000
+mean   2812.6755          10.8946             8.9182               9.8032         0.5944        0.6198
+std     124.1800           0.4460             0.3678               0.4321         2.9715        4.5864
+min    2037.0000           8.0000             7.0000               7.1146         0.0833        0.0000
+25%    2833.0000          11.0000             9.0000               9.9132         0.0836        0.0000
+50%    2855.0000          11.0000             9.0000               9.9132         0.1667        0.0000
+75%    2856.0000          11.0000             9.0000               9.9132         0.5833        0.0000
+max    3670.0000          14.0000            12.0000              13.6181        76.1639       87.9283
+
+=== CENSORING SENSITIVITY ===
+       numeric_only_mean  boundary_mean  numeric_only_sd  boundary_sd  numeric_only_cv  boundary_cv  mean_change_due_to_censoring
+count          2163.0000      2163.0000        2163.0000    2163.0000        2163.0000    2163.0000                     2163.0000
+mean            135.5082       135.9466          26.9228      27.1621          19.4787      19.5832                        0.4384
+std              36.7755        39.0391          12.0729      12.5471           5.3371       5.4145                        3.8725
+min              77.2517        77.2386           7.7481       7.7781           5.0033       2.7889                      -16.7595
+25%             113.3622       113.3439          18.6333      18.7179          15.7859      15.8418                        0.0000
+50%             124.7446       124.7237          22.9602      22.9824          18.4405      18.5467                        0.0000
+75%             145.0352       145.0352          31.8004      31.9248          22.2212      22.3239                        0.0000
+max             372.4516       396.6745         106.9900     108.0421          46.0622      48.0474                       57.7822
+
+=== ELIGIBLE PARTICIPANTS BY CENSORING THRESHOLD ===
+Censoring > 0%: 456
+Censoring > 1%: 104
+Censoring > 5%: 39
+Censoring > 10%: 31
+Censoring > 20%: 21
+Censoring > 50%: 5
+Censoring > 75%: 1
+Censoring > 90%: 0
+
+=== CORRECTED FEATURE DISTRIBUTIONS ===
+                          count      mean      std       min       25%       50%       75%       max
+cgm_mean                 2163.0  135.9466  39.0391   77.2386  113.3439  124.7237  145.0352  396.6745
+cgm_std                  2163.0   27.1621  12.5471    7.7781   18.7179   22.9824   31.9248  108.0421
+cgm_cv                   2163.0   19.5832   5.4145    2.7889   15.8418   18.5467   22.3239   48.0474
+cgm_min                  2163.0   66.9884  24.2212   40.0000   48.0000   66.0000   78.5000  323.0000
+cgm_max                  2163.0  247.3158  63.8584  110.0000  200.0000  231.0000  280.0000  400.0000
+cgm_gmi                  2163.0    6.5618   0.9338    5.1575    6.0212    6.2934    6.7792   12.7985
+cgm_tbr_lt54             2163.0    0.1947   0.8472    0.0000    0.0000    0.0000    0.0701   20.9916
+cgm_tbr_54_69            2163.0    0.5401   1.3889    0.0000    0.0000    0.0702    0.4553   18.3681
+cgm_tir_70_180           2163.0   87.0402  21.1365    0.0000   86.2776   96.2403   98.7713  100.0000
+cgm_tar_181_250          2163.0    8.6319  12.7819    0.0000    0.4916    2.5210   11.3445   71.9790
+cgm_tar_gt250            2163.0    3.5930  13.2046    0.0000    0.0000    0.0000    0.5640  100.0000
+cgm_titr_70_140          2163.0   67.7760  28.3421    0.0000   51.5056   78.7115   89.9160   99.8249
+cgm_t_140_180            2163.0   19.2642  14.6629    0.0000    7.4640   15.4900   28.3406   81.0673
+cgm_t_gt180              2163.0   12.2250  21.3181    0.0000    0.5252    2.5750   12.6812  100.0000
+cgm_mean_of_daily_means  2163.0  135.7971  39.1969   77.3522  113.1335  124.7849  144.9616  396.6072
+cgm_sd_of_daily_means    2163.0    9.0178   7.0195    1.2147    4.9974    6.8870   10.1539   84.9140
+cgm_mean_of_daily_sds    2163.0   24.4016  10.8421    6.6821   16.9236   21.0109   29.1914   82.0569
+cgm_day_mean_abs_diff    2163.0    8.1459   6.4418    1.1050    4.4898    6.1424    9.1612   61.1965
+
+=== FEATURE MISSINGNESS (%) ===
+cgm_mean                   5.1316
+cgm_std                    5.1316
+cgm_cv                     5.1316
+cgm_min                    5.1316
+cgm_max                    5.1316
+cgm_gmi                    5.1316
+cgm_tbr_lt54               5.1316
+cgm_tbr_54_69              5.1316
+cgm_tir_70_180             5.1316
+cgm_tar_181_250            5.1316
+cgm_tar_gt250              5.1316
+cgm_titr_70_140            5.1316
+cgm_t_140_180              5.1316
+cgm_t_gt180                5.1316
+cgm_mean_of_daily_means    5.1316
+cgm_sd_of_daily_means      5.1316
+cgm_mean_of_daily_sds      5.1316
+cgm_day_mean_abs_diff      5.1316
+
+=== ELIGIBILITY BY CLINICAL SITE ===
+status         eligible  insufficient_coverage  no_file
+clinical_site                                          
+UAB                 740                     51        9
+UCSD                649                     15       18
+UW                  774                     16        8
+
+=== VALIDATION ===
+Participant uniqueness: PASSED
+Cohort preservation: PASSED
+Daily coverage bounds: PASSED
+Glucose range percentages sum to 100: PASSED

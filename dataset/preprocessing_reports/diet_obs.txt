@@ -1,0 +1,100 @@
+['diet1, How many times a week did you eat fast foo', 'diet2, How many servings of fruit did you eat eac', 'diet3, How many servings of vegetables did you ea', 'diet4, How many regular sodas or glasses of sweet', 'diet5, How many times a week did you eat beans (l', 'diet6, How many times a week did you eat regular ', 'diet7, How many times a week did you eat desserts', 'diet8, How much margarine, butter, or meat fat do', 'diet9, How many servings of fruit juice did you d', 'dietscore, Diet score']
+       diet1, How many times a week did you eat fast foo  \
+count                                        2201.000000   
+mean                                            0.597001   
+std                                             0.656970   
+min                                             0.000000   
+25%                                             0.000000   
+50%                                             1.000000   
+75%                                             1.000000   
+max                                             2.000000   
+
+       diet2, How many servings of fruit did you eat eac  \
+count                                        2168.000000   
+mean                                            1.641605   
+std                                             0.558744   
+min                                             0.000000   
+25%                                             1.000000   
+50%                                             2.000000   
+75%                                             2.000000   
+max                                             2.000000   
+
+       diet3, How many servings of vegetables did you ea  \
+count                                        2197.000000   
+mean                                            1.464269   
+std                                             0.630308   
+min                                             0.000000   
+25%                                             1.000000   
+50%                                             2.000000   
+75%                                             2.000000   
+max                                             2.000000   
+
+       diet4, How many regular sodas or glasses of sweet  \
+count                                        2193.000000   
+mean                                            0.216598   
+std                                             0.509094   
+min                                             0.000000   
+25%                                             0.000000   
+50%                                             0.000000   
+75%                                             0.000000   
+max                                             2.000000   
+
+       diet5, How many times a week did you eat beans (l  \
+count                                        2200.000000   
+mean                                            0.524545   
+std                                             0.677943   
+min                                             0.000000   
+25%                                             0.000000   
+50%                                             0.000000   
+75%                                             1.000000   
+max                                             2.000000   
+
+       diet6, How many times a week did you eat regular   \
+count                                        2201.000000   
+mean                                            0.525670   
+std                                             0.643428   
+min                                             0.000000   
+25%                                             0.000000   
+50%                                             0.000000   
+75%                                             1.000000   
+max                                             2.000000   
+
+       diet7, How many times a week did you eat desserts  \
+count                                        2200.000000   
+mean                                            0.688182   
+std                                             0.718144   
+min                                             0.000000   
+25%                                             0.000000   
+50%                                             1.000000   
+75%                                             1.000000   
+max                                             2.000000   
+
+       diet8, How much margarine, butter, or meat fat do  \
+count                                        2200.000000   
+mean                                            0.653636   
+std                                             0.633343   
+min                                             0.000000   
+25%                                             0.000000   
+50%                                             1.000000   
+75%                                             1.000000   
+max                                             2.000000   
+
+       diet9, How many servings of fruit juice did you d  \
+count                                        2196.000000   
+mean                                            0.188525   
+std                                             0.448714   
+min                                             0.000000   
+25%                                             0.000000   
+50%                                             0.000000   
+75%                                             0.000000   
+max                                             2.000000   
+
+       dietscore, Diet score  
+count            2176.000000  
+mean               -6.840074  
+std                 9.619098  
+min               -20.000000  
+25%               -14.000000  
+50%               -12.000000  
+75%                 4.000000  
+max                17.000000  

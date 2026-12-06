@@ -1,0 +1,163 @@
+=== FINAL SPO2 PREPROCESSING ===
+Screening range: 70-100%
+Nighttime: 22:00-06:59 local time
+Grouping: local calendar date
+Minimum distinct hours: 4
+Minimum distinct minutes: 120
+Minimum eligible dates: 3
+
+=== FINAL PARTICIPANT STATUS ===
+status
+processed                    1503
+no_records                    546
+insufficient_valid_nights     105
+file_missing                   96
+no_nighttime_records           20
+no_plausible_records           10
+
+=== RECORD-LEVEL QC ===
+raw_records                    3029338
+missing_values                    2670
+zero_records                         0
+negative_records                     0
+above_100                          199
+positive_below_70                    2
+duplicates_removed                1824
+conflicting_timestamps             185
+conflicting_records_removed        370
+plausible_records_70           3024273
+plausible_records_80           3003423
+timezone_mismatch                    0
+
+=== NIGHTTIME ELIGIBILITY ===
+Candidate dates: 16014
+Accepted dates: 13406
+Excluded dates: 2608
+Accepted measurements: 2726731
+Eligible participants: 1503
+Missing participants: 777
+
+Exclusion reasons:
+exclusion_reason
+accepted                          13406
+insufficient_minutes               1648
+insufficient_hours_and_minutes      841
+insufficient_hours                  119
+
+=== FINAL FEATURE DISTRIBUTIONS ===
+                                        count    mean    std     min      1%      5%     25%     50%     75%     95%     99%     max
+wear_oxygen_sat_night_mean             1503.0  91.351  1.829  82.291  86.585  88.290  90.146  91.484  92.583  94.166  95.253  96.612
+wear_oxygen_sat_night_sd               1503.0   3.554  0.808   1.189   1.893   2.281   3.006   3.517   4.052   4.982   5.753   6.734
+wear_oxygen_sat_mean_of_nightly_means  1503.0  91.343  1.822  82.433  86.665  88.268  90.132  91.479  92.585  94.157  95.255  96.630
+wear_oxygen_sat_sd_of_nightly_means    1503.0   1.480  0.601   0.136   0.480   0.674   1.066   1.400   1.778   2.549   3.496   4.509
+wear_oxygen_sat_mean_of_nightly_sds    1503.0   3.172  0.721   1.041   1.636   2.023   2.685   3.144   3.635   4.396   5.017   5.874
+wear_spo2_n_valid_nights               2280.0   5.880  4.576   0.000   0.000   0.000   0.000   7.500  10.000  11.000  12.000  28.000
+
+=== ELIGIBLE PARTICIPANT COVERAGE ===
+count    1503.000
+mean        8.844
+std         2.420
+min         3.000
+1%          3.000
+5%          4.000
+25%         8.000
+50%         9.000
+75%        11.000
+95%        11.000
+99%        13.000
+max        28.000
+
+=== FINAL FEATURE MISSINGNESS ===
+                                       available  missing  missing_pct
+person_id                                   2280        0        0.000
+wear_oxygen_sat_night_mean                  1503      777       34.079
+wear_oxygen_sat_night_sd                    1503      777       34.079
+wear_oxygen_sat_mean_of_nightly_means       1503      777       34.079
+wear_oxygen_sat_sd_of_nightly_means         1503      777       34.079
+wear_oxygen_sat_mean_of_nightly_sds         1503      777       34.079
+wear_spo2_n_valid_nights                    2280        0        0.000
+
+=== FINAL FEATURE CORRELATIONS ===
+                                       wear_oxygen_sat_night_mean  wear_oxygen_sat_night_sd  wear_oxygen_sat_mean_of_nightly_means  wear_oxygen_sat_sd_of_nightly_means  wear_oxygen_sat_mean_of_nightly_sds
+wear_oxygen_sat_night_mean                                  1.000                    -0.402                                  0.999                               -0.255                               -0.414
+wear_oxygen_sat_night_sd                                   -0.402                     1.000                                 -0.404                                0.680                                0.958
+wear_oxygen_sat_mean_of_nightly_means                       0.999                    -0.404                                  1.000                               -0.259                               -0.416
+wear_oxygen_sat_sd_of_nightly_means                        -0.255                     0.680                                 -0.259                                1.000                                0.466
+wear_oxygen_sat_mean_of_nightly_sds                        -0.414                     0.958                                 -0.416                                0.466                                1.000
+
+=== SENSITIVITY ANALYSIS ===
+                      criterion  lower_bound  min_hours  min_minutes  min_nights  retained_nights  eligible_participants  missing_participants  mean_spo2  median_spo2  between_night_sd  within_night_sd
+                      Any valid           70          1            1           3            16014                   1584                   696     91.407       91.499             1.565            3.104
+               Relaxed coverage           70          2           60           3            15159                   1561                   719     91.358       91.460             1.524            3.156
+             Relaxed coverage 2           70          3           90           3            14484                   1542                   738     91.340       91.452             1.503            3.169
+                        Primary           70          4          120           3            13406                   1503                   777     91.343       91.479             1.480            3.172
+             Primary + 5 nights           70          4          120           5            13406                   1389                   891     91.385       91.523             1.480            3.168
+              Stricter coverage           70          4          150           3            11898                   1431                   849     91.360       91.500             1.438            3.148
+            Stricter coverage 2           70          4          180           3             9655                   1280                  1000     91.418       91.541             1.357            3.075
+   Stricter coverage + 5 nights           70          4          180           5             9655                   1018                  1262     91.540       91.692             1.364            3.028
+     Alternative lower boundary           80          4          120           3            13327                   1503                   777     91.443       91.542             1.406            3.063
+Alternative boundary + 5 nights           80          4          120           5            13327                   1380                   900     91.495       91.588             1.407            3.056
+
+=== ALTERNATIVE RANGE PARTICIPANT OVERLAP ===
+Participants eligible in both: 1503
+Primary only: 0
+Alternative only: 0
+
+=== ORIGINAL VS CORRECTED FEATURES ===
+                              feature  original_available  corrected_available  paired_participants  original_paired_mean  corrected_paired_mean  mean_difference  median_difference  mean_absolute_difference  median_absolute_difference  max_absolute_difference  correlation
+           wear_oxygen_sat_night_mean                1608                 1503                 1503               91.3704                91.3512          -0.0193                0.0                    0.0944                      0.0147                   2.1266       0.9938
+             wear_oxygen_sat_night_sd                1599                 1503                 1503                3.5741                 3.5536          -0.0205                0.0                    0.0591                      0.0065                   1.9717       0.9835
+wear_oxygen_sat_mean_of_nightly_means                1608                 1503                 1503               91.3931                91.3433          -0.0498                0.0                    0.1781                      0.0378                   3.2668       0.9802
+  wear_oxygen_sat_sd_of_nightly_means                1593                 1503                 1503                1.5568                 1.4795          -0.0773                0.0                    0.1513                      0.0309                   3.3534       0.8535
+  wear_oxygen_sat_mean_of_nightly_sds                1599                 1503                 1503                3.1352                 3.1723           0.0372                0.0                    0.0996                      0.0201                   1.9024       0.9585
+
+=== EXPLORATORY FEATURE DISTRIBUTIONS ===
+                                        count    mean     std     min      1%      5%      25%      50%      75%      95%      99%      max
+wear_spo2_night_pct_readings_below_90  1503.0  29.547  18.025   0.115   1.480   5.091   15.206   27.031   41.560   63.307   78.338   98.842
+wear_spo2_night_pct_readings_below_95  1503.0  78.574  15.053   8.110  29.867  49.094   71.283   82.038   89.809   96.222   99.234  100.000
+wear_spo2_night_min                    1503.0  77.349   4.031  70.000  70.000  71.000   74.000   78.000   80.000   84.000   86.000   89.000
+wear_spo2_night_max                    1503.0  99.882   0.608  92.000  97.000  99.000  100.000  100.000  100.000  100.000  100.000  100.000
+
+=== EXPLORATORY FEATURE CORRELATIONS ===
+                                       wear_oxygen_sat_night_mean  wear_oxygen_sat_night_sd  wear_oxygen_sat_mean_of_nightly_means  wear_oxygen_sat_sd_of_nightly_means  wear_oxygen_sat_mean_of_nightly_sds  wear_spo2_night_pct_readings_below_90  wear_spo2_night_pct_readings_below_95  wear_spo2_night_min  wear_spo2_night_max
+wear_oxygen_sat_night_mean                                  1.000                    -0.402                                  0.999                               -0.255                               -0.414                                 -0.956                                 -0.840                0.478                0.247
+wear_oxygen_sat_night_sd                                   -0.402                     1.000                                 -0.404                                0.680                                0.958                                  0.478                                  0.088               -0.657                0.204
+wear_oxygen_sat_mean_of_nightly_means                       0.999                    -0.404                                  1.000                               -0.259                               -0.416                                 -0.955                                 -0.840                0.480                0.245
+wear_oxygen_sat_sd_of_nightly_means                        -0.255                     0.680                                 -0.259                                1.000                                0.466                                  0.308                                  0.033               -0.386                0.100
+wear_oxygen_sat_mean_of_nightly_sds                        -0.414                     0.958                                 -0.416                                0.466                                1.000                                  0.488                                  0.115               -0.634                0.205
+wear_spo2_night_pct_readings_below_90                      -0.956                     0.478                                 -0.955                                0.308                                0.488                                  1.000                                  0.692               -0.486               -0.213
+wear_spo2_night_pct_readings_below_95                      -0.840                     0.088                                 -0.840                                0.033                                0.115                                  0.692                                  1.000               -0.275               -0.205
+wear_spo2_night_min                                         0.478                    -0.657                                  0.480                               -0.386                               -0.634                                 -0.486                                 -0.275                1.000               -0.056
+wear_spo2_night_max                                         0.247                     0.204                                  0.245                                0.100                                0.205                                 -0.213                                 -0.205               -0.056                1.000
+
+=== MANIFEST VALIDATION ===
+Participants compared: 1638
+Exact nonmissing count agreement: 1638
+                                        count    mean     std  min     25%     50%     75%     max
+raw_mean_spo2_manifest_abs_diff        1628.0  0.0027  0.0017  0.0  0.0012  0.0026  0.0040  0.0089
+positive_mean_spo2_manifest_abs_diff   1628.0  0.0027  0.0017  0.0  0.0012  0.0026  0.0040  0.0089
+plausible_mean_spo2_manifest_abs_diff  1628.0  0.0031  0.0050  0.0  0.0013  0.0028  0.0042  0.1823
+
+=== SAMPLE PARTICIPANTS ===
+person_id  wear_oxygen_sat_night_mean  wear_oxygen_sat_night_sd  wear_oxygen_sat_mean_of_nightly_means  wear_oxygen_sat_sd_of_nightly_means  wear_oxygen_sat_mean_of_nightly_sds  wear_spo2_n_valid_nights
+     1023                      91.682                     4.092                                 91.660                                1.470                                3.714                        10
+     1024                      90.116                     3.528                                 90.147                                1.346                                3.289                         9
+     1123                         NaN                       NaN                                    NaN                                  NaN                                  NaN                         1
+     1366                      88.477                     3.508                                 88.527                                1.105                                3.240                         9
+
+=== GENERATED FILES ===
+spo2_summary.csv (2280, 7)
+spo2_nightly_clean.csv (16014, 15)
+spo2_qc_final.csv (2280, 42)
+spo2_exploratory.csv (2280, 7)
+spo2_sensitivity_final.csv (10, 12)
+spo2_comparison_final.csv (5, 12)
+
+=== VALIDATION ===
+Total participants: 2280
+Unique participants: 2280
+All structural assertions passed.
+Expected diagnostic results reproduced.
+No raw JSON reprocessing performed.
+Original wearable summary unchanged.
+Merged dataset unchanged.
