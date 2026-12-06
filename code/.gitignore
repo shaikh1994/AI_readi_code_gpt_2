@@ -1,0 +1,42 @@
+# Research datasets
+dataset/
+data/
+*.csv
+*.tsv
+*.parquet
+*.h5
+*.hdf5
+
+# Generated outputs
+output/
+graphs_output/
+report_figures/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Large model files
+*.pkl
+*.joblib
+*.pt
+*.pth
+
+# IDE and system files
+.vscode/
+.DS_Store
+Thumbs.db
