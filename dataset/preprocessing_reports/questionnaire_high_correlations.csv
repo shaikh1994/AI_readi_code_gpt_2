@@ -1,0 +1,2 @@
+feature_a,feature_b,form_a,form_b,same_form,pearson,spearman,paired_observations,missing_a_pct,missing_b_pct,missingness_agreement_pct,only_a_available,only_b_available,max_absolute_correlation
+"pxdhc1, You are treated with less courtesy than o","pxdhc2, You are treated with less respect than ot",px_sdoh_combined_survey,px_sdoh_combined_survey,True,0.8691659410654881,0.90610938385905,2047,10.087719298245613,10.131578947368421,99.78070175438597,3,2,0.90610938385905

@@ -1,0 +1,4 @@
+domain,items,participants_any_response,participants_complete,participants_at_least_half_items,participants_no_response,median_available_items,mean_missing_pct,median_pairwise_spearman,minimum_pairwise_spearman,maximum_pairwise_spearman
+past_year,18,2269,2051,2254,11,18.0,2.000487329434698,0.4694179889778773,0.30996653112585637,0.6998946368457369
+lifetime,18,2267,2075,2249,13,18.0,1.956627680311891,0.5537788344783213,0.3661835881440863,0.7856165444874429
+stress,18,1788,127,986,492,7.0,59.34941520467836,0.7131149499611346,0.5621295278900077,0.852669599911953

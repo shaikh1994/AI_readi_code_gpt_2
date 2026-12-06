@@ -1,0 +1,246 @@
+=== QUESTIONNAIRE CELL 5 ===
+TARGETED FEATURE REDUNDANCY ASSESSMENT
+
+=== ADMINISTRATIVE AND LEAKAGE CANDIDATES ===
+                                          feature         field_id                form                          role                                 reason
+dmlact, What would you consider your typical acti           dmlact     diabetes_survey requires_task_specific_review       Diabetes lifestyle questionnaire
+dmledu, How often would you say that you engage i           dmledu     diabetes_survey      potential_target_leakage   Potential diabetes-related education
+     dmlfeet, How often do you inspect your feet?          dmlfeet     diabetes_survey      potential_target_leakage  Potential diabetes-specific self-care
+dmlfrveg, In a typical day, how many servings of          dmlfrveg     diabetes_survey requires_task_specific_review       Diabetes lifestyle questionnaire
+dmlgrain, In a typical day, how often do you cons         dmlgrain     diabetes_survey requires_task_specific_review       Diabetes lifestyle questionnaire
+dmlhex, How often would you say that you engage i           dmlhex     diabetes_survey requires_task_specific_review       Diabetes lifestyle questionnaire
+dmlmd, Which of the following options best descri            dmlmd     diabetes_survey requires_task_specific_review       Diabetes lifestyle questionnaire
+dmlpor, When reflecting on your typical eating ha           dmlpor     diabetes_survey requires_task_specific_review       Diabetes lifestyle questionnaire
+dmlsugar, When reflecting on your typical eating          dmlsugar     diabetes_survey requires_task_specific_review       Diabetes lifestyle questionnaire
+dmlvex, In a typical week, how often do you engag           dmlvex     diabetes_survey requires_task_specific_review       Diabetes lifestyle questionnaire
+mhoccur_pdr, Diabetic retinopathy (in one or both      mhoccur_pdr       health_survey      potential_target_leakage        History of diabetic retinopathy
+                            paidscore, PAID score        paidscore     paid5_dm_survey      potential_target_leakage   Diabetes-specific emotional distress
+                                 test_upload_date test_upload_date                 NaN                administrative      Administrative upload information
+     dvamwstdat, Date device given to participant       dvamwstdat device_distribution                administrative      Wearable device distribution date
+     dvenvstdat, Date device given to participant       dvenvstdat device_distribution                administrative Environmental device distribution date
+
+=== CONSTANT AND NEAR-CONSTANT FEATURES ===
+                                          feature         field_id                      form  nonmissing  missing  missing_pct  unique_values dominant_value  dominant_count  dominant_pct  constant  all_missing  near_constant  fully_numeric
+mhoccur_ad, Dementia (Examples: Alzheimer's Disea       mhoccur_ad             health_survey        2276        4     0.175439              2            0.0            2272     99.824253     False        False           True           True
+mhoccur_cogn, Mild cognitive impairment (known as     mhoccur_cogn             health_survey        2265       15     0.657895              2            0.0            2195     96.909492     False        False           True           True
+                   mhoccur_ms, Multiple sclerosis       mhoccur_ms             health_survey        2275        5     0.219298              2            0.0            2262     99.428571     False        False           True           True
+                  mhoccur_pd, Parkinson's disease       mhoccur_pd             health_survey        2274        6     0.263158              2            0.0            2263     99.516271     False        False           True           True
+mhoccur_pdr, Diabetic retinopathy (in one or both      mhoccur_pdr             health_survey        2266       14     0.614035              2            0.0            2165     95.542807     False        False           True           True
+mhoccur_rvo, Retinal vascular occlusion ("stroke       mhoccur_rvo             health_survey        2263       17     0.745614              2            0.0            2230     98.541759     False        False           True           True
+                             mhoccur_strk, Stroke     mhoccur_strk             health_survey        2275        5     0.219298              2            0.0            2167     95.252747     False        False           True           True
+pxahc1, About how long has it been since you last           pxahc1   px_sdoh_combined_survey        2061      219     9.605263              5            1.0            1984     96.263950     False        False           True           True
+pxfi5, In the last 12 months, were you ever hungr            pxfi5 px_food_insecurity_survey        2254       26     1.140351              2            0.0            2146     95.208518     False        False           True           True
+                                 test_upload_date test_upload_date                       NaN        2265       15     0.657895              1            0.0            2265    100.000000      True        False          False           True
+
+=== EXACT DUPLICATE FEATURES ===
+Empty DataFrame
+Columns: [feature_a, feature_b, form_a, form_b, paired_observations, identical_missingness, exact_value_agreement]
+Index: []
+
+=== HIGH WITHIN-FORM CORRELATIONS ===
+                                        feature_a                                         feature_b                  form_a                  form_b  same_form  pearson  spearman  paired_observations  missing_a_pct  missing_b_pct  missingness_agreement_pct  only_a_available  only_b_available  max_absolute_correlation
+pxdhc1, You are treated with less courtesy than o pxdhc2, You are treated with less respect than ot px_sdoh_combined_survey px_sdoh_combined_survey       True 0.869166  0.906109                 2047      10.087719      10.131579                  99.780702                 3                 2                  0.906109
+
+=== HIGH CROSS-FORM CORRELATIONS ===
+Empty DataFrame
+Columns: [feature_a, feature_b, form_a, form_b, same_form, pearson, spearman, paired_observations, missing_a_pct, missing_b_pct, missingness_agreement_pct, only_a_available, only_b_available, max_absolute_correlation]
+Index: []
+
+=== RACIAL DISCRIMINATION DOMAIN STRUCTURE ===
+   domain  items  participants_any_response  participants_complete  participants_at_least_half_items  participants_no_response  median_available_items  mean_missing_pct  median_pairwise_spearman  minimum_pairwise_spearman  maximum_pairwise_spearman
+past_year     18                       2269                   2051                              2254                        11                    18.0          2.000487                  0.469418                   0.309967                   0.699895
+ lifetime     18                       2267                   2075                              2249                        13                    18.0          1.956628                  0.553779                   0.366184                   0.785617
+   stress     18                       1788                    127                               986                       492                     7.0         59.349415                  0.713115                   0.562130                   0.852670
+
+=== PAST-YEAR VS LIFETIME DISCRIMINATION ===
+ item_number past_year_field lifetime_field stress_field  paired_frequency_responses  frequency_pearson  frequency_spearman  frequency_exact_agreement_pct  stress_available  stress_missing_pct
+           1           pxrd1          pxrd2        pxrd3                        2208           0.528935            0.494415                      59.782609              1085           52.412281
+           2           pxrd4          pxrd5        pxrd6                        2213           0.698304            0.652212                      66.109354              1166           48.859649
+           3           pxrd7          pxrd8        pdrx9                        2220           0.696003            0.651102                      68.108108              1185           48.026316
+           4          pxrd10         pxrd11       pxrd12                        2231           0.779359            0.768237                      71.582250              1254           45.000000
+           5          pxrd13         pxrd14       pxrd15                        2238           0.769109            0.756526                      72.028597              1382           39.385965
+           6          pxrd16         pxrd17       pxrd18                        2238           0.769098            0.739109                      81.054513               788           65.438596
+           7          pxrd19         pxrd20       pxrd21                        2238           0.737727            0.707830                      78.284182               849           62.763158
+           8          pxrd22         pxrd23       pxrd24                        2235           0.788931            0.733249                      80.313199               821           63.991228
+           9          pxrd25         pxrd26       pxrd27                        2236           0.799541            0.765498                      83.050089               786           65.526316
+          10          pxrd28         pxrd29       pxrd30                        2248           0.760317            0.705854                      85.364769               569           75.043860
+          11          pxrd31         pxrd32       pxrd33                        2238           0.850462            0.812500                      81.680071               961           57.850877
+          12          pxrd34         pxrd35       pxrd36                        2233           0.827641            0.780350                      76.623377              1107           51.447368
+          13          pxrd37         pxrd38       pxrd39                        2234           0.775313            0.712273                      74.977619              1069           53.114035
+          14          pxrd40         pxrd41       pxrd42                        2243           0.754441            0.687165                      87.070887               510           77.631579
+          15          pxrd43         pxrd44       pxrd45                        2230           0.626550            0.562583                      69.372197              1039           54.429825
+          16          pxrd46         pxrd47       pxrd48                        2239           0.719531            0.672806                      81.777579               667           70.745614
+          17          pxrd49         pxrd50       pxrd51                        2236           0.644544            0.551659                      77.459750               727           68.114035
+          18          pxrd52         pxrd53       pxrd54                        2133           0.851037            0.805321                      83.638068               718           68.508772
+
+=== EDUCATION VARIABLE COMPARISON ===
+ education_category  participants  years_available  unique_year_values  min  median  max
+                2.0             1                1                   1  5.0     5.0  5.0
+                3.0             1                1                   1  3.0     3.0  3.0
+                6.0             1                1                   1  6.0     6.0  6.0
+                7.0             1                1                   1  4.0     4.0  4.0
+                8.0             6                6                   3  8.0    10.0 17.0
+                9.0             9                9                   3  8.0     9.0 14.0
+               10.0            12               12                   3  7.0    10.0 12.0
+               11.0            11               11                   3 11.0    11.0 14.0
+               12.0            20               20                   2 12.0    12.0 13.0
+               13.0           120              119                   8 10.0    12.0 18.0
+               14.0            29               29                   6 11.0    12.0 18.0
+               15.0           304              301                  13  0.0    14.0 22.0
+               16.0           140              138                  13  0.0    14.0 24.0
+               17.0            85               84                   7 13.0    14.0 25.0
+               18.0           617              615                  16  0.0    16.0 25.0
+               19.0           440              439                  20  0.0    18.0 33.0
+               20.0           101              101                  14  7.0    20.0 28.0
+               21.0           160              158                  16  0.0    21.5 32.0
+                NaN           222              218                  22  0.0    16.0 26.0
+
+Education Pearson correlation: 0.7439007444214969
+
+Education Spearman correlation: 0.8563076898936572
+
+=== EDUCATION CROSS-TABULATION ===
+years_of_education  0.0  10.0  11.0  12.0  13.0  14.0  15.0  16.0  17.0  18.0  19.0  2.0  20.0  21.0  22.0  23.0  24.0  25.0  26.0  27.0  28.0  29.0  3.0  32.0  33.0  4.0  5.0  6.0  7.0  8.0  9.0  <MISSING>
+education_category                                                                                                                                                                                            
+10.0                  0    10     0     1     0     0     0     0     0     0     0    0     0     0     0     0     0     0     0     0     0     0    0     0     0    0    0    0    1    0    0          0
+11.0                  0     0     8     2     0     1     0     0     0     0     0    0     0     0     0     0     0     0     0     0     0     0    0     0     0    0    0    0    0    0    0          0
+12.0                  0     0     0    15     5     0     0     0     0     0     0    0     0     0     0     0     0     0     0     0     0     0    0     0     0    0    0    0    0    0    0          0
+13.0                  0     2     2    85    15    11     0     2     1     1     0    0     0     0     0     0     0     0     0     0     0     0    0     0     0    0    0    0    0    0    0          1
+14.0                  0     0     1    22     0     1     1     3     0     1     0    0     0     0     0     0     0     0     0     0     0     0    0     0     0    0    0    0    0    0    0          0
+15.0                  4     0     1    20    74   121    36    32     6     3     1    0     0     0     1     0     0     0     0     0     0     0    0     0     0    1    0    1    0    0    0          3
+16.0                  1     0     0     3     6    74    22    20     3     4     1    0     1     0     0     0     1     0     0     0     0     0    1     0     0    1    0    0    0    0    0          2
+17.0                  0     0     0     0     5    51     6    13     4     3     0    0     0     0     0     0     0     2     0     0     0     0    0     0     0    0    0    0    0    0    0          1
+18.0                  2     0     1    13     5    15     6   392    71    72    11    0    18     3     0     1     3     1     0     0     0     0    0     0     0    0    0    1    0    0    0          2
+19.0                  3     0     0     2     2     5     1    20    15   222    51    0    77     8    13     6     8     1     1     1     0     1    0     0     1    0    0    0    0    0    1          1
+2.0                   0     0     0     0     0     0     0     0     0     0     0    0     0     0     0     0     0     0     0     0     0     0    0     0     0    0    1    0    0    0    0          0
+20.0                  0     0     0     0     0     1     0     2     1     6    20    0    30    10    14     6     1     5     3     0     1     0    0     0     0    0    0    0    1    0    0          0
+21.0                  1     0     0     1     0     1     0     1     0     5     4    0    51    15    34    12    12    10     4     2     4     0    0     1     0    0    0    0    0    0    0          2
+3.0                   0     0     0     0     0     0     0     0     0     0     0    0     0     0     0     0     0     0     0     0     0     0    1     0     0    0    0    0    0    0    0          0
+6.0                   0     0     0     0     0     0     0     0     0     0     0    0     0     0     0     0     0     0     0     0     0     0    0     0     0    0    0    1    0    0    0          0
+7.0                   0     0     0     0     0     0     0     0     0     0     0    0     0     0     0     0     0     0     0     0     0     0    0     0     0    1    0    0    0    0    0          0
+8.0                   0     0     0     2     0     0     0     0     1     0     0    0     0     0     0     0     0     0     0     0     0     0    0     0     0    0    0    0    0    3    0          0
+9.0                   0     0     0     0     0     1     0     0     0     0     0    0     0     0     0     0     0     0     0     0     0     0    0     0     0    0    0    0    0    1    7          0
+<MISSING>             2     5     5    25    12    37     9    47    10    27     6    1    14     2     2     4     2     1     1     0     0     0    0     0     0    1    0    0    0    1    4          4
+
+=== OMOP DEFINITIONS FOR REVIEW FEATURES ===
+                FORM_NAME FIELD_TYPE     FIELD_ID SRC_CODE                                                            SRC_CD_ DESCRIPTION                                                           TARGET_ CONCEPT_NAME  Choices, Calculations, OR Slider Labels From REDCap CODEBOOK
+            health_survey      radio mhoccur_strk        1                                                                            Yes                                                                            Yes                                                           NaN
+            health_survey      radio mhoccur_strk        0                                                                             No                                                                             No                                                           NaN
+            health_survey      radio mhoccur_strk      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+            health_survey      radio   mhoccur_pd        1                                                                            Yes                                                                            Yes                                                           NaN
+            health_survey      radio   mhoccur_pd        0                                                                             No                                                                             No                                                           NaN
+            health_survey      radio   mhoccur_pd      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+            health_survey      radio   mhoccur_ad        1                                                                            Yes                                                                            Yes                                                           NaN
+            health_survey      radio   mhoccur_ad        0                                                                             No                                                                             No                                                           NaN
+            health_survey      radio   mhoccur_ad      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+            health_survey      radio mhoccur_cogn        1                                                                            Yes                                                                            Yes                                                           NaN
+            health_survey      radio mhoccur_cogn        0                                                                             No                                                                             No                                                           NaN
+            health_survey      radio mhoccur_cogn      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+            health_survey      radio   mhoccur_ms        1                                                                            Yes                                                                            Yes                                                           NaN
+            health_survey      radio   mhoccur_ms        0                                                                             No                                                                             No                                                           NaN
+            health_survey      radio   mhoccur_ms      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+            health_survey      radio  mhoccur_pdr        1                                                                            Yes                                                                            Yes                                                           NaN
+            health_survey      radio  mhoccur_pdr        0                                                                             No                                                                             No                                                           NaN
+            health_survey      radio  mhoccur_pdr      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+            health_survey      radio  mhoccur_rvo        1                                                                            Yes                                                                            Yes                                                           NaN
+            health_survey      radio  mhoccur_rvo        0                                                                             No                                                                             No                                                           NaN
+            health_survey      radio  mhoccur_rvo      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+            health_survey      radio mhoccur_strk        1                                                                            Yes                                                                         Stroke                                                           NaN
+            health_survey      radio  mhoccur_pdr        1                                                                            Yes                                           Retinopathy due to diabetes mellitus                                                           NaN
+            health_survey      radio   mhoccur_pd        1                                                                            Yes                                                            Parkinson's disease                                                           NaN
+            health_survey      radio   mhoccur_ad        1                                                                            Yes                                                                       Dementia                                                           NaN
+            health_survey      radio mhoccur_cogn        1                                                                            Yes                                                   Minimal cognitive impairment                                                           NaN
+            health_survey      radio   mhoccur_ms        1                                                                            Yes                                                             Multiple sclerosis                                                           NaN
+            health_survey      radio  mhoccur_rvo        1                                                                            Yes                                                     Retinal vascular occlusion                                                           NaN
+          diabetes_survey      radio       dmledu       10 Regularly; at least monthly (dietician, support groups, books, websites, apps) Regularly; at least monthly (dietician, support groups, books, websites, apps)                                                           NaN
+          diabetes_survey      radio       dmledu        5                                                 Occasionally; every 2-3 months                                                 Occasionally; every 2-3 months                                                           NaN
+  px_sdoh_combined_survey      radio       pxahc1        5                  Within the last 10 years (5 years but less than 10 years ago)                  Within the last 10 years (5 years but less than 10 years ago)                                                           NaN
+          diabetes_survey      radio       dmledu        0                                                                 Rarely or none                                                                Rarely or never                                                           NaN
+          diabetes_survey      radio       dmledu      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+          diabetes_survey      radio      dmlfeet       10                                                                Daily or weekly                                                          Daily or almost daily                                                           NaN
+          diabetes_survey      radio      dmlfeet        5                                                                        Monthly                                                                        Monthly                                                           NaN
+          diabetes_survey      radio      dmlfeet        0                                                                 Rarely or none                                                                Rarely or never                                                           NaN
+          diabetes_survey      radio      dmlfeet      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+px_food_insecurity_survey      radio        pxfi5        1                                                                            Yes                                                                            Yes                                                           NaN
+px_food_insecurity_survey      radio        pxfi5        0                                                                             No                                                                             No                                                           NaN
+px_food_insecurity_survey      radio        pxfi5      555                                                                     Don't know                                                                     Don't know                                                           NaN
+px_food_insecurity_survey      radio        pxfi5      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1        0                                               NEVER ATTENDED/KINDERGARTEN ONLY                                               Never attended/kindergarten only                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1        1                                                                      1ST Grade                                                                      1st grade                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1        2                                                                      2ND Grade                                                                      2nd grade                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1        3                                                                      3RD Grade                                                                      3rd grade                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1        4                                                                      4TH Grade                                                                      4th grade                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1        5                                                                      5TH Grade                                                                      5th grade                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1        6                                                                      6TH Grade                                                                      6th grade                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1        7                                                                      7TH Grade                                                                      7th grade                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1        8                                                                      8TH Grade                                                                      8th grade                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1        9                                                                      9TH Grade                                                                      9th grade                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1       10                                                                     10TH Grade                                                                     10th grade                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1       11                                                                     11TH Grade                                                                     11th grade                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1       12                                                         12TH Grade, No diploma                                                         12th grade, no diploma                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1       13                                                           High School Graduate                                                           High school graduate                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1       14                                                              GED or Equivalent                                                              GED or equivalent                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1       15                                                        Some College, No degree                                                        Some college, no degree                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1       16               Associate Degree: Occupational, Technical, or Vocational Program               Associate degree: occupational, technical, or vocational program                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1       17                                             Associate Degree: Academic Program                                             Associate degree: academic program                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1       18                                   Bachelor's Degree (Example: BA, AB, BS, BBA)                                           Bachelor's degree (e.g., BA, AB, BS)                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1       19                              Master's Degree (Example: MA, MS, MEng, MEd, MBA)                            Master's degree (e.g., MA, MS, MEng, MEd, MSW, MBA)                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1       20                         Professional School Degree (Example: MD, DDS, DVM, JD)                         Professional school degree (example: MD, DDS, DVM, JD)                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1       21                                            Doctoral Degree (Example: PhD, EdD)                                            Doctoral degree (example: PhD, EdD)                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+  px_sdoh_combined_survey   dropdown        pxed1      555                                                                     Don't know                                                                     Don't know                                                           NaN
+  px_sdoh_combined_survey      radio       pxahc1        0                                                                          Never                                                                          Never                                                           NaN
+  px_sdoh_combined_survey      radio       pxahc1        1                         Within the past year (anytime less than 12 months ago)                                                      Within the past 12 months                                                           NaN
+  px_sdoh_combined_survey      radio       pxahc1        2                     Within the last 2 years (1 year but less than 2 years ago)                                More than 1 year, but not more than 2 years ago                                                           NaN
+  px_sdoh_combined_survey      radio       pxahc1        3                    Within the last 3 years (2 years but less than 3 years ago)                               More than 2 years, but not more than 3 years ago                                                           NaN
+  px_sdoh_combined_survey      radio       pxahc1        4                    Within the last 5 years (3 years but less than 5 years ago)                               More than 3 years, but not more than 5 years ago                                                           NaN
+  px_sdoh_combined_survey      radio       pxahc1        6                                                           10 years ago or more                                                               10 years or more                                                           NaN
+  px_sdoh_combined_survey      radio       pxahc1      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+  px_sdoh_combined_survey      radio       pxahc1      555                                                                     Don't know                                                                     Don't know                                                           NaN
+  px_sdoh_combined_survey      radio       pxdhc1        1                                                                          Never                                                                          Never                                                           NaN
+  px_sdoh_combined_survey      radio       pxdhc1        2                                                                         Rarely                                                                         Rarely                                                           NaN
+  px_sdoh_combined_survey      radio       pxdhc1        3                                                                      Sometimes                                                                      Sometimes                                                           NaN
+  px_sdoh_combined_survey      radio       pxdhc1        4                                                               Most of the time                                                               Most of the time                                                           NaN
+  px_sdoh_combined_survey      radio       pxdhc1        5                                                                         Always                                                                         Always                                                           NaN
+  px_sdoh_combined_survey      radio       pxdhc1      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+  px_sdoh_combined_survey      radio       pxdhc2        1                                                                          Never                                                                          Never                                                           NaN
+  px_sdoh_combined_survey      radio       pxdhc2        2                                                                         Rarely                                                                         Rarely                                                           NaN
+  px_sdoh_combined_survey      radio       pxdhc2        3                                                                      Sometimes                                                                      Sometimes                                                           NaN
+  px_sdoh_combined_survey      radio       pxdhc2        4                                                               Most of the time                                                               Most of the time                                                           NaN
+  px_sdoh_combined_survey      radio       pxdhc2        5                                                                         Always                                                                         Always                                                           NaN
+  px_sdoh_combined_survey      radio       pxdhc2      777                                                              Prefer not to say                                                              Prefer not to say                                                           NaN
+
+=== FEATURE REDUNDANCY SUMMARY ===
+                            metric  value
+                      Participants   2280
+            Questionnaire features    204
+   Numeric-coded features screened    200
+         Administrative candidates      3
+                 Constant features      1
+              All-missing features      0
+            Near-constant features      9
+             Exact duplicate pairs      0
+            High correlation pairs      1
+High within-form correlation pairs      1
+ High cross-form correlation pairs      0
+
+=== VALIDATION ===
+Participant preservation: PASSED
+Feature preservation: PASSED
+Role registry completeness: PASSED
+Discrimination domain accounting: PASSED
+Original value preservation: PASSED
+
+=== METHODOLOGICAL NOTES ===
+Administrative variables identified but not removed.
+Potential leakage candidates flagged but not removed.
+Numeric-coded categorical correlations are exploratory.
+High correlation does not establish semantic redundancy.
+Near-constant features are not automatically excluded.
+Discrimination stress missingness may be structural.
+No unverified questionnaire composite scores generated.
+No feature selection based on outcome association.
+Full-cohort exploratory associations must be reassessed using training data where used for selection.
+No participants or features removed.
+No imputation or scaling performed.
+No existing datasets overwritten.

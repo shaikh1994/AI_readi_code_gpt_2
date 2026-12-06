@@ -1,0 +1,205 @@
+feature,field_id,form,nonmissing,missing,missing_pct,unique_values,dominant_value,dominant_count,dominant_pct,constant,all_missing,near_constant,fully_numeric
+"cestl, CESD-10 Score",cestl,cesd10_survey,2277,3,0.13157894736842105,29,3.0,262,11.506368028107158,False,False,False,True
+"cl_maristat, Marital Status",cl_maristat,demographics_survey,2272,8,0.3508771929824561,7,C51773,1333,58.67077464788733,False,False,False,False
+"cm_act, Have you taken acetaminophen medicines, s",cm_act,meds_assessment,2217,63,2.763157894736842,5,0.0,1519,68.51601262967975,False,False,False,True
+"cm_ant, Have you taken antihistamines, such as co",cm_ant,meds_assessment,2219,61,2.675438596491228,5,0.0,1592,71.74402884182064,False,False,False,True
+"cm_asp, Have you taken aspirin in the past 2 week",cm_asp,meds_assessment,2228,52,2.280701754385965,5,0.0,1725,77.42369838420107,False,False,False,True
+"cm_dcg, Have you taken decongestants, such as col",cm_dcg,meds_assessment,2215,65,2.850877192982456,5,0.0,1944,87.76523702031602,False,False,False,True
+"cm_ibp, Have you taken ibuprofen or ibuprofen-con",cm_ibp,meds_assessment,2215,65,2.850877192982456,5,0.0,1659,74.89841986455981,False,False,False,True
+"cm_slp, Have you taken sleeping pills in the past",cm_slp,meds_assessment,2230,50,2.1929824561403506,5,0.0,1828,81.97309417040358,False,False,False,True
+"diet1, How many times a week did you eat fast foo",diet1,dietary_survey,2201,79,3.4649122807017543,3,0.0,1097,49.840981372103585,False,False,False,True
+"diet2, How many servings of fruit did you eat eac",diet2,dietary_survey,2168,112,4.912280701754386,3,2.0,1480,68.26568265682657,False,False,False,True
+"diet3, How many servings of vegetables did you ea",diet3,dietary_survey,2197,83,3.640350877192983,3,2.0,1183,53.84615384615385,False,False,False,True
+"diet4, How many regular sodas or glasses of sweet",diet4,dietary_survey,2193,87,3.8157894736842106,3,0.0,1816,82.80893752849977,False,False,False,True
+"diet5, How many times a week did you eat beans (l",diet5,dietary_survey,2200,80,3.508771929824561,3,0.0,1277,58.04545454545455,False,False,False,True
+"diet6, How many times a week did you eat regular ",diet6,dietary_survey,2201,79,3.4649122807017543,3,0.0,1225,55.65651976374375,False,False,False,True
+"diet7, How many times a week did you eat desserts",diet7,dietary_survey,2200,80,3.508771929824561,3,0.0,1017,46.22727272727273,False,False,False,True
+"diet8, How much margarine, butter, or meat fat do",diet8,dietary_survey,2200,80,3.508771929824561,3,1.0,1054,47.90909090909091,False,False,False,True
+"diet9, How many servings of fruit juice did you d",diet9,dietary_survey,2196,84,3.684210526315789,3,0.0,1835,83.56102003642987,False,False,False,True
+"dmlact, What would you consider your typical acti",dmlact,diabetes_survey,2274,6,0.2631578947368421,3,10.0,1246,54.79331574318381,False,False,False,True
+"dmledu, How often would you say that you engage i",dmledu,diabetes_survey,2268,12,0.5263157894736842,3,0.0,1592,70.19400352733686,False,False,False,True
+"dmlfeet, How often do you inspect your feet?",dmlfeet,diabetes_survey,2274,6,0.2631578947368421,3,10.0,1261,55.45294635004397,False,False,False,True
+"dmlfrveg, In a typical day, how many servings of ",dmlfrveg,diabetes_survey,2273,7,0.30701754385964913,3,5.0,1603,70.52353717553893,False,False,False,True
+"dmlgrain, In a typical day, how often do you cons",dmlgrain,diabetes_survey,2268,12,0.5263157894736842,3,10.0,1148,50.617283950617285,False,False,False,True
+"dmlhex, How often would you say that you engage i",dmlhex,diabetes_survey,2275,5,0.21929824561403508,3,10.0,846,37.18681318681319,False,False,False,True
+"dmlmd, Which of the following options best descri",dmlmd,diabetes_survey,2163,117,5.131578947368421,3,10.0,1720,79.51918631530283,False,False,False,True
+"dmlpor, When reflecting on your typical eating ha",dmlpor,diabetes_survey,2266,14,0.6140350877192983,3,5.0,1229,54.23654015887026,False,False,False,True
+"dmlsugar, When reflecting on your typical eating ",dmlsugar,diabetes_survey,2275,5,0.21929824561403508,3,5.0,1264,55.560439560439555,False,False,False,True
+"dmlvex, In a typical week, how often do you engag",dmlvex,diabetes_survey,2274,6,0.2631578947368421,3,10.0,965,42.436235708003515,False,False,False,True
+"dri1, In an average week, how many days per week ",dri1,driving_record,2221,59,2.5877192982456143,8,7.0,796,35.83971184151283,False,False,False,True
+"dri2, About how many miles did you personally dri",dri2,driving_record,2215,65,2.850877192982456,5,1.0,927,41.8510158013544,False,False,False,True
+"fh_dm2pt, Were either of your parents diagnosed w",fh_dm2pt,health_survey,2064,216,9.473684210526317,2,0.0,1145,55.474806201550386,False,False,False,True
+"fh_dm2sb, Has a sibling been diagnosed with Type ",fh_dm2sb,health_survey,2043,237,10.394736842105264,2,0.0,1444,70.6803720019579,False,False,False,True
+"food_insecurity_change_diet_frequency, How often ",food_insecurity_change_diet_frequency,px_food_insecurity_survey,172,2108,92.45614035087719,3,2.0,81,47.093023255813954,False,False,False,True
+"mhoccur_ad, Dementia (Examples: Alzheimer's Disea",mhoccur_ad,health_survey,2276,4,0.17543859649122806,2,0.0,2272,99.82425307557118,False,False,True,True
+"mhoccur_amd, Age-related macular degeneration (AM",mhoccur_amd,health_survey,2251,29,1.2719298245614035,2,0.0,2130,94.62461128387383,False,False,False,True
+"mhoccur_ca, Cancer (any type)",mhoccur_ca,health_survey,2272,8,0.3508771929824561,2,0.0,1870,82.30633802816901,False,False,False,True
+"mhoccur_circ, Circulation problems (Examples: art",mhoccur_circ,health_survey,2275,5,0.21929824561403508,2,0.0,2071,91.03296703296704,False,False,False,True
+"mhoccur_clsh, High blood cholesterol",mhoccur_clsh,health_survey,2261,19,0.8333333333333334,2,1.0,1145,50.641309155241046,False,False,False,True
+"mhoccur_cns, Other neurological conditions",mhoccur_cns,health_survey,2257,23,1.0087719298245614,2,0.0,2078,92.06911829862649,False,False,False,True
+"mhoccur_cogn, Mild cognitive impairment (known as",mhoccur_cogn,health_survey,2265,15,0.6578947368421052,2,0.0,2195,96.90949227373068,False,False,True,True
+"mhoccur_crt, Cataracts (in one or both eyes)",mhoccur_crt,health_survey,2262,18,0.7894736842105263,2,0.0,1574,69.58443854995579,False,False,False,True
+"mhoccur_cvdot, Other heart issues (Examples: pace",mhoccur_cvdot,health_survey,2274,6,0.2631578947368421,2,0.0,1957,86.05980650835532,False,False,False,True
+"mhoccur_ded, Dry eye (in one or both eyes)",mhoccur_ded,health_survey,2271,9,0.39473684210526316,2,0.0,1530,67.37120211360634,False,False,False,True
+"mhoccur_ear, Hearing impairment",mhoccur_ear,health_survey,2271,9,0.39473684210526316,2,0.0,1940,85.42492294143548,False,False,False,True
+"mhoccur_fall, Have you fallen in the last 12 mont",mhoccur_fall,health_survey,2275,5,0.21929824561403508,2,0.0,1897,83.38461538461537,False,False,False,True
+"mhoccur_fallot, If so, how many times in the last",mhoccur_fallot,health_survey,367,1913,83.90350877192982,12,1.0,179,48.77384196185286,False,False,False,True
+"mhoccur_gi, Digestive problems (Examples: stomach",mhoccur_gi,health_survey,2269,11,0.4824561403508772,2,0.0,1753,77.25870427501101,False,False,False,True
+"mhoccur_glc, Glaucoma (in one or both eyes)",mhoccur_glc,health_survey,2262,18,0.7894736842105263,2,0.0,2070,91.51193633952255,False,False,False,True
+"mhoccur_hbp, High blood pressure",mhoccur_hbp,health_survey,2274,6,0.2631578947368421,2,1.0,1151,50.615655233069475,False,False,False,True
+"mhoccur_lbp, Low blood pressure",mhoccur_lbp,health_survey,2273,7,0.30701754385964913,2,0.0,2148,94.50065992080951,False,False,False,True
+"mhoccur_mi, Heart attack",mhoccur_mi,health_survey,2276,4,0.17543859649122806,2,0.0,2152,94.5518453427065,False,False,False,True
+"mhoccur_ms, Multiple sclerosis",mhoccur_ms,health_survey,2275,5,0.21929824561403508,2,0.0,2262,99.42857142857143,False,False,True,True
+"mhoccur_oa, Osteoporosis",mhoccur_oa,health_survey,2266,14,0.6140350877192983,2,0.0,1975,87.15798764342453,False,False,False,True
+"mhoccur_obs, Obesity",mhoccur_obs,health_survey,2246,34,1.4912280701754386,2,0.0,1401,62.377560106856635,False,False,False,True
+"mhoccur_pd, Parkinson's disease",mhoccur_pd,health_survey,2274,6,0.2631578947368421,2,0.0,2263,99.51627088830254,False,False,True,True
+"mhoccur_pdr, Diabetic retinopathy (in one or both",mhoccur_pdr,health_survey,2266,14,0.6140350877192983,2,0.0,2165,95.54280670785525,False,False,True,True
+"mhoccur_plm, Chronic pulmonary (lung) problems (E",mhoccur_plm,health_survey,2272,8,0.3508771929824561,2,0.0,1969,86.6637323943662,False,False,False,True
+"mhoccur_ra, Arthritis (joint pain)",mhoccur_ra,health_survey,2269,11,0.4824561403508772,2,0.0,1328,58.527985896870874,False,False,False,True
+"mhoccur_rnl, Kidney problems",mhoccur_rnl,health_survey,2269,11,0.4824561403508772,2,0.0,2023,89.1582194799471,False,False,False,True
+"mhoccur_rvo, Retinal vascular occlusion (""stroke ",mhoccur_rvo,health_survey,2263,17,0.7456140350877193,2,0.0,2230,98.54175872735307,False,False,True,True
+"mhoccur_strk, Stroke",mhoccur_strk,health_survey,2275,5,0.21929824561403508,2,0.0,2167,95.25274725274726,False,False,True,True
+"mhoccur_ua, Urinary problems (Examples: urinary t",mhoccur_ua,health_survey,2271,9,0.39473684210526316,2,0.0,1754,77.23469837076178,False,False,False,True
+"mhoccur_yn, Have you been diagnosed with any cond",mhoccur_yn,health_survey,2250,30,1.3157894736842104,2,0.0,1699,75.5111111111111,False,False,False,True
+"paate, How many hours since you last ate? (number",paate,physical_assessment,2268,12,0.5263157894736842,26,2.0,545,24.029982363315696,False,False,False,True
+"paidscore, PAID score",paidscore,paid5_dm_survey,2229,51,2.236842105263158,21,0.0,744,33.37819650067295,False,False,False,True
+"pdrx9, On a scale of 1-6, how stressful was this ",pdrx9,px_racial_ethnic_discrimination_survey,1185,1095,48.026315789473685,6,2.0,260,21.940928270042196,False,False,False,True
+"pxahc1, About how long has it been since you last",pxahc1,px_sdoh_combined_survey,2061,219,9.605263157894736,5,1.0,1984,96.26394953905871,False,False,True,True
+"pxahc10, During the past 12 months, was there any",pxahc10,px_sdoh_combined_survey,2046,234,10.263157894736842,2,0.0,1926,94.13489736070382,False,False,False,True
+"pxahc2, Was this a wellness visit, physical, or g",pxahc2,px_sdoh_combined_survey,2039,241,10.570175438596491,2,1.0,1792,87.88621873467386,False,False,False,True
+"pxahc3, About how long has it been since you last",pxahc3,px_sdoh_combined_survey,256,2024,88.7719298245614,7,1.0,184,71.875,False,False,False,True
+"pxahc4, Is there a place that you USUALLY go to i",pxahc4,px_sdoh_combined_survey,1788,492,21.578947368421055,3,1.0,1669,93.34451901565996,False,False,False,True
+"pxahc5, What kind of place is it/do you go to mos",pxahc5,px_sdoh_combined_survey,2026,254,11.140350877192983,6,1.0,1847,91.16485686080948,False,False,False,True
+"pxahc7, During the past 12 months, how many times",pxahc7,px_sdoh_combined_survey,2055,225,9.868421052631579,4,0.0,1553,75.57177615571776,False,False,False,True
+"pxahc8, During the past 12 months, have you been ",pxahc8,px_sdoh_combined_survey,2059,221,9.692982456140351,2,0.0,1838,89.26663428848956,False,False,False,True
+"pxahc9, During the past 12 months, have you DELAY",pxahc9,px_sdoh_combined_survey,2051,229,10.043859649122808,2,0.0,1922,93.71038517796197,False,False,False,True
+"pxdhc1, You are treated with less courtesy than o",pxdhc1,px_sdoh_combined_survey,2050,230,10.087719298245613,5,1.0,1395,68.04878048780488,False,False,False,True
+"pxdhc2, You are treated with less respect than ot",pxdhc2,px_sdoh_combined_survey,2049,231,10.131578947368421,5,1.0,1430,69.79014153245485,False,False,False,True
+"pxdhc3, You receive poorer service than others.",pxdhc3,px_sdoh_combined_survey,2045,235,10.307017543859649,5,1.0,1464,71.58924205378973,False,False,False,True
+"pxdhc4, A doctor or nurse acts as if he or she th",pxdhc4,px_sdoh_combined_survey,2047,233,10.219298245614034,5,1.0,1563,76.35564240351734,False,False,False,True
+"pxdhc5, A doctor or nurse acts as if he or she is",pxdhc5,px_sdoh_combined_survey,2056,224,9.824561403508772,4,1.0,1901,92.46108949416343,False,False,False,True
+"pxdhc6, A doctor or nurse acts as if he or she is",pxdhc6,px_sdoh_combined_survey,2050,230,10.087719298245613,5,1.0,1544,75.3170731707317,False,False,False,True
+"pxdhc7, You feel like a doctor or nurse is not li",pxdhc7,px_sdoh_combined_survey,2056,224,9.824561403508772,5,1.0,1163,56.566147859922175,False,False,False,True
+"pxed1, What is the highest grade or level of scho",pxed1,px_sdoh_combined_survey,2058,222,9.736842105263158,18,18.0,617,29.980563654033045,False,False,False,True
+"pxep1, Is English your first language?",pxep1,px_sdoh_combined_survey,2057,223,9.780701754385964,2,1.0,1628,79.14438502673798,False,False,False,True
+"pxep2, Do you speak another language at home?",pxep2,px_sdoh_combined_survey,429,1851,81.1842105263158,2,1.0,332,77.3892773892774,False,False,False,True
+"pxep3, Since you speak a language other than Engl",pxep3,px_sdoh_combined_survey,331,1949,85.48245614035088,4,1.0,174,52.567975830815705,False,False,False,True
+"pxfi1, The first statement is, ""The food that (I/",pxfi1,px_food_insecurity_survey,2242,38,1.6666666666666667,3,0.0,1933,86.21766280107047,False,False,False,True
+"pxfi2, ""(I/we) couldn't afford to eat balanced me",pxfi2,px_food_insecurity_survey,2245,35,1.5350877192982455,3,0.0,1881,83.78619153674833,False,False,False,True
+"pxfi3, In the last year, did you and/or other adu",pxfi3,px_food_insecurity_survey,2243,37,1.6228070175438596,2,0.0,2064,92.0196165849309,False,False,False,True
+"pxfi4, In the last 12 months, did you ever eat le",pxfi4,px_food_insecurity_survey,2243,37,1.6228070175438596,2,0.0,2072,92.37628176549264,False,False,False,True
+"pxfi5, In the last 12 months, were you ever hungr",pxfi5,px_food_insecurity_survey,2254,26,1.1403508771929824,2,0.0,2146,95.20851818988464,False,False,True,True
+"pxhi1, What is your living situation today?",pxhi1,px_sdoh_combined_survey,2053,227,9.956140350877194,3,1.0,1943,94.64198733560643,False,False,False,True
+"pxhi2, Think about the place you live. Do you hav",pxhi2,px_sdoh_combined_survey,2053,227,9.956140350877194,8,8.0,1707,83.14661471018022,False,False,False,True
+"pxhic1, Insurance through a current or former emp",pxhic1,px_sdoh_combined_survey,1950,330,14.473684210526317,2,1.0,1235,63.33333333333333,False,False,False,True
+"pxhic2, Insurance purchased directly from an insu",pxhic2,px_sdoh_combined_survey,1868,412,18.070175438596493,2,0.0,1298,69.48608137044968,False,False,False,True
+"pxhic3, Medicare, for people 65 and older, or peo",pxhic3,px_sdoh_combined_survey,1947,333,14.605263157894738,2,0.0,1018,52.28556753980482,False,False,False,True
+"pxhic4, Medicaid, Medical Assistance (MA), the Ch",pxhic4,px_sdoh_combined_survey,1929,351,15.394736842105264,2,0.0,1598,82.84085018144116,False,False,False,True
+"pxhic5, TRICARE or other military health care, in",pxhic5,px_sdoh_combined_survey,1949,331,14.517543859649123,2,0.0,1826,93.68907131862494,False,False,False,True
+"pxhic7, Any other type of health insurance covera",pxhic7,px_sdoh_combined_survey,1902,378,16.57894736842105,2,0.0,1552,81.59831756046268,False,False,False,True
+"pxji1, Thinking about the next 12 months, how lik",pxji1,px_sdoh_combined_survey,933,1347,59.078947368421055,5,4.0,579,62.057877813504824,False,False,False,True
+"pxji2, About how easy would it be for you to find",pxji2,px_sdoh_combined_survey,884,1396,61.228070175438596,3,2.0,395,44.68325791855204,False,False,False,True
+"pxne1, What is the main type of housing in your n",pxne1,px_neighborhood_environment_survey,2127,153,6.7105263157894735,5,1.0,1510,70.99200752233192,False,False,False,True
+"pxne10, There are many interesting things to look",pxne10,px_neighborhood_environment_survey,2111,169,7.412280701754385,4,3.0,871,41.260066319279964,False,False,False,True
+"pxne11, How many motor vehicles in working order ",pxne11,px_neighborhood_environment_survey,2137,143,6.271929824561403,7,2.0,861,40.29012634534394,False,False,False,True
+"pxne12, There are many four-way intersections in ",pxne12,px_neighborhood_environment_survey,2103,177,7.7631578947368425,4,4.0,681,32.382310984308134,False,False,False,True
+"pxne13, The sidewalks in my neighborhood are well",pxne13,px_neighborhood_environment_survey,2071,209,9.166666666666666,4,4.0,757,36.55239014968614,False,False,False,True
+"pxne14, Places for bicycling (such as bike paths)",pxne14,px_neighborhood_environment_survey,1921,359,15.74561403508772,4,3.0,616,32.06663196251952,False,False,False,True
+"pxne15, There is so much traffic on the streets t",pxne15,px_neighborhood_environment_survey,1998,282,12.368421052631579,4,1.0,637,31.88188188188188,False,False,False,True
+"pxne16, The crime rate in my neighborhood makes i",pxne16,px_neighborhood_environment_survey,2089,191,8.37719298245614,4,1.0,1482,70.94303494494973,False,False,False,True
+"pxne17, There are many places to go within easy w",pxne17,px_neighborhood_environment_survey,2134,146,6.403508771929825,4,3.0,630,29.522024367385193,False,False,False,True
+"pxne2, Many shops, stores, markets or other place",pxne2,px_neighborhood_environment_survey,2135,145,6.359649122807018,4,1.0,813,38.07962529274005,False,False,False,True
+"pxne3, It is within a 10-15 minute walk to a tran",pxne3,px_neighborhood_environment_survey,2033,247,10.833333333333334,4,4.0,872,42.89227742252829,False,False,False,True
+"pxne4, There are sidewalks on most of the streets",pxne4,px_neighborhood_environment_survey,2092,188,8.24561403508772,4,4.0,1114,53.25047801147228,False,False,False,True
+"pxne5, There are facilities to bicycle in or near",pxne5,px_neighborhood_environment_survey,2058,222,9.736842105263158,4,4.0,789,38.33819241982507,False,False,False,True
+"pxne6, My neighborhood has several free or low co",pxne6,px_neighborhood_environment_survey,2098,182,7.982456140350877,4,4.0,889,42.37368922783604,False,False,False,True
+"pxne7, The crime rate in my neighborhood makes it",pxne7,px_neighborhood_environment_survey,2061,219,9.605263157894736,4,1.0,1024,49.684619116933526,False,False,False,True
+"pxne8, There is so much traffic on the streets th",pxne8,px_neighborhood_environment_survey,2125,155,6.798245614035088,4,1.0,1067,50.21176470588236,False,False,False,True
+"pxne9, I see many people being physically active ",pxne9,px_neighborhood_environment_survey,2122,158,6.9298245614035086,4,4.0,909,42.83694627709708,False,False,False,True
+"pxpa1, In the last 12 months, have you delayed ge",pxpa1,px_sdoh_combined_survey,2048,232,10.175438596491228,2,0.0,1832,89.453125,False,False,False,True
+"pxpa2, Did any other person in your household del",pxpa2,px_sdoh_combined_survey,2019,261,11.447368421052632,2,0.0,1896,93.9078751857355,False,False,False,True
+"pxpa3, In the last 12 months, was there any time ",pxpa3,px_sdoh_combined_survey,2042,238,10.43859649122807,2,0.0,1872,91.67482859941234,False,False,False,True
+"pxpa4, In the last 12 months, was there any time ",pxpa4,px_sdoh_combined_survey,2010,270,11.842105263157894,2,0.0,1905,94.77611940298507,False,False,False,True
+"pxrd1, How often in the past year?",pxrd1,px_racial_ethnic_discrimination_survey,2216,64,2.807017543859649,6,1.0,1879,84.79241877256317,False,False,False,True
+"pxrd10, How often in the past year?",pxrd10,px_racial_ethnic_discrimination_survey,2238,42,1.8421052631578945,6,1.0,1382,61.751563896336016,False,False,False,True
+"pxrd11, How often in your entire life?",pxrd11,px_racial_ethnic_discrimination_survey,2240,40,1.7543859649122806,6,1.0,989,44.151785714285715,False,False,False,True
+"pxrd12, On a scale of 1-6, how stressful was this",pxrd12,px_racial_ethnic_discrimination_survey,1254,1026,45.0,6,2.0,323,25.757575757575758,False,False,False,True
+"pxrd13, How often in the past year?",pxrd13,px_racial_ethnic_discrimination_survey,2246,34,1.4912280701754386,6,1.0,1255,55.87711487088157,False,False,False,True
+"pxrd14, How often in your entire life?",pxrd14,px_racial_ethnic_discrimination_survey,2243,37,1.6228070175438596,6,2.0,876,39.05483727151137,False,False,False,True
+"pxrd15, On a scale of 1-6, how stressful was this",pxrd15,px_racial_ethnic_discrimination_survey,1382,898,39.3859649122807,6,2.0,392,28.364688856729376,False,False,False,True
+"pxrd16, How often in the past year?",pxrd16,px_racial_ethnic_discrimination_survey,2245,35,1.5350877192982455,6,1.0,1765,78.61915367483296,False,False,False,True
+"pxrd17, How often in your entire life?",pxrd17,px_racial_ethnic_discrimination_survey,2241,39,1.710526315789474,6,1.0,1450,64.70325747434181,False,False,False,True
+"pxrd18, On a scale of 1-6, how stressful was this",pxrd18,px_racial_ethnic_discrimination_survey,788,1492,65.43859649122807,6,2.0,202,25.63451776649746,False,False,False,True
+"pxrd19, How often in the past year?",pxrd19,px_racial_ethnic_discrimination_survey,2244,36,1.5789473684210527,6,1.0,1752,78.07486631016043,False,False,False,True
+"pxrd2, How often in your entire life?",pxrd2,px_racial_ethnic_discrimination_survey,2246,34,1.4912280701754386,6,1.0,1158,51.55832591273375,False,False,False,True
+"pxrd20, How often in your entire life?",pxrd20,px_racial_ethnic_discrimination_survey,2240,40,1.7543859649122806,6,1.0,1392,62.142857142857146,False,False,False,True
+"pxrd21, On a scale of 1-6, how stressful was this",pxrd21,px_racial_ethnic_discrimination_survey,849,1431,62.76315789473684,6,2.0,229,26.97290930506478,False,False,False,True
+"pxrd22, How often in the past year?",pxrd22,px_racial_ethnic_discrimination_survey,2240,40,1.7543859649122806,6,1.0,1744,77.85714285714286,False,False,False,True
+"pxrd23, How often in your entire life?",pxrd23,px_racial_ethnic_discrimination_survey,2239,41,1.7982456140350878,6,1.0,1416,63.24251898168826,False,False,False,True
+"pxrd24, On a scale of 1-6, how stressful was this",pxrd24,px_racial_ethnic_discrimination_survey,821,1459,63.991228070175445,6,2.0,197,23.995127892813642,False,False,False,True
+"pxrd25, How often in the past year?",pxrd25,px_racial_ethnic_discrimination_survey,2241,39,1.710526315789474,6,1.0,1732,77.28692547969656,False,False,False,True
+"pxrd26, How often in your entire life?",pxrd26,px_racial_ethnic_discrimination_survey,2244,36,1.5789473684210527,6,1.0,1457,64.92869875222816,False,False,False,True
+"pxrd27, On a scale of 1-6, how stressful was this",pxrd27,px_racial_ethnic_discrimination_survey,786,1494,65.52631578947368,6,2.0,191,24.30025445292621,False,False,False,True
+"pxrd28, How often in the past year?",pxrd28,px_racial_ethnic_discrimination_survey,2250,30,1.3157894736842104,6,1.0,1942,86.31111111111112,False,False,False,True
+"pxrd29, How often in your entire life?",pxrd29,px_racial_ethnic_discrimination_survey,2251,29,1.2719298245614035,6,1.0,1684,74.81119502443359,False,False,False,True
+"pxrd3, On a scale of 1-6, how stressful was this ",pxrd3,px_racial_ethnic_discrimination_survey,1085,1195,52.41228070175439,6,2.0,224,20.64516129032258,False,False,False,True
+"pxrd30, On a scale of 1-6, how stressful was this",pxrd30,px_racial_ethnic_discrimination_survey,569,1711,75.04385964912281,6,6.0,146,25.65905096660808,False,False,False,True
+"pxrd31, How often in the past year?",pxrd31,px_racial_ethnic_discrimination_survey,2244,36,1.5789473684210527,6,1.0,1552,69.16221033868094,False,False,False,True
+"pxrd32, How often in your entire life?",pxrd32,px_racial_ethnic_discrimination_survey,2241,39,1.710526315789474,6,1.0,1272,56.760374832663985,False,False,False,True
+"pxrd33, On a scale of 1-6, how stressful was this",pxrd33,px_racial_ethnic_discrimination_survey,961,1319,57.85087719298245,6,2.0,265,27.57544224765869,False,False,False,True
+"pxrd34, How often in the past year?",pxrd34,px_racial_ethnic_discrimination_survey,2242,38,1.6666666666666667,6,1.0,1485,66.23550401427298,False,False,False,True
+"pxrd35, How often in your entire life?",pxrd35,px_racial_ethnic_discrimination_survey,2236,44,1.9298245614035088,6,1.0,1133,50.67084078711985,False,False,False,True
+"pxrd36, On a scale of 1-6, how stressful was this",pxrd36,px_racial_ethnic_discrimination_survey,1107,1173,51.44736842105263,6,2.0,272,24.570912375790424,False,False,False,True
+"pxrd37, How often in the past year?",pxrd37,px_racial_ethnic_discrimination_survey,2243,37,1.6228070175438596,6,1.0,1597,71.19928666963887,False,False,False,True
+"pxrd38, How often in your entire life?",pxrd38,px_racial_ethnic_discrimination_survey,2237,43,1.8859649122807016,6,1.0,1172,52.391595887349126,False,False,False,True
+"pxrd39, On a scale of 1-6, how stressful was this",pxrd39,px_racial_ethnic_discrimination_survey,1069,1211,53.1140350877193,6,6.0,227,21.234798877455567,False,False,False,True
+"pxrd4, How often in the past year?",pxrd4,px_racial_ethnic_discrimination_survey,2226,54,2.368421052631579,6,1.0,1618,72.68643306379155,False,False,False,True
+"pxrd40, How often in the past year?",pxrd40,px_racial_ethnic_discrimination_survey,2247,33,1.4473684210526316,6,1.0,1979,88.07298620382733,False,False,False,True
+"pxrd41, How often in your entire life?",pxrd41,px_racial_ethnic_discrimination_survey,2248,32,1.4035087719298245,6,1.0,1738,77.31316725978647,False,False,False,True
+"pxrd42, On a scale of 1-6, how stressful was this",pxrd42,px_racial_ethnic_discrimination_survey,510,1770,77.63157894736842,6,6.0,186,36.470588235294116,False,False,False,True
+"pxrd43, How often in the past year?",pxrd43,px_racial_ethnic_discrimination_survey,2238,42,1.8421052631578945,6,1.0,1800,80.42895442359249,False,False,False,True
+"pxrd44, How often in your entire life?",pxrd44,px_racial_ethnic_discrimination_survey,2235,45,1.9736842105263157,6,1.0,1195,53.46756152125279,False,False,False,True
+"pxrd45, On a scale of 1-6, how stressful was this",pxrd45,px_racial_ethnic_discrimination_survey,1039,1241,54.42982456140351,6,2.0,247,23.77285851780558,False,False,False,True
+"pxrd46, How often in the past year?",pxrd46,px_racial_ethnic_discrimination_survey,2244,36,1.5789473684210527,6,1.0,1900,84.67023172905526,False,False,False,True
+"pxrd47, How often in your entire life?",pxrd47,px_racial_ethnic_discrimination_survey,2241,39,1.710526315789474,6,1.0,1574,70.23650156180277,False,False,False,True
+"pxrd48, On a scale of 1-6, how stressful was this",pxrd48,px_racial_ethnic_discrimination_survey,667,1613,70.74561403508773,6,6.0,141,21.13943028485757,False,False,False,True
+"pxrd49, How often in the past year?",pxrd49,px_racial_ethnic_discrimination_survey,2246,34,1.4912280701754386,6,1.0,1973,87.84505788067676,False,False,False,True
+"pxrd5, How often in your entire life?",pxrd5,px_racial_ethnic_discrimination_survey,2238,42,1.8421052631578945,6,1.0,1071,47.85522788203753,False,False,False,True
+"pxrd50, How often in your entire life?",pxrd50,px_racial_ethnic_discrimination_survey,2238,42,1.8421052631578945,6,1.0,1511,67.51563896336015,False,False,False,True
+"pxrd51, On a scale of 1-6, how stressful was this",pxrd51,px_racial_ethnic_discrimination_survey,727,1553,68.11403508771929,6,6.0,172,23.658872077028885,False,False,False,True
+"pxrd52, In the Past Year?",pxrd52,px_racial_ethnic_discrimination_survey,2139,141,6.184210526315789,6,1.0,1637,76.53108929406265,False,False,False,True
+"pxrd53, In your entire life?",pxrd53,px_racial_ethnic_discrimination_survey,2141,139,6.0964912280701755,6,1.0,1424,66.51097617935544,False,False,False,True
+"pxrd54, On a scale of 1-6, how stressful was this",pxrd54,px_racial_ethnic_discrimination_survey,718,1562,68.50877192982456,6,3.0,164,22.841225626740947,False,False,False,True
+"pxrd6, On a scale of 1-6, how stressful was this ",pxrd6,px_racial_ethnic_discrimination_survey,1166,1114,48.85964912280702,6,2.0,243,20.840480274442537,False,False,False,True
+"pxrd7, How often in the past year?",pxrd7,px_racial_ethnic_discrimination_survey,2230,50,2.1929824561403506,6,1.0,1583,70.98654708520179,False,False,False,True
+"pxrd8, How often in your entire life?",pxrd8,px_racial_ethnic_discrimination_survey,2238,42,1.8421052631578945,6,1.0,1059,47.31903485254691,False,False,False,True
+"sualcage, At what age did you start drinking alco",sualcage,substance_use_survey,1828,452,19.824561403508774,46,18.0,368,20.13129102844639,False,False,False,True
+"sualcdrv, Do you drive after having a drink, even",sualcdrv,substance_use_survey,1435,845,37.06140350877193,5,0.0,718,50.03484320557491,False,False,False,True
+"sualckncf, Have you ever consumed alcohol?",sualckncf,substance_use_survey,2261,19,0.8333333333333334,2,1.0,1831,80.98186643078283,False,False,False,True
+"subrdosfr, During the average week, how many 12 o",subrdosfr,substance_use_survey,1000,1280,56.14035087719298,22,0.0,650,65.0,False,False,False,True
+"subrkncf, Have you had any beer or ale in the pas",subrkncf,substance_use_survey,1829,451,19.780701754385966,2,1.0,1001,54.72936030617824,False,False,False,True
+"sulqdosfr, During the average week, how many 1.5 ",sulqdosfr,substance_use_survey,1138,1142,50.08771929824562,18,0.0,795,69.85940246045695,False,False,False,True
+"sulqkncf, Have you had any liquor in the past yea",sulqkncf,substance_use_survey,1828,452,19.824561403508774,2,1.0,1140,62.36323851203501,False,False,False,True
+"sumrjcdur, Do you use marijuana now?",sumrjcdur,substance_use_survey,624,1656,72.63157894736842,2,0.0,422,67.62820512820514,False,False,False,True
+"sumrjceddur, How many total years have you used m",sumrjceddur,substance_use_survey,618,1662,72.89473684210527,49,1.0,142,22.97734627831715,False,False,False,True
+"sumrjfr, When you used marijuana, approximately h",sumrjfr,substance_use_survey,586,1694,74.29824561403508,7,1.0,334,56.996587030716725,False,False,False,True
+"sumrjkncf, Have you ever used marijuana (cannabis",sumrjkncf,substance_use_survey,1458,822,36.05263157894737,2,0.0,829,56.85871056241426,False,False,False,True
+"sumrjstage, At what age did you start using marij",sumrjstage,substance_use_survey,628,1652,72.45614035087719,52,18.0,84,13.375796178343949,False,False,False,True
+"sumrjtrt, In what form do you usually use marijua",sumrjtrt,substance_use_survey,612,1668,73.15789473684211,3,1.0,455,74.34640522875817,False,False,False,True
+"susmkcdur, Do you smoke now?",susmkcdur,substance_use_survey,689,1591,69.78070175438596,2,0.0,590,85.63134978229317,False,False,False,True
+"susmkdosfr, On average how many cigarettes do/did",susmkdosfr,substance_use_survey,690,1590,69.73684210526315,23,10.0,117,16.956521739130434,False,False,False,True
+"susmkncf, Have you smoked at least 100 cigarettes",susmkncf,substance_use_survey,2265,15,0.6578947368421052,2,0.0,1571,69.3598233995585,False,False,False,True
+"susmkstaage, At what age did you start smoking? (",susmkstaage,substance_use_survey,693,1587,69.60526315789474,36,16.0,119,17.17171717171717,False,False,False,True
+"susmkstoage, How many total years have you smoked",susmkstoage,substance_use_survey,685,1595,69.95614035087719,58,20.0,61,8.905109489051096,False,False,False,True
+"suvpcdur, Do you vape or use e-cigarettes now?",suvpcdur,substance_use_survey,121,2159,94.69298245614036,2,0.0,79,65.28925619834712,False,False,False,True
+"suvpdosfr, When you vaped or used e-cigarettes, a",suvpdosfr,substance_use_survey,118,2162,94.82456140350877,7,7.0,48,40.67796610169492,False,False,False,True
+"suvpkncf1, Have you ever vaped or used e-cigarett",suvpkncf1,substance_use_survey,2277,3,0.13157894736842105,2,0.0,2150,94.42248572683354,False,False,False,True
+"suvpstage, At what age did you start vaping or us",suvpstage,substance_use_survey,127,2153,94.4298245614035,37,98.0,14,11.023622047244094,False,False,False,True
+"suvptoage, How many total years have you vaped or",suvptoage,substance_use_survey,124,2156,94.56140350877193,12,1.0,63,50.806451612903224,False,False,False,True
+"suvptoyr, How many total years have you consumed ",suvptoyr,substance_use_survey,1823,457,20.04385964912281,61,20.0,124,6.801974766867801,False,False,False,True
+"suwndosfr, During the average week, how many 5 oz",suwndosfr,substance_use_survey,1200,1080,47.368421052631575,19,0.0,714,59.5,False,False,False,True
+"suwnkncf, Have you had any wine in the past year?",suwnkncf,substance_use_survey,1829,451,19.780701754385966,2,1.0,1201,65.66429743028978,False,False,False,True
+test_upload_date,test_upload_date,,2265,15,0.6578947368421052,1,0.0,2265,100.0,True,False,False,True
+years_of_education,years_of_education,,2264,16,0.7017543859649122,31,16.0,532,23.498233215547703,False,False,False,True
+"dvamwstdat, Date device given to participant",dvamwstdat,device_distribution,2211,69,3.026315789473684,406,11/22/24,10,0.45228403437358666,False,False,False,False
+"dvenvstdat, Date device given to participant",dvenvstdat,device_distribution,2211,69,3.026315789473684,406,11/22/24,10,0.45228403437358666,False,False,False,False

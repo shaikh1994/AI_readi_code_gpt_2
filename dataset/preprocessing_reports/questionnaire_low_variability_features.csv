@@ -1,0 +1,11 @@
+feature,field_id,form,nonmissing,missing,missing_pct,unique_values,dominant_value,dominant_count,dominant_pct,constant,all_missing,near_constant,fully_numeric
+"mhoccur_ad, Dementia (Examples: Alzheimer's Disea",mhoccur_ad,health_survey,2276,4,0.17543859649122806,2,0.0,2272,99.82425307557118,False,False,True,True
+"mhoccur_cogn, Mild cognitive impairment (known as",mhoccur_cogn,health_survey,2265,15,0.6578947368421052,2,0.0,2195,96.90949227373068,False,False,True,True
+"mhoccur_ms, Multiple sclerosis",mhoccur_ms,health_survey,2275,5,0.21929824561403508,2,0.0,2262,99.42857142857143,False,False,True,True
+"mhoccur_pd, Parkinson's disease",mhoccur_pd,health_survey,2274,6,0.2631578947368421,2,0.0,2263,99.51627088830254,False,False,True,True
+"mhoccur_pdr, Diabetic retinopathy (in one or both",mhoccur_pdr,health_survey,2266,14,0.6140350877192983,2,0.0,2165,95.54280670785525,False,False,True,True
+"mhoccur_rvo, Retinal vascular occlusion (""stroke ",mhoccur_rvo,health_survey,2263,17,0.7456140350877193,2,0.0,2230,98.54175872735307,False,False,True,True
+"mhoccur_strk, Stroke",mhoccur_strk,health_survey,2275,5,0.21929824561403508,2,0.0,2167,95.25274725274726,False,False,True,True
+"pxahc1, About how long has it been since you last",pxahc1,px_sdoh_combined_survey,2061,219,9.605263157894736,5,1.0,1984,96.26394953905871,False,False,True,True
+"pxfi5, In the last 12 months, were you ever hungr",pxfi5,px_food_insecurity_survey,2254,26,1.1403508771929824,2,0.0,2146,95.20851818988464,False,False,True,True
+test_upload_date,test_upload_date,,2265,15,0.6578947368421052,1,0.0,2265,100.0,True,False,False,True
